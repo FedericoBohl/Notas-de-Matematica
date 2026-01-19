@@ -1,0 +1,407 @@
+\begin{definición}[Operador]
+Una transformación lineal que va de un espacio vectorial a sí mismo se llama \textbf{operador}
+\[
+T:V\to V
+\qquad\Longrightarrow\qquad
+T\in \mathcal{L}(V,V)=\mathcal{L}(V)
+\]
+\end{definición}
+
+\begin{proposición}[Reducción por descomposición invariante]
+Sea $T\in\mathcal{L}(V)$. Supongamos que existe $m\ge2$ y que podemos escribir
+\[
+V=\bigoplus_{k=1}^m V_k
+\]
+donde cada $V_k$ es un subespacio no nulo de $V$ y, además, cada $V_k$ es invariante bajo $T$. Entonces, para entender el comportamiento de $T$ basta entender el comportamiento de las restricciones
+\[
+T|_{V_k}:V_k\to V_k
+\]
+En particular, si $v=\sum_{k=1}^m v_k$ con $v_k\in V_k$, entonces
+\[
+T(v)=\sum_{k=1}^m T|_{V_k}(v_k)
+\]
+y para toda potencia $n\in\mathbb{N}$ se cumple
+\[
+T^n(v)=\sum_{k=1}^m \bigl(T|_{V_k}\bigr)^n(v_k)
+\]
+\end{proposición}
+
+\begin{proof}
+Como $V=\bigoplus_{k=1}^m V_k$, todo $v\in V$ se escribe de manera única como $v=\sum_{k=1}^m v_k$ con $v_k\in V_k$. Como cada $V_k$ es invariante bajo $T$, se tiene $T(v_k)\in V_k$, por lo que $T(v)=\sum_{k=1}^m T(v_k)=\sum_{k=1}^m T|_{V_k}(v_k)$. La fórmula para $T^n$ se obtiene por inducción usando la invariancia en cada paso.
+\end{proof}
+
+\begin{example}
+Supongamos que
+\[
+V=\mathbb{R}^3
+\qquad
+V_1=\operatorname{span}(e_1,e_2)
+\qquad
+V_2=\operatorname{span}(e_3)
+\]
+y que $T$ tiene, en la base canónica, una matriz por bloques
+\[
+A=
+\begin{bmatrix}
+B & 0\\
+0 & c
+\end{bmatrix}
+\]
+Entonces $V_1$ y $V_2$ son invariantes bajo $T$. Además, estudiar $T$ equivale a estudiar el operador inducido por $B$ sobre $\mathbb{R}^2$ y el operador de escala $v\mapsto cv$ sobre $\mathbb{R}$.
+\end{example}
+
+A veces vamos a querer aplicar herramientas como la potencia de un operador. En ese caso, una descomposición $V=\bigoplus V_k$ solo es útil si cada $V_k$ es estable por $T$, porque así la restricción $T|_{V_k}$ vuelve a ser un operador sobre $V_k$. Esto motiva el siguiente concepto.
+
+\begin{definición}[Subespacio invariante]
+Supongamos que $T\in\mathcal{L}(V)$. A un subespacio $U$ de $V$ se lo llama \textbf{invariante bajo} $T$ si
+\[
+T(U)\subseteq U
+\]
+equivalentemente, si para todo $u\in U$ se cumple
+\[
+Tu\in U
+\]
+\end{definición}
+
+De esta manera, $U$ es invariante bajo $T$ si $T|_U$ es un operador sobre $U$.
+
+\begin{example}
+Algunos ejemplos de subespacios invariantes son $\{0\}$ y $V$. Si $T$ es una proyección sobre un subespacio $W$, entonces $W$ es invariante bajo $T$. Si $T$ es diagonal en una base $\mathcal{B}$, entonces el subespacio generado por cualquier subconjunto de vectores de $\mathcal{B}$ es invariante bajo $T$.
+\end{example}
+
+Imaginemos ahora el caso particular en que tomamos el subespacio
+\[
+U=\{\lambda x:\lambda\in\mathbb{R}\}=\operatorname{span}(x)
+\]
+para algún $x\in V$ no nulo. Si $U$ es invariante bajo una transformación lineal $T\in\mathcal{L}(V)$, entonces $Tx\in U$, por lo que existe un escalar $\lambda$ tal que
+\[
+Tx=\lambda x
+\]
+Si llamamos $A$ a la matriz asociada a $T$ en alguna base, la condición anterior se escribe como
+\begin{equation}
+Ax=\lambda x
+\label{eq: eigen ecuacion}
+\end{equation}
+
+\section{Interpretación geométrica}
+Quienes ya vieron la ecuación \eqref{eq: eigen ecuacion} sabrán que a ese escalar $\lambda$ se lo llama \textbf{autovalor}. Antes de definirlo formalmente, conviene interpretarlo geométricamente.
+
+Consideremos una transformación lineal $T\in\mathcal{L}(V)$ y su matriz asociada $A$. En general, al aplicar $A$ a un vector $x$, el vector resultante $Ax$ cambia tanto de módulo como de dirección. Sin embargo, nos va a interesar el caso particular en que
+\[
+Ax\in\operatorname{span}(x)
+\]
+
+\begin{figure}[htbp]
+\centering
+\animategraphics[autoplay,loop,width=0.5\textwidth]{17}{Animaciones/3b1b_frames_png_170/3b1bframe_}{000}{169}
+\caption{(Animación) Caso cuando la transformación lineal recae sobre el $\operatorname{span} x$.}
+\end{figure}
+
+porque eso significa que la recta $\operatorname{span}(x)$ es invariante bajo $A$. Esto puede expresarse como
+\[
+A\bigl(\operatorname{span}(x)\bigr)\subseteq\operatorname{span}(x)
+\]
+En ese caso, el autovalor $\lambda$ es el \textbf{factor de escala} con el que $A$ actúa sobre esa dirección.
+
+\begin{itemize}
+\item Si $|\lambda|>1$, la transformación estira esa dirección.
+\item Si $|\lambda|<1$, la transformación contrae esa dirección.
+\item Si $\lambda<0$, además invierte la orientación.
+\item Si $\lambda=0$, aplasta esa dirección al vector nulo.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\animategraphics[
+  autoplay,loop,width=0.5\textwidth
+]{12.5}{Animaciones/eigenframes_png/eigenframe_}{000}{089}
+
+\caption{(Animación) Intersección entre $Ax$ con $\operatorname{span} x$ para diferentes valores de $x$.}
+\end{figure}
+
+Ahora bien, la ecuación \eqref{eq: eigen ecuacion} también admite una interpretación algebraica útil. A partir de
+\begin{align*}
+Ax&=\lambda x\\
+Ax&=\lambda Ix\\
+Ax-\lambda Ix&=0\\
+(A-\lambda I)x&=0
+\end{align*}
+vemos que $x$ pertenece al espacio nulo de $A-\lambda I$. Recordando lo que vimos en los capítulos anteriores, una matriz es invertible si y solo si su espacio nulo es trivial. Por lo tanto, para que exista una solución no nula $x\neq 0$ del sistema $(A-\lambda I)x=0$, es necesario y suficiente que $A-\lambda I$ no sea invertible. En dimensión finita, esto equivale a que $A-\lambda I$ sea singular, lo cual ocurre precisamente cuando
+\[
+\det(A-\lambda I)=0
+\]
+\begin{remark}
+Los autovalores no tienen por qué ser necesariamente reales. En general, pueden ser complejos, es decir, $\lambda\in\mathbb{C}$.
+\end{remark}
+
+Los vectores no nulos $x$ que satisfacen $(A-\lambda I)x=0$ se conocen como \textbf{autovectores} asociados a $\lambda$.
+
+\begin{remark}
+Una consecuencia inmediata es que $A$ es invertible si y solo si $0$ no es un autovalor de $A$.
+\end{remark}
+
+\subsection*{Polinomio característico}
+En dimensión finita, la condición $\det(A-\lambda I)=0$ se usa de manera operativa para encontrar autovalores.
+
+\begin{definición}[Polinomio característico]
+Sea $A\in\mathbb{R}^{n\times n}$. Definimos el \textbf{polinomio característico} de $A$ como
+\[
+p_A(\lambda)=\det(A-\lambda I)
+\]
+\end{definición}
+
+Por construcción, un escalar $\lambda$ es autovalor de $A$ si y solo si $p_A(\lambda)=0$.
+
+\begin{example}[Cálculo de autovalores y autovectores]
+Consideremos
+\[
+A=
+\begin{bmatrix}
+2&1\\
+0&1
+\end{bmatrix}
+\]
+Calculamos el polinomio característico
+\[
+p_A(\lambda)=\det
+\begin{bmatrix}
+2-\lambda & 1\\
+0 & 1-\lambda
+\end{bmatrix}
+\]
+Como el determinante de una triangular es el producto de su diagonal, obtenemos
+\[
+p_A(\lambda)=(2-\lambda)(1-\lambda)
+\]
+Por lo tanto, los autovalores son las raíces de $p_A$, es decir
+\[
+\lambda_1=2
+\qquad
+\lambda_2=1
+\]
+Para $\lambda_1=2$ resolvemos $(A-2I)x=0$
+\[
+A-2I=
+\begin{bmatrix}
+0&1\\
+0&-1
+\end{bmatrix}
+\]
+La condición $(A-2I)x=0$ implica $x_2=0$, así que un autovector es
+\[
+v_1=
+\begin{bmatrix}
+1\\
+0
+\end{bmatrix}
+\]
+Para $\lambda_2=1$ resolvemos $(A-I)x=0$
+\[
+A-I=
+\begin{bmatrix}
+1&1\\
+0&0
+\end{bmatrix}
+\]
+La condición $(A-I)x=0$ implica $x_1=-x_2$, así que un autovector es
+\[
+v_2=
+\begin{bmatrix}
+-1\\
+1
+\end{bmatrix}
+\]
+\end{example}
+
+\section{Formalización}
+Volvemos a la idea inicial. Queremos un escalar $\lambda$ tal que el subespacio $U=\operatorname{span}(v)$ sea invariante bajo $T$. Eso equivale a encontrar un vector no nulo $v$ tal que $Tv=\lambda v$.
+
+\begin{definición}[Autovalor]
+Supongamos que $T\in\mathcal{L}(V)$. Un número $\lambda\in\mathbb{C}$ se llama \textbf{autovalor} de $T$ si existe un vector $v\in V$ tal que $v\ne 0$ y
+\[
+Tv=\lambda v
+\]
+\end{definición}
+
+\begin{remark}
+Trabajar con $\lambda\in\mathbb{C}$ permite abarcar el caso en que el operador no tenga autovalores reales. En muchos cursos, esto se presenta como una extensión natural al considerar el operador sobre el espacio complejificado.
+\end{remark}
+
+\begin{proposición}
+Supongamos que $\dim V<\infty$, $T\in\mathcal{L}(V)$ y $\lambda\in\mathbb{C}$. Entonces las siguientes afirmaciones son equivalentes.
+\begin{itemize}
+\item $\lambda$ es un autovalor de $T$.
+\item $T-\lambda I$ no es inyectiva.
+\item $T-\lambda I$ no es sobreyectiva.
+\item $T-\lambda I$ no es invertible.
+\end{itemize}
+\end{proposición}
+
+\begin{definición}[Autovector]
+Supongamos que $T\in\mathcal{L}(V)$ y que $\lambda\in\mathbb{C}$ es un autovalor de $T$. Un vector $v\in V$ se llama \textbf{autovector} de $T$ \textbf{correspondiente} a $\lambda$ si $v\ne 0$ y
+\[
+Tv=\lambda v
+\]
+\end{definición}
+
+\begin{proposición}
+Supongamos que $T\in\mathcal{L}(V)$. Entonces toda lista de autovectores correspondientes a autovalores distintos es linealmente independiente.
+\end{proposición}
+
+\begin{proof}
+Sean $v_1,\dots,v_m$ autovectores con autovalores distintos $\lambda_1,\dots,\lambda_m$. Supongamos que
+\[
+a_1v_1+\cdots+a_mv_m=0
+\]
+Aplicando $T$ y usando $Tv_k=\lambda_k v_k$ obtenemos
+\[
+a_1\lambda_1 v_1+\cdots+a_m\lambda_m v_m=0
+\]
+Restando $\lambda_m$ veces la primera relación, resulta
+\[
+a_1(\lambda_1-\lambda_m)v_1+\cdots+a_{m-1}(\lambda_{m-1}-\lambda_m)v_{m-1}=0
+\]
+Por inducción, concluimos $a_1=\cdots=a_{m-1}=0$. Volviendo a la primera relación, obtenemos $a_m=0$. Por lo tanto, la lista es linealmente independiente.
+\end{proof}
+
+\begin{remark}
+Si $\dim V<\infty$, entonces un operador sobre $V$ tiene a lo sumo $\dim V$ autovalores distintos.
+\end{remark}
+
+\begin{definición}[Espacio propio]
+Supongamos que $T\in\mathcal{L}(V)$ y $\lambda\in\mathbb{C}$. El \textbf{espacio propio} de $T$ correspondiente a $\lambda$ es el subespacio $E(\lambda,T)$ de $V$ definido por
+\[
+E(\lambda,T)=\operatorname{null}(T-\lambda I)=\{v\in V:Tv=\lambda v\}
+\]
+En particular, $E(\lambda,T)$ contiene al vector nulo, y sus elementos no nulos son exactamente los autovectores asociados a $\lambda$.
+\end{definición}
+
+\begin{proposición}[La suma de espacios propios es una suma directa]
+Supongamos que $T\in\mathcal{L}(V)$ y que $\lambda_1,\dots,\lambda_n$ son autovalores distintos de $T$. Entonces
+\[
+E(\lambda_1,T)+\cdots+E(\lambda_n,T)
+\]
+es una suma directa. Aún más, si además $\dim V<\infty$, entonces
+\[
+\dim E(\lambda_1,T)+\cdots+\dim E(\lambda_n,T)\le\dim V
+\]
+\end{proposición}
+
+\begin{example}
+En el ejemplo anterior, los espacios propios son
+\[
+E(2,A)=\operatorname{span}\!\left(
+\begin{bmatrix}
+1\\
+0
+\end{bmatrix}
+\right)
+\qquad
+E(1,A)=\operatorname{span}\!\left(
+\begin{bmatrix}
+-1\\
+1
+\end{bmatrix}
+\right)
+\]
+\end{example}
+
+\section{Diagonalización}
+Hay operaciones sobre matrices, como por ejemplo la potencia, que pueden volverse tediosas. La existencia de una base de autovectores permite diagonalizar la matriz y simplificar estos cálculos.
+
+Supongamos que $V$ tiene dimensión finita, $T\in\mathcal{L}(V)$, y que $\lambda_1,\dots,\lambda_r$ son los autovalores distintos de $T$. Entonces las siguientes afirmaciones son equivalentes.
+\begin{itemize}
+\item $T$ es diagonalizable.
+\item $V$ contiene una base que consiste de autovectores de $T$.
+\item $V=E(\lambda_1,T)\oplus\cdots\oplus E(\lambda_r,T)$.
+\item $\dim V=\dim E(\lambda_1,T)+\cdots+\dim E(\lambda_r,T)$.
+\end{itemize}
+
+\begin{teorema}[Diagonalización]
+Sea $A\in\mathbb{R}^{n\times n}$. Si $A$ tiene $n$ autovectores linealmente independientes $v_1,\dots,v_n$, y si $S$ es la matriz cuyas columnas son esos autovectores, entonces $S$ es invertible y se cumple
+\[
+S^{-1}AS=\Lambda
+\]
+donde $\Lambda$ es diagonal y sus entradas diagonales son los autovalores correspondientes a $v_1,\dots,v_n$.
+\end{teorema}
+
+\begin{proof}
+Como $v_1,\dots,v_n$ son linealmente independientes, $S$ es invertible. Además, por definición de autovector, existe $\lambda_i$ tal que $Av_i=\lambda_i v_i$ para cada $i$. Si escribimos $S=[v_1\ \cdots\ v_n]$, esto se resume como
+\[
+AS=S\Lambda
+\]
+Multiplicando a izquierda por $S^{-1}$, obtenemos $S^{-1}AS=\Lambda$.
+\end{proof}
+
+\begin{corollary}
+A partir del teorema anterior, se obtiene la descomposición
+\[
+A=S\Lambda S^{-1}
+\]
+\end{corollary}
+
+\begin{remark}
+La diagonalización no es única. Si multiplicamos un autovector por un escalar no nulo, sigue siendo un autovector, y la matriz $S$ cambia aunque represente la misma descomposición espectral.
+\end{remark}
+
+\begin{example}[Diagonalización del ejemplo anterior]
+Para
+\[
+A=
+\begin{bmatrix}
+2&1\\
+0&1
+\end{bmatrix}
+\qquad
+v_1=
+\begin{bmatrix}
+1\\
+0
+\end{bmatrix}
+\qquad
+v_2=
+\begin{bmatrix}
+-1\\
+1
+\end{bmatrix}
+\]
+tomamos
+\[
+S=
+\begin{bmatrix}
+1&-1\\
+0&1
+\end{bmatrix}
+\qquad
+\Lambda=
+\begin{bmatrix}
+2&0\\
+0&1
+\end{bmatrix}
+\]
+Entonces se cumple $S^{-1}AS=\Lambda$.
+\end{example}
+
+La diagonalización simplifica el cálculo de potencias. Si $A=S\Lambda S^{-1}$, entonces para todo $k\in\mathbb{N}$ se tiene
+\begin{align*}
+A^k
+&=\overbrace{A\cdot A\cdots A}^{k\text{ veces}}\\
+&=(S\Lambda S^{-1})(S\Lambda S^{-1})\cdots(S\Lambda S^{-1})\\
+&=S\Lambda^k S^{-1}
+\end{align*}
+y computar $\Lambda^k$ es inmediato porque $\Lambda$ es diagonal
+\[
+\Lambda^k=
+\begin{bmatrix}
+\lambda_1^k\\
+&\lambda_2^k\\
+&&\ddots\\
+&&&\lambda_n^k
+\end{bmatrix}
+\]
+
+\section{Autovalores generalizados}
+Cuando un operador no es diagonalizable, podemos recurrir a los autovalores generalizados para obtener una descomposición similar.
+
+*Pendiente*
+Ver Axler capítulo 8

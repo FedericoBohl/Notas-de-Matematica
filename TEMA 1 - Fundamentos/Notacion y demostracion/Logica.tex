@@ -1,0 +1,353 @@
+\chapter{Lógica secuencial}
+\section{Bases de la lógica}
+Si estas leyendo este es muy probable que tengas una capacidad cognitiva mayor a la mia. Ergo, tenes conocimientos de lógica y luego de leer este capítulo muchas cosas te van a parecer triviales. Sin embargo, enmarcarlo y ponerle nombres a las cosas es lo que nos va a ayudar a saber escribir demostraciones formales y a entender las demostraciones de otros.
+
+Por ejemplo, veamos la siguiente afirmación que va a sonar obvia:
+
+\begin{enumerate}
+    \item Siempre que Lomónaco está en la cancha, Independiente juega bien.
+    \item Lomónaco está en la cancha.
+    \item Por lo tanto, Independiente juega bien.
+\end{enumerate}
+
+Aca tenemos otra:
+\begin{enumerate}
+    \item La MAECO es una buena maestría si te gusta sufrir.
+    \item Me gusta sufrir.
+    \item Por lo tanto, la MAECO es una buena maestría para mí.
+\end{enumerate}
+Ambas afirmaciones son ejemplos de razonamientos lógicos. En cada caso, llegamos a una conclusión (el tercer enunciado) a partir de dos premisas (los dos primeros enunciados) donde suponemos dichas premisas como verdaderas.
+
+Veamos ahora un ejemplo de razonamiento \textbf{falso}:
+\begin{enumerate}
+    \item Si llueve, entonces la cancha está mojada.
+    \item La cancha está mojada.
+    \item Por lo tanto, llovió.
+\end{enumerate}
+Este razonamiento es incorrecto aunque parezca lógico. La cancha podría estar mojada por otras razones (regaron, pasó un camión cisterna, etc.). Este error se conoce como \textbf{afirmación del consecuente} y es una falacia común.
+
+Aquí tenemos otro ejemplo de razonamiento falso:
+\begin{enumerate}
+    \item Emilio o Lean es culpable.
+    \item Lean o Fransisco es culpable.
+    \item Por lo tanto, o Emilio o Francisco son culpables.
+\end{enumerate}
+Notemos que este razonamiento también es incorrecto. Podría ser que Lean sea el culpable, lo que haría verdaderas las dos premisas pero falsa la conclusión. Este error se conoce como \textbf{error de la disyunción}.
+
+Volvamos al primer ejemplo presentado, si llamamos \(P\) a "Lomónaco está en la cancha" y \(Q\) a "Independiente juega bien", podemos expresar el razonamiento como:
+\begin{enumerate}
+    \item \(P \rightarrow Q\)
+    \item \(P\)
+    \item \(\therefore Q\)
+\end{enumerate}
+Este tipo de razonamiento se conoce como \textbf{modus ponens}. Lo escribimos de esta manera para ser ahorrativos y claros. El símbolo \(\rightarrow\) representa la implicación lógica \say{si... entonces...}, y el símbolo \(\therefore\) significa \say{por lo tanto}. De esta manera, a $P$ se lo llama \say{antecedente} y a $Q$ se lo llama \say{consecuente}. De esta manera, decimos que $Q$ ocurre \textbf{si} $P$ ocurre. Cuando querramos demostrar algo, vamos a usar mucho este tipo de razonamientos. Pues, si no sabemos si \(P\) es verdadero, no podemos concluir que \(Q\) es verdadero, incluso si supieramos que $Q$ es verdadero no podemos asegurar que $P$ lo sea. De hecho $P\rightarrow Q$ no implica que \(Q \rightarrow P\).
+
+\begin{definición}[Conversa]
+    La conversa de una implicación $P \rightarrow Q$ es $Q \rightarrow P$.
+\end{definición}
+\begin{definición}[Bicondicional]
+    La bicondicional \(P \leftrightarrow Q\) es la proposición que es verdadera cuando ambas \(P\) y \(Q\) son verdaderas o ambas son falsas. Es decir, \(P \leftrightarrow Q\) es equivalente a \((P \rightarrow Q) \land (Q \rightarrow P)\).
+\end{definición}
+
+Ahora veamos como negar. Pues, sería aburrido tener que llamar con un nuevo símbolo a cada proposición negada. Por ejemplo, si \(P\) es \say{Lomónaco está en la cancha}, podríamos llamar a su negación \(P'\) o \(N\), pero esto se vuelve engorroso rápidamente. En lugar de eso, usamos el símbolo \(\neg\) para denotar la negación. Así, \(\neg\, P\) significa \say{no P}, es decir \say{Lomónaco \textbf{no} está en la cancha}.
+
+Veamos un ejemplo con negación. Consideremos la siguiente afirmación:
+
+\begin{enumerate}
+    \item Si Lomónaco está en la cancha, entonces Independiente juega bien.
+    \item Independiente no juega bien.
+    \item Por lo tanto, Lomónaco no está en la cancha.
+\end{enumerate}
+
+Este razonamiento se conoce como \textbf{modus tollens} y es válido. Si llamamos \(P_1\) a \say{Lomónaco está en la cancha} y \(P_2\) a \say{Independiente juega bien}, podemos expresarlo simbólicamente como:
+
+\begin{enumerate}
+    \item \(P_1 \rightarrow P_2\)
+    \item \(\neg\, P_2\)
+    \item \(\therefore \neg\, P_1\)
+\end{enumerate}
+
+A diferencia del error de afirmación del consecuente que vimos antes, aquí negamos correctamente la conclusión para negar la premisa.
+
+Ahora incluyamos el concepto de \say{y} y \say{o} vistos anteriormente. Si \(P_1\) es \say{Lomónaco está en la cancha}, \(P_2\) es \say{Independiente juega bien} y $Q$ es \say{Lomónaco no está en la cancha}, podemos expresar las siguientes afirmaciones:
+\begin{itemize}
+    \item \(P_1 \land P_2\): Lomónaco está en la cancha \textbf{y} Independiente juega bien.
+    \item \(P_1 \lor P_2\): Lomónaco está en la cancha \textbf{o} Independiente juega bien (o ambos).
+\end{itemize}
+
+\begin{definición}[Contrapositiva]
+    La contraposición de una implicación \(P \rightarrow Q\) es \(\neg\, Q \rightarrow \neg\, P\).
+\end{definición}
+
+\section{Tablas de verdad}
+Tomemos dos premisas cualesquiera \(P\) y \(Q\). Podemos construir una tabla de verdad para analizar todas las combinaciones posibles de verdad y falsedad de estas premisas y sus combinaciones lógicas.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{c c | c c c c c}
+        \(P\) & \(Q\) & \(\neg\, P\) & \(P \land Q\) & \(P \lor Q\) & \(P \rightarrow Q\) & \(P \leftrightarrow Q\) \\
+        \hline
+        V & V & F & V & V & V & V \\
+        V & F & F & F & V & F & F \\
+        F & V & V & F & V & V & F \\
+        F & F & V & F & F & V & V \\
+    \end{tabular}
+    \caption{Tabla de verdad para dos proposiciones \(P\) y \(Q\)}
+    \label{tab:truth_table}
+\end{table}
+
+Analicemos cada columna de la tabla:
+\begin{itemize}
+    \item \(\neg\, P\): La negación de \(P\) es verdadera cuando \(P\) es falsa y viceversa.
+    \item \(P \land Q\): La conjunción \(P \land Q\) es verdadera solo cuando ambas \(P\) y \(Q\) son verdaderas.
+    \item \(P \lor Q\): La disyunción \(P \lor Q\) es verdadera si al menos una de las proposiciones es verdadera.
+    \item \(P \rightarrow Q\): La implicación \(P \rightarrow Q\) es falsa solo cuando \(P\) es verdadera y \(Q\) es falsa; en todos los demás casos es verdadera.
+    \item \(P \leftrightarrow Q\): La bicondicional \(P \leftrightarrow Q\) es verdadera cuando ambas proposiciones tienen el mismo valor de verdad (ambas verdaderas o ambas falsas)\footnote{Es el caso cuando decimos \say{si y solo si}.}.
+\end{itemize}
+
+Ahora intentemosló usando negaciones. Veamos las tablas de verdad para algunas combinaciones con negaciones:
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{c c | c c c}
+        \(P\) & \(Q\) & \(\neg\, (P \land Q)\) & \(\neg\, P \lor \neg\, Q\) & \(\neg\, (P \lor Q)\) \\
+        \hline
+        V & V & F & F & F \\
+        V & F & V & V & F \\
+        F & V & V & V & F \\
+        F & F & V & V & V \\
+    \end{tabular}
+    \caption{Tablas de verdad con negaciones}
+    \label{tab:negation_truth_table}
+\end{table}
+
+Analicemos las columnas de esta tabla:
+\begin{itemize}
+    \item \(\neg\, (P \land Q)\): La negación de la conjunción es verdadera cuando al menos una de las proposiciones es falsa.
+    \item \(\neg\, P \lor \neg\, Q\): La disyunción de las negaciones es verdadera cuando al menos una de las proposiciones es falsa.
+    \item \(\neg\, (P \lor Q)\): La negación de la disyunción es verdadera solo cuando ambas proposiciones son falsas.
+\end{itemize}
+
+¿Cómo hacemos cuando hay más de dos premisas? La idea es la misma, pero la tabla de verdad se vuelve más grande. La solución es ir de a pares. Por ejemplo, para tres proposiciones \(P\), \(Q\) y \(R\), tendríamos \(2^3 = 8\) combinaciones posibles de verdad y falsedad.
+
+Consideremos tres proposiciones \(P\), \(Q\) y \(R\). Construyamos una tabla de verdad para \(\neg\, (P\land Q)\lor \neg\, R\).
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{c c c | c c c c}
+        \(P\) & \(Q\) & \(R\) & \(P \land Q\) & \(\neg\, (P \land Q)\) & \(\neg\, R\) & \(\neg\, (P \land Q) \lor \neg\, R\) \\
+        \hline
+        V & V & V & V & F & F & F \\
+        V & V & F & V & F & V & V \\
+        V & F & V & F & V & F & V \\
+        V & F & F & F & V & V & V \\
+        F & V & V & F & V & F & V \\
+        F & V & F & F & V & V & V \\
+        F & F & V & F & V & F & V \\
+        F & F & F & F & V & V & V \\
+    \end{tabular}
+    \caption{Tabla de verdad para tres proposiciones \(P\), \(Q\) y \(R\)}
+    \label{tab:three_prop_truth_table}
+\end{table}
+
+Notemos que en algunos casos, puede haber expresiones como $(P \lor \neg\, P)$ que siempre son verdaderas, mientras que hay otras como $(P \land \neg\, P)$ que siempre son falsas. A estos casos le vamos a dar una definición formal.
+\begin{definición}[Tautología y contradicción]
+    Sea \(P\) una proposición compuesta. Entonces:
+    \begin{itemize}
+        \item  Una \textbf{tautología} es una proposición que es verdadera en todas las combinaciones posibles de verdad y falsedad de sus componentes. Un ejemplo es \(P \lor \neg\, P\).
+        \item Una \textbf{contradicción} es una proposición que es falsa en todas las combinaciones posibles de verdad y falsedad de sus componentes. Un ejemplo es \(P \land \neg\, P\).
+    \end{itemize}
+\end{definición}
+
+
+\section{Leyes sobre la lógica}
+
+Las \textbf{leyes de De Morgan} son fundamentales en lógica proposicional:
+\begin{itemize}
+    \item \(\neg\, (P \land Q) \equiv \neg\, P \lor \neg\, Q\)\footnote{donde $\equiv$ denota equivalencia lógica}
+    \item \(\neg\, (P \lor Q) \equiv \neg\, P \land \neg\, Q\)
+\end{itemize}
+Estas leyes nos permiten transformar expresiones lógicas con negaciones de conjunciones y disyunciones en expresiones equivalentes sin esas negaciones.
+
+Sin embargo, tambien hay otras leyes.
+
+Las \textbf{leyes distributivas} son:
+\begin{itemize}
+    \item \(P \land (Q \lor R) \equiv (P \land Q) \lor (P \land R)\)
+    \item \(P \lor (Q \land R) \equiv (P \lor Q) \land (P \lor R)\)
+\end{itemize}
+
+Las \textbf{leyes de conmutatividad} son:
+\begin{itemize}
+    \item \(P \land Q \equiv Q \land P\)
+    \item \(P \lor Q \equiv Q \lor P\)
+\end{itemize}
+
+Las \textbf{leyes de asociatividad} son:
+\begin{itemize}
+    \item \(P \land (Q \land R) \equiv (P \land Q) \land R\)
+    \item \(P \lor (Q \lor R) \equiv (P \lor Q) \lor R\)
+\end{itemize}
+
+Las \textbf{leyes de idempotencia} son:
+\begin{itemize}
+    \item \(P \land P \equiv P\)
+    \item \(P \lor P \equiv P\)
+\end{itemize}
+
+Las \textbf{leyes de absorción} son:
+\begin{itemize}
+    \item \(P \land (P \lor Q) \equiv P\)
+    \item \(P \lor (P \land Q) \equiv P\)
+\end{itemize}
+
+Las \textbf{leyes condicionales} son:
+\begin{itemize}
+    \item \(P \rightarrow Q \equiv \neg\, P \lor Q\)
+    \item \(P \leftrightarrow Q \equiv (P \rightarrow Q) \land (Q \rightarrow P)\)
+\end{itemize}
+
+Finalmente, la \textbf{ley de la doble negación} es:
+$$\neg\, (\neg\, P) \equiv P$$
+
+Por otro lado, las tautologías y las contradicciones tienen sus propias leyes. Sea T una tautología y F una contradicción, entonces:
+\begin{itemize}
+    \item \(P \lor \text{T} \equiv \text{T}\)
+    \item \(P \land \text{T} \equiv P\)
+    \item \(\neg\, \text{T} \equiv \text{F}\)
+    \item \(P \lor \text{F} \equiv P\)
+    \item \(P \land \text{F} \equiv \text{F}\)
+\end{itemize}
+
+\section{Variables}
+En el razonamiento matemático, se sule hacer afirmaciones sobre \textbf{elementos genéricos} de un conjunto. Por ejemplo, podríamos decir \say{para todo número real \(x\), \(x^2 \geq 0\)}. Aquí, \(x\) es una \textbf{variable} que representa cualquier número real. Una variable es como representamos a este elemento genérico. De esta manera, cuando tenemos una premisa $P$ que aplica a un elemento genérico, podemos escribirla como $P(x)$, indicando que la verdad de $P$ depende del valor de la variable $x$.
+
+\begin{example}
+    Si \(P(x)\) es la proposición \say{\(x\) es un número par}, entonces:
+    \begin{itemize}
+        \item \(P(2)\) es verdadera, ya que 2 es un número par.
+        \item \(P(3)\) es falsa, ya que 3 no es un número par.
+    \end{itemize}
+\end{example}
+
+De esta manera, podemos combinar con lo que vimos anteriormente de conjuntos, y decir que \(P(x)\) es verdadera \(\forall x\in A\), o que existe algún \(x\in A\) para el cual \(P(x)\) es verdadera.
+
+\begin{example}
+    Sea \(P(x)\) la proposición \say{\(x^2 \geq 0\)}. Entonces:
+    \begin{itemize}
+        \item \(\forall x \in \mathbb{R}, P(x)\) es verdadera, ya que el cuadrado de cualquier número real es no negativo.
+        \item \(\exists x \in \mathbb{R}\) tal que \(P(x)\) es verdadera, por ejemplo, \(x = 2\).
+    \end{itemize}
+\end{example}
+
+De esta manera, la manera de escribir un conjunto por comprensión sería:
+$$A = \{ x \in S\, \mid P(x) \}$$
+
+y a este conjunto $A$ se lo conoce como el \textbf{verdadero conjunto} de la proposición $P(x)$ en el conjunto $S$. De esta manera, $y \in A$ es lo mismo que $P(y)$.
+
+
+Una variable libre es aquella que no está cuantificada, es decir, no está precedida por un cuantificador como \(\forall\) o \(\exists\). Por ejemplo, en la proposición \(P(x) : x > 0\), la variable \(x\) es libre. Sin embargo, en la proposición \(\forall x \in \mathbb{R}, P(x)\), la variable \(x\) está cuantificada y no es libre.
+
+De esta manera, se me ocurre pensar a $P(\cdot)$ como una función que toma un elemento de un conjunto y devuelve un valor de verdad (verdadero o falso). Si la variable está libre, entonces la función no está completamente definida hasta que se le asigne un valor específico a la variable. Es decir, a $A$ lo podemos pensar como la unión de dos conjuntos $T$ y $F$, donde $T$ es el conjunto de todos los elementos que hacen que $P(x)$ sea verdadero, y $F$ es el conjunto de todos los elementos que hacen que $P(x)$ sea falso. Luego, $P$ se define como la función $P: A\to \{\text{Verdadero}, \text{Falso}\}$:
+$$P(x)=\begin{cases}
+\text{Verdadero}, & \text{si } x \in T\\
+\text{Falso}, & \text{si } x \in F
+\end{cases}\;,\qquad x\in A $$
+
+\chapter{Cuantificadores lógicos}
+Como vimos, cuando escribimos $P(x)$, estamos diciendo que la verdad de la proposición depende del valor de la variable $x$, la cual puede ser libro, y por lo tanto $P(x)$ verdadera para algunos $x$ y falsa para otros. Sin embargo, no tenemos idea de \emph{cuantos} $x$ hacen que $P(x)$ sea verdadera o falsa. Para esto, usamos los \textbf{cuantificadores lógicos}.
+
+Cuando decimos que $P(x)$ es verdadera \(\forall x\in A\), estamos usando el cuantificador \textbf{universal} donde el símbolo \(\forall\) significa \say{para todo}. Esto indica que la proposición \(P(x)\) es verdadera para cada elemento \(x\) en el conjunto \(A\). En particular, escribimos $$\forall x\, P(x)$$.
+
+Por otro lado, cuando decimos que existe algún \(x\in A\) para el cual \(P(x)\) es verdadera, estamos usando el cuantificador \textbf{existencial} donde el símbolo \(\exists\) significa \say{existe}. Esto indica que hay al menos un elemento \(x\) en el conjunto \(A\) que hace que la proposición \(P(x)\) sea verdadera. En particular, escribimos $$\exists x\, P(x)$$. Este cuantificador no nos dice cuántos elementos cumplen la proposición, solo que al menos uno lo hace. Cuando queremos enfatizar que hay exactamente un elemento que cumple la proposición, usamos el cuantificador \(\exists !\), que significa \say{existe un único}.
+
+\begin{remark}
+    Generalmente, las palabras \say{todo}, \say{algún}, \say{todos} y \say{algunos} enunciadas en lenguaje natural se traducen a los cuantificadores lógicos \(\forall\) y \(\exists\) respectivamente. Sin embargo, es importante tener en cuenta el contexto, ya que en algunos casos estas palabras pueden tener significados diferentes. Por ejemplo, la frase \say{casi todos los estudiantes aprobaron el examen} no se traduce directamente a \(\forall\) o \(\exists\), sino que implica una mayoría, lo cual no es capturado por los cuantificadores estándar. Por lo tanto, siempre es crucial analizar el contexto para determinar la traducción adecuada.
+\end{remark}
+
+Al igual que $\neg$ afecta a la proposición que esta directamente delante, los cuantificadores afectan a toda la proposición que los sigue. Por ejemplo, no es lo mismo decir $(\forall x\, P(x))\rightarrow Q(x)$ que decir $\forall x\, (P(x)\rightarrow Q(x))$. En el primer caso, estamos diciendo que para todo $x$, si $P(x)$ es verdadera, entonces $Q(x)$ es verdadera. En el segundo caso, estamos diciendo que para todo $x$, la implicación entre $P(x)$ y $Q(x)$ es verdadera.
+
+Veamos ahora como negar proposiciones con cuantificadores. La negación de una proposición con un cuantificador cambia el cuantificador y niega la proposición interna. Es decir:
+\begin{itemize}
+    \item La negación de \(\forall x\, P(x)\) es \(\exists x\, \neg\, P(x)\). Esto significa que si no es cierto que \(P(x)\) es verdadera para todos los \(x\), entonces existe al menos un \(x\) para el cual \(P(x)\) es falsa.
+    \item La negación de \(\exists x\, P(x)\) es \(\forall x\, \neg\, P(x)\). Esto significa que si no existe ningún \(x\) para el cual \(P(x)\) es verdadera, entonces \(P(x)\) es falsa para todos los \(x\).
+\end{itemize}
+
+\begin{example}
+    Sea \(P(x)\) la proposición \say{\(x\) es un número par}. Entonces:
+    \begin{itemize}
+        \item La negación de \(\forall x \in \mathbb{Z}, P(x)\) es \(\exists x \in \mathbb{Z}, \neg\, P(x)\), lo que significa que existe al menos un número entero que no es par.
+        \item La negación de \(\exists x \in \mathbb{Z}, P(x)\) es \(\forall x \in \mathbb{Z}, \neg\, P(x)\), lo que significa que todos los números enteros no son pares.
+    \end{itemize}
+\end{example}
+
+\begin{example}
+    Analicemos la frase \say{Todos en en el aula tienen un compañero a quien les cae mal}. Si llamamos \(P(x, y)\) a la proposición \say{\(x\) le cae mal \(y\)}, a $C(x,y)$ a la proposición \say{\(y\) es compañero de \(x\)} y $A$ al conjunto de personas en el aula, podemos expresar la frase como:
+    $$\forall x \in A, \exists y \in A\, (C(x,y) \land P(x,y))$$
+\end{example}
+
+\begin{example}
+    Analicemos la siguiente frase \say{Nadie es perfecto}. Si llamamos \(P(x)\) a la proposición \say{\(x\) es perfecto} y \(A\) al conjunto de todas las personas, podemos expresar la frase como:
+    $$\neg\, \exists x \in A\, P(x)$$
+    Lo cual es equivalente a:
+    $$\forall x \in A\, \neg\, P(x)$$
+\end{example}
+
+\begin{remark}
+    Los cuantificadores lógicos pueden anidarse, es decir, podemos tener cuantificadores dentro de otros cuantificadores. Por ejemplo, en la proposición \(\forall x \in A, \exists y \in B\, P(x, y)\), estamos diciendo que para cada \(x\) en el conjunto \(A\), existe al menos un \(y\) en el conjunto \(B\) tal que la proposición \(P(x, y)\) es verdadera. El orden de los cuantificadores es crucial, ya que cambiarlo puede alterar el significado de la proposición. Por ejemplo, \(\exists y \in B, \forall x \in A\, P(x, y)\) tiene un significado diferente, indicando que existe un único \(y\) en \(B\) tal que para todos los \(x\) en \(A\), \(P(x, y)\) es verdadera.
+
+    Sin embargo, bajo el mismo cuantificador lógico, el orden no afecta el significado. Por ejemplo, \(\forall x \in A, \forall y \in B\, P(x, y)\) es equivalente a \(\forall y \in B, \forall x \in A\, P(x, y)\), y lo mismo aplica para el cuantificador existencial.
+\end{remark}
+
+\begin{remark}
+    El cuantificador universal se puede \emph{distribuir} sobre una conjunción. Es decir, la proposición \(\forall x\, (P(x) \land Q(x))\) es equivalente a \(\forall x\, P(x) \land \forall x\, Q(x)\). Esto se debe a que para que la proposición \(\forall x\, (P(x) \land Q(x))\) sea verdadera, \(P(x)\) y \(Q(x)\) deben ser verdaderas para todos los \(x\). Por lo tanto, podemos separar la conjunción en dos afirmaciones universales independientes.
+
+    Sin embargo, el cuantificador existencial no se puede distribuir de la misma manera sobre una conjunción. La proposición \(\exists x\, (P(x) \land Q(x))\) no es equivalente a \(\exists x\, P(x) \land\exists x\, Q(x)\). Si tomamos la proposición $P$ igual a \say{el chico es fachero} y a $Q$ igual a \say{el chico tiene novia}, efectivamente existe un chico ($\exists x$) que sea fachero ($P(x)$) y tenga novia ($Q(x)$) (Messi). No obstante, no podemos distribuir el cuantificador existencial: pues existen chicos que son facheros y no tienen novia (yo).
+\end{remark}
+
+Notemos en este último ejemplo un detalle. Pudimos escribir la frase de dos maneras distintas pero equivalentes. Este caso no es un ejemplo aislado, sino que efectivamente hay una equivalencia general entre el cuantificador existencial y el universal a través de la negación. Es decir, negar una afirmación universal es equivalente a afirmar una existencia negativa, y viceversa. Estos dos siguientes resultados, se los conocen como las leyes de negación de cuantificadores:
+\begin{itemize}
+    \item \(\neg\, (\forall x\, P(x)) \equiv \exists x\, \neg\, P(x)\)
+    \item \(\neg\, (\exists x\, P(x)) \equiv \forall x\, \neg\, P(x)\)
+\end{itemize}
+
+Combinando estas leyes con las vistas anteriormente sobre la lógica proposicional, podemos manipular y transformar proposiciones lógicas con cuantificadores de manera sistemática. En particular, podemos reexpresar una afirmación negativa como una afirmación positiva equivalente que sea más fácil de entender. Esto nos será de mucha ayuda cuado vayamos a demostrar cosas. Veamos dos ejemplo
+
+\begin{example}
+    Neguemos la siguiente afirmación y reexpresemosla de manera positiva: $A\subseteq B$.
+
+    Sabemos que $A\subseteq B$ es lo mismo que decir $\forall x\, (x\in A\rightarrow x\in B)$. Negando esto, tenemos:
+    $$\neg\,\big(\forall x\, (x\in A\rightarrow x\in B)\big)$$
+    Usando la ley de negación de cuantificadores, escribimos:
+    $$\exists x\, \neg\, (x\in A\rightarrow x\in B)$$
+    Luego, usando la ley condicional, tenemos:
+    $$\exists x\, \neg\, (\neg\, (x\in A) \lor (x\in B))$$
+    Finalmente, usando las leyes de De Morgan, llegamos a:
+    $$\exists x\, \big((x\in A) \land \neg\, (x\in B)\big)$$
+\end{example}
+
+\begin{example}
+    Neguemos la siguiente afirmación y reexpresemosla de manera positiva: \say{Todos tenemos un familiar que nos cae mal}.
+
+    Primero escribamos la proposición original. Llamemos a $F(x,y)$ a la proposición \say{\(y\) es familiar de \(x\)} y a \(B(x,y)\) a la proposición \say{\(x\) le bien mal \(y\)}. Entonces la afirmación original es $$\forall x\,\exists y\,\big(F(x,y)\land\neg B(x,y)\big)$$
+    Ahora negemosla,
+    $$\neg\, \bigg(\forall x\,\exists y\, \big(F(x,y)\land\neg B(x,y)\big)\bigg)$$
+    Usando la ley de negación de cuantificadores, tenemos:
+    $$\exists x\, \neg\, \bigg(\exists y\, \big(F(x,y)\land\neg B(x,y)\big)\bigg)$$
+    Luego, aplicando nuevamente la ley de negación de cuantificadores, obtenemos:
+    $$\exists x\, \forall y\, \neg\, \big(F(x,y)\land\neg B(x,y)\big)$$
+    Luego, usando las leyes de De Morgan, llegamos a:
+    $$\exists x\, \forall y\, \big(\neg F(x,y) \lor B(x,y)\big)$$
+    Finalmente, usando la ley condicional, podemos reescribirlo como:
+    $$\exists x\, \forall y\, \big(F(x,y) \rightarrow B(x,y)\big)$$
+    Notemos como se puede traducir esto al español. Decimos \say{existe alguna persona tal que toda otra persona que es su familiar, este le cae bien}. Es decir, \textbf{alguien} no tiene ningún familiar que le caiga mal.
+\end{example}
+
+Notemos, que como vimos anteriormente, podemos analizar las afirmaciones y proposiciones con conjuntos. Ahora, como vimos en el capítulo anterior, existe un conjunto particular que es subconjunto de todos: el conjunto vacío. Veamos como se relaciona esto con los cuantificadores lógicos.
+
+Si decimos $\exists x\in X P(x)$ (donde $X$ es un conjunto mayor sobre donde $P$ decide si $x$ es verdadero o falso bajo $X$) notemos que podemos escribir la siguiente proposición $\forall x\in X\, P(x)$ utilizando la ley de negación de cuantificadores como $\neg\, \exists x\in X\, \neg P(x)$. Sin embargo, si $X=\varnothing$, entonces $\exists x\in \varnothing\, \neg P(x)$ es falso, pues no existe ningún elemento en el conjunto vacío. Luego, su negación $\neg\, \exists x\in \varnothing\, \neg P(x)$ es verdadera. Por lo tanto, concluimos que:
+\begin{itemize}
+    \item \(\forall x \in \varnothing\, P(x)\) es verdadera para cualquier proposición \(P(x)\).
+    \item \(\exists x \in \varnothing\, P(x)\) es falsa para cualquier proposición \(P(x)\).
+\end{itemize}
+Los matemáticos dicen que dicha prosición es \textbf{vacuamente verdadera}\footnote{La defición de \say{vascuo} según la RAE es \say{vacío, falto de contenido}.}.
+
+

@@ -1,0 +1,1388 @@
+Ya terminamos de entender que es un espacio vectorial. Acá, el término \say{transformación} es una forma cool de decir \say{función}. En algunos libros en vez de llamarlo transformación lineal dicen \say{mapa lineal}. 
+
+Primero voy a tener que explicar brevemente que es un subespacio, para que la explicación del tema de transformaciones lineales se sienta más flexible. Luego voy a explicar que es una transformación lineal. El siguiente paso es entender en profundidad las propiedades de las transformaciones lineales y algunos casos especiales. Luego introduciremos lo que es una matriz y su relación con los vectores y todo lo visto hasta ahora. Finalmente entenderemos la base de la invertibilidad.
+
+Vamos a trabajar con un espacio vectorial $F$ genérico. Si se desea, se puede imaginar que $F\subseteq\R^n$ (por ejemplo, $F=\R^2$ o $F=\R^3$), que es el caso más común cuando lo representamos geométricamente.
+
+\section{Transformaciones Lineales}
+\begin{definición}[Transformación lineal]
+    Sean $V$ y $U$ dos subespacios vectoriales de $F$ una \textbf{transformación lineal} desde $V$ a $U$ es una función $T:V\to U$ que cumple las siguientes propiedades
+    \begin{enumerate}
+        \item \textbf{Aditividad} $T(v+w)=T(v)+T(w)\qquad\forall v,w\in V$
+        \item \textbf{Homogeneidad} $T(\lambda v)=\lambda\,T(v)\qquad\forall\lambda\in \R\quad\forall v\in V$
+    \end{enumerate}
+\end{definición}
+
+\begin{remark}
+    Para denotar una transformación lineal se suele escribir tanto $T(v)$ como $Tv$ y representan exactamente lo mismo.
+\end{remark}
+
+\begin{remark}[Notación cuidado con $\mathcal{L}$]
+En la primera unidad (span) usamos una notación del estilo $\mathcal{L}[\cdot]$ para hablar del \textbf{espacio generado} (por ejemplo $\mathcal{L}[\vec v]$ como la recta generada por un vector).Eso no es lo mismo que lo que haremos ahora.
+
+A partir de esta sección, usaremos
+\[
+\mathcal{L}(V,U)
+\]
+para denotar el \textbf{conjunto de todas las transformaciones lineales} que van de $V$ a $U$ es decir
+\[
+\mathcal{L}(V,U)=\{\,T:V\to U\;|\;T\text{ es lineal}\,\}
+\]
+Son dos ideas diferentes una habla de \emph{vectores} y combinaciones lineales (span) la otra habla de \emph{funciones} que preservan suma y producto escalar.
+\end{remark}
+
+\begin{remark}
+Notemos que $\mathcal{L}(V,V)$ representa las transformaciones lineales de $V$ en sí mismo. A esas transformaciones muchas veces se las llama \emph{operadores lineales} (pero por ahora nos quedamos con la idea general $V\to U$).
+\end{remark}
+
+Aquí algunos ejemplos de transformaciones lineales.
+
+\begin{example}[Proyección sobre el eje $x$ en $\mathbb{R}^2$]
+Definimos
+\[
+P:\mathbb{R}^2\to\mathbb{R}^2\qquad P(x,y)=(x,0)
+\]
+$P$ es lineal porque para $\alpha,\beta\in\R$ y $(x_1,y_1),(x_2,y_2)\in\R^2$
+\begin{align*}
+P(\alpha(x_1,y_1)+\beta(x_2,y_2))
+&= P(\alpha x_1+\beta x_2,\alpha y_1+\beta y_2)\\
+&= (\alpha x_1+\beta x_2,0)\\
+&= \alpha P(x_1,y_1)+\beta P(x_2,y_2)
+\end{align*}
+\end{example}
+
+\begin{example}[Multiplicación por $t$ en el espacio de polinomios]
+Sea $\mathcal{P}_n$ el espacio de polinomios reales de grado $\le n$. Definimos
+\[
+M:\mathcal{P}_n\to\mathcal{P}_{n+1}\qquad (Mp)(t)=t\,p(t)
+\]
+Entonces $M$ es lineal porque para $p,q\in\mathcal{P}_n$ y $\alpha,\beta\in\mathbb{R}$
+\[
+M(\alpha p+\beta q)(t)=t(\alpha p(t)+\beta q(t))
+=\alpha\,t p(t)+\beta\,t q(t)
+=\alpha (Mp)(t)+\beta (Mq)(t)
+\]
+\end{example}
+
+\begin{example}[Integral definida como funcional lineal]
+Sea $C([0,1])$ el espacio de funciones continuas en $[0,1]$. Definimos
+\[
+I:C([0,1])\to\mathbb{R}\qquad I(f)=\int_0^1 f(t)\,dt
+\]
+Entonces $I$ es lineal porque
+\[
+I(\alpha f+\beta g)=\int_0^1 (\alpha f(t)+\beta g(t))\,dt
+=\alpha\int_0^1 f(t)\,dt+\beta\int_0^1 g(t)\,dt
+=\alpha I(f)+\beta I(g)
+\]
+\end{example}
+
+\begin{example}[La transformación (o función) cero]
+Sean $V$ y $W$ espacios vectoriales. Definimos
+\[
+Z:V\to W\qquad Z(v)=0_W \quad \text{para todo } v\in V
+\]
+Entonces $Z$ es lineal porque para $u,v\in V$ y $\alpha,\beta\in\mathbb{R}$
+\[
+Z(\alpha u+\beta v)=0_W=\alpha 0_W+\beta 0_W=\alpha Z(u)+\beta Z(v)
+\]
+\end{example}
+
+\begin{example}[Derivación en el espacio de polinomios]
+Sea $\mathcal{P}_n$ el espacio de polinomios reales de grado $\le n$. Definimos
+\[
+D:\mathcal{P}_n\to\mathcal{P}_{n-1}\qquad D(p)=p'
+\]
+Entonces $D$ es lineal porque para $p,q\in\mathcal{P}_n$ y $\alpha,\beta\in\mathbb{R}$
+\[
+D(\alpha p+\beta q)=(\alpha p+\beta q)'=\alpha p'+\beta q'=\alpha D(p)+\beta D(q)
+\]
+\emph{Ejemplo concreto} si $p(t)=3t^2-2t+1$, entonces $D(p)(t)=6t-2$.
+\end{example}
+
+\begin{example}[Un ejemplo que \textbf{no} es lineal traslación]
+Definimos $A:\R^2\to\R^2$ por
+\[
+A(x,y)=(x+1,y)
+\]
+No es lineal porque una transformación lineal siempre cumple $T(\mathbf 0)=\mathbf 0$ pero acá
+\[
+A(0,0)=(1,0)\neq (0,0)
+\]
+Este es un buen test rápido si $T(\mathbf 0)\neq \mathbf 0$ entonces $T$ no puede ser lineal.
+\end{example}
+
+\medskip
+
+Aquí un lema que resulta fundamental para entender la relevancia de la base de un espacio vectorial \textbf{una transformación lineal queda completamente determinada por lo que hace en una base}.
+
+\begin{lema}[Extensión lineal a partir de una base]\label{lem:extension_lineal}
+    Supongamos que $v_1,\dots,v_n$ componen una base de $V$ y que $u_1,\dots,u_n\in U$. Entonces existe una \textbf{única} transformación lineal $T:V\to U$ tal que
+    \[
+    T(v_k)=u_k\hspace{1em}\forall k=1,2,\dots,n
+    \]
+\end{lema}
+
+\begin{proof}
+\textbf{Existencia} Como $v_1,\dots,v_n$ es base, cualquier $v\in V$ se escribe de manera única como
+\[
+v=a_1v_1+\cdots+a_nv_n
+\]
+Definimos $T$ por
+\[
+T(v):=a_1u_1+\cdots+a_nu_n
+\]
+Esta definición tiene sentido porque los $a_i$ están bien definidos y además $T(v_k)=u_k$ para todo $k$ tomando $a_k=1$ y el resto $0$.
+Ahora verificamos linealidad si $v=\sum a_iv_i$ y $w=\sum b_iv_i$ entonces
+\[
+T(v+w)=T\Bigl(\sum (a_i+b_i)v_i\Bigr)=\sum (a_i+b_i)u_i=\sum a_iu_i+\sum b_iu_i=T(v)+T(w)
+\]
+y si $\lambda\in\R$
+\[
+T(\lambda v)=T\Bigl(\sum (\lambda a_i)v_i\Bigr)=\sum (\lambda a_i)u_i=\lambda \sum a_iu_i=\lambda T(v)
+\]
+
+\textbf{Unicidad} Si $S:V\to U$ también es lineal y cumple $S(v_k)=u_k$ entonces para cualquier $v=\sum a_iv_i$
+\[
+S(v)=S\Bigl(\sum a_iv_i\Bigr)=\sum a_iS(v_i)=\sum a_iu_i=T(v)
+\]
+Luego $S=T$.
+\end{proof}
+
+\begin{remark}[Nota de color para más adelante matrices]
+Más adelante, cuando introduzcamos matrices, este lema se vuelve extremadamente concreto elegir una base en $V$ y una base en $U$ permite describir $T$ con una matriz y la información esencial de $T$ queda codificada en lo que hace sobre los vectores de la base. Cuando llegues a matrices vale la pena volver a leer el Lema \ref{lem:extension_lineal}.
+\end{remark}
+
+\subsection*{Operaciones algebraicas sobre $\mathcal{L}(V,U)$}
+Ahora vamos a querer estudiar si podemos hacer \say{álgebra} sobre nuestro conjunto de transformaciones lineales.
+
+\begin{definición}[Suma y multiplicación escalar sobre $\mathcal{L}(V,U)$]
+    Supongamos que $S,T\in\mathcal{L}(V,U)$ y $\lambda \in \R$. La suma se define como
+    \[
+    (S+T)(v)=S(v)+T(v)
+    \]
+    mientras que la multiplicación escalar se define como
+    \[
+    (\lambda T)(v)=\lambda\,T(v)
+    \]
+    para todo $v\in V$
+    \label{def: operaciones sobre L(V,U)}
+\end{definición}
+
+\begin{corollary}
+    Se puede demostrar que
+    \[
+    S+T\in\mathcal{L}(V,U)
+    \qquad
+    \lambda T\in\mathcal{L}(V,U)
+    \]
+\end{corollary}
+
+\begin{corollary}
+    $\mathcal{L}(V,U)$ junto con la suma y la multiplicación escalar definidas en la Definición \ref{def: operaciones sobre L(V,U)} implican que $\mathcal{L}(V,U)$ es un espacio vectorial
+\end{corollary}
+
+\subsection*{Producto de transformaciones lineales}
+Ahora queda preguntarnos si podemos multiplicar dos transformaciones lineales. La respuesta es que no siempre sólo tiene sentido cuando el codominio de una coincide con el dominio de la otra. Esto es exactamente la composición de funciones.
+
+\begin{definición}[Producto (composición) de transformaciones lineales]
+Sea $T\in \mathcal{L}(V,U)$ y sea $S\in \mathcal{L}(U,W)$. Entonces el producto $ST\in \mathcal{L}(V,W)$ se define como
+\[
+(ST)(v)=S(T(v))\qquad\forall v\in V
+\]
+\end{definición}
+
+\begin{remark}
+    En otras palabras $ST$ es lo mismo que $S\circ T$ primero aplicamos $T$ y luego aplicamos $S$.
+\end{remark}
+
+Lo bueno del producto de transformaciones lineales es que posee las siguientes propiedades siempre que los productos tengan sentido
+
+\begin{itemize}
+    \item \emph{Asociatividad}  $$(T_1T_2)T_3=T_1(T_2T_3)$$
+    \item \emph{Identidad} si $I_V:V\to V$ e $I_U:U\to U$ son las identidades entonces
+    \[
+    T I_V = T
+    \qquad
+    I_U T = T
+    \]
+    para todo $T\in \mathcal{L}(V,U)$.
+    \item \emph{Propiedad distributiva}
+    \[
+    (S_1+S_2)T=S_1T+S_2T
+    \qquad\text{y}\qquad
+    S(T_1+T_2)=ST_1+ST_2
+    \]
+    para todos $T,T_1,T_2\in \mathcal{L}(V,U)$ y para todos $S,S_1,S_2\in\mathcal{L}(U,W)$.
+\end{itemize}
+
+Sin embargo tenemos que tener en cuenta algo muy importante y es que el producto de transformaciones lineales \textbf{no es conmutativo}. Es decir que \textbf{no es necesariamente cierto} que
+\[
+ST=TS
+\]
+
+\begin{example}[Ejemplo concreto de no conmutatividad]
+En $\R^2$, tomemos la proyección $P(x,y)=(x,0)$ y la rotación $R(x,y)=(-y,x)$. Entonces
+\[
+(PR)(x,y)=P(-y,x)=(-y,0)
+\]
+mientras que
+\[
+(RP)(x,y)=R(x,0)=(0,x)
+\]
+Como en general $(-y,0)\neq (0,x)$ concluimos que $PR\neq RP$.
+\end{example}
+
+\section{Espacios nulos y rangos}
+En esta sección vamos a presentar dos subespacios que están íntimamente conectados con cada transformación lineal.
+La idea es simple.
+Una transformación lineal $T:V\to U$ toma vectores de $V$ y los manda a $U$.
+Entonces hay dos preguntas naturales.
+Cuáles son los vectores que $T$ manda a cero.
+Y cuáles son los vectores de $U$ que efectivamente aparecen como salida de $T$.
+
+Para varias de las demostraciones vamos a valernos de la siguiente proposición.
+
+\begin{proposición}\label{prop:T0}
+Supongamos que $T\in\mathcal{L}(V,U)$.
+Entonces $T(0)=0$.
+\end{proposición}
+
+\begin{proof}
+Como $0=0+0$, por aditividad se cumple
+\[
+T(0)=T(0+0)=T(0)+T(0)
+\]
+Restando $T(0)$ en ambos lados queda $T(0)=0$.
+\end{proof}
+
+\subsection*{Espacio nulo}
+
+\begin{definición}[Espacio nulo]
+Para cada transformación lineal $T\in\mathcal{L}(V,U)$, el espacio nulo (\emph{null space}) de $T$ es el subconjunto de $V$ formado por aquellos vectores que $T$ lleva a cero
+\[
+\operatorname{null}T=\{v\in V:T(v)=0\}
+\]
+\end{definición}
+
+\begin{remark}
+Algunos matemáticos utilizan el término \textbf{kernel} en vez de espacio nulo y lo denotan como $\ker(T)$.
+En ese lenguaje $\ker(T)=\operatorname{null}T$.
+\end{remark}
+
+Una primera observación importante es que el vector cero siempre pertenece al espacio nulo.
+Esto vale para cualquier transformación lineal.
+
+\begin{remark}
+Como $T(0)=0$ por la \Cref{prop:T0}, se cumple $0\in\operatorname{null}T$.
+\end{remark}
+
+Lo más interesante es que el espacio nulo de toda transformación lineal es un subespacio de su dominio.
+
+\begin{proposición}\label{prop:null_subespacio}
+Supongamos que $T\in\mathcal{L}(V,U)$.
+Entonces $\operatorname{null}T$ es un subespacio de $V$.
+\end{proposición}
+
+\begin{proof}
+Usamos el criterio práctico de subespacio.
+Primero, $0\in\operatorname{null}T$ porque $T(0)=0$.
+
+Segundo, si $v,w\in\operatorname{null}T$ entonces $T(v)=0$ y $T(w)=0$.
+Por linealidad
+\[
+T(v+w)=T(v)+T(w)=0+0=0
+\]
+Luego $v+w\in\operatorname{null}T$.
+
+Tercero, si $v\in\operatorname{null}T$ y $\lambda\in\R$, entonces $T(v)=0$.
+Por homogeneidad
+\[
+T(\lambda v)=\lambda T(v)=\lambda\cdot 0=0
+\]
+Luego $\lambda v\in\operatorname{null}T$.
+\end{proof}
+
+\begin{example}[Ejemplo rápido en $\R^2$]
+Sea $T:\R^2\to\R^2$ dada por $T(x,y)=(x,0)$.
+Entonces
+\[
+\operatorname{null}T=\{(x,y)\in\R^2:T(x,y)=(0,0)\}
+\]
+Como $T(x,y)=(x,0)$, esto implica $x=0$.
+Luego
+\[
+\operatorname{null}T=\{(0,y):y\in\R\}
+\]
+Es decir, el eje $y$.
+\end{example}
+
+\begin{example}[Ejemplo extremo]
+Si $Z:V\to U$ es la transformación cero, $Z(v)=0$ para todo $v$, entonces
+\[
+\operatorname{null}Z=V
+\]
+\end{example}
+
+\begin{example}[Ejemplo extremo]
+Si $I:V\to V$ es la identidad, $I(v)=v$, entonces
+\[
+\operatorname{null}I=\{0\}
+\]
+\end{example}
+
+De hecho, el espacio nulo está íntimamente relacionado con la inyectividad.
+
+\begin{definición}[Inyectividad]
+Una función $T:V\to U$ se dice \textbf{inyectiva} si $T(u)=T(v)$ implica $u=v$.
+\end{definición}
+
+Podemos pensar la inyectividad de la siguiente forma.
+Un mismo output no puede provenir de dos inputs distintos.
+
+\begin{teorema}\label{thm:inyectiva_null}
+Sea $T\in\mathcal{L}(V,U)$.
+Entonces $T$ es inyectiva si y solo si $\operatorname{null}T=\{0\}$.
+\end{teorema}
+
+\begin{proof}
+Supongamos primero que $T$ es inyectiva.
+Sea $v\in\operatorname{null}T$.
+Entonces $T(v)=0$.
+Pero también $T(0)=0$.
+Como $T$ es inyectiva se sigue que $v=0$.
+Luego $\operatorname{null}T=\{0\}$.
+
+Ahora supongamos que $\operatorname{null}T=\{0\}$.
+Tomemos $u,v\in V$ tales que $T(u)=T(v)$.
+Entonces
+\[
+T(u)-T(v)=0
+\]
+Por linealidad
+\[
+T(u-v)=T(u)-T(v)=0
+\]
+Luego $u-v\in\operatorname{null}T$.
+Como $\operatorname{null}T=\{0\}$, concluimos $u-v=0$, es decir $u=v$.
+Así $T$ es inyectiva.
+\end{proof}
+
+\begin{remark}
+El \Cref{thm:inyectiva_null} se usa todo el tiempo.
+Muchas veces es más fácil estudiar $\operatorname{null}T$ que trabajar directamente con la definición de inyectividad.
+\end{remark}
+
+% ------------------------------------------------------------
+\subsection*{Rango y sobreyectividad}
+
+\begin{definición}[Rango]
+Para cada transformación lineal $T\in\mathcal{L}(V,U)$, el \textbf{rango} de $T$ es el subconjunto de $U$ formado por todos los vectores que aparecen como salida de $T$
+\[
+\operatorname{range}T=\{T(v):v\in V\}
+\]
+\end{definición}
+
+\begin{remark}
+El rango también se llama \textbf{imagen} y se suele denotar como $\operatorname{Im}(T)$.
+En ese lenguaje $\operatorname{Im}(T)=\operatorname{range}T$.
+\end{remark}
+
+\begin{proposición}\label{prop:range_subespacio}
+Si $T\in\mathcal{L}(V,U)$, entonces $\operatorname{range}T$ es un subespacio de $U$.
+\end{proposición}
+
+\begin{proof}
+Usamos el criterio práctico de subespacio.
+Primero, $0\in\operatorname{range}T$ porque $0=T(0)$ por la \Cref{prop:T0}.
+
+Segundo, si $y_1,y_2\in\operatorname{range}T$, entonces existen $v_1,v_2\in V$ tales que $y_1=T(v_1)$ y $y_2=T(v_2)$.
+Entonces
+\[
+y_1+y_2=T(v_1)+T(v_2)=T(v_1+v_2)
+\]
+Luego $y_1+y_2\in\operatorname{range}T$.
+
+Tercero, si $y\in\operatorname{range}T$, existe $v\in V$ tal que $y=T(v)$.
+Para $\lambda\in\R$
+\[
+\lambda y=\lambda T(v)=T(\lambda v)
+\]
+Luego $\lambda y\in\operatorname{range}T$.
+\end{proof}
+
+\begin{example}[Proyección en $\R^2$]
+Sea $P:\R^2\to\R^2$ dada por $P(x,y)=(x,0)$.
+Entonces
+\[
+\operatorname{range}P=\{(x,0):x\in\R\}
+\]
+Es decir, el eje $x$.
+En este ejemplo el null space es el eje $y$ y el range es el eje $x$.
+\end{example}
+
+\begin{example}[Rango de la transformación cero]
+Si $Z:V\to U$ es la transformación cero, entonces
+\[
+\operatorname{range}Z=\{0\}
+\]
+\end{example}
+
+\begin{definición}[Sobreyectividad]
+Una función $T:V\to U$ se llama \textbf{sobreyectiva} si su rango es igual a $U$.
+Es decir, si para todo $u\in U$ existe $v\in V$ tal que $T(v)=u$.
+\end{definición}
+
+\begin{remark}
+Sobreyectiva significa que ninguna parte del codominio queda afuera.
+Todo vector de $U$ aparece como salida de $T$.
+\end{remark}
+
+% ------------------------------------------------------------
+\subsection*{El teorema fundamental de las transformaciones lineales}
+
+Este teorema conecta la dimensión del dominio con la dimensión del espacio nulo y la dimensión del rango.
+Es el punto de partida para entender por qué aparecen soluciones no triviales en sistemas homogéneos y por qué algunos sistemas no tienen solución.
+
+\begin{teorema}[Teorema Fundamental de las Transformaciones Lineales]\label{thm:fundamental_TL}
+Supongamos que $V$ es de dimensión finita y que $T\in\mathcal{L}(V,U)$.
+Entonces $\operatorname{range}T$ es de dimensión finita y además
+\[
+\dim V=\dim(\operatorname{null}T)+\dim(\operatorname{range}T)
+\]
+\end{teorema}
+
+\begin{proof}
+Sea $k=\dim(\operatorname{null}T)$ y tomemos una base del espacio nulo
+\[
+(n_1,\dots,n_k)
+\]
+Como $\operatorname{null}T$ es un subespacio de $V$ y $V$ es finito dimensional, podemos extender esta lista a una base de $V$
+\[
+(n_1,\dots,n_k,v_{k+1},\dots,v_n)
+\]
+donde $n=\dim V$.
+
+Consideremos ahora los vectores en $U$
+\[
+T(v_{k+1}),\dots,T(v_n)
+\]
+Afirmamos que generan $\operatorname{range}T$.
+Tomemos cualquier $y\in\operatorname{range}T$.
+Por definición, $y=T(v)$ para algún $v\in V$.
+Escribimos $v$ en la base de $V$
+\[
+v=a_1n_1+\cdots+a_kn_k+a_{k+1}v_{k+1}+\cdots+a_nv_n
+\]
+Aplicamos $T$ y usamos linealidad
+\[
+T(v)=a_1T(n_1)+\cdots+a_kT(n_k)+a_{k+1}T(v_{k+1})+\cdots+a_nT(v_n)
+\]
+Pero como $n_i\in\operatorname{null}T$, se cumple $T(n_i)=0$.
+Entonces
+\[
+T(v)=a_{k+1}T(v_{k+1})+\cdots+a_nT(v_n)
+\]
+Esto muestra que cualquier $y=T(v)$ es combinación lineal de $T(v_{k+1}),\dots,T(v_n)$.
+Luego esos vectores generan el rango.
+
+Ahora mostramos que además son linealmente independientes.
+Supongamos que
+\[
+c_{k+1}T(v_{k+1})+\cdots+c_nT(v_n)=0
+\]
+Por linealidad
+\[
+T\bigl(c_{k+1}v_{k+1}+\cdots+c_nv_n\bigr)=0
+\]
+Entonces el vector
+\[
+w=c_{k+1}v_{k+1}+\cdots+c_nv_n
+\]
+pertenece a $\operatorname{null}T$.
+Pero $\operatorname{null}T$ tiene base $(n_1,\dots,n_k)$, así que también podemos escribir
+\[
+w=b_1n_1+\cdots+b_kn_k
+\]
+Entonces tenemos
+\[
+b_1n_1+\cdots+b_kn_k-c_{k+1}v_{k+1}-\cdots-c_nv_n=0
+\]
+Esta es una combinación lineal de la base completa $(n_1,\dots,n_k,v_{k+1},\dots,v_n)$ que da cero.
+Como esa lista es una base, es linealmente independiente, y por lo tanto todos los coeficientes deben ser cero.
+En particular
+\[
+c_{k+1}=\cdots=c_n=0
+\]
+Luego $T(v_{k+1}),\dots,T(v_n)$ son independientes.
+
+Concluimos que $(T(v_{k+1}),\dots,T(v_n))$ es una base de $\operatorname{range}T$.
+Por lo tanto
+\[
+\dim(\operatorname{range}T)=n-k
+\]
+Reordenando
+\[
+n=k+\dim(\operatorname{range}T)
+\]
+y como $n=\dim V$ y $k=\dim(\operatorname{null}T)$ obtenemos
+\[
+\dim V=\dim(\operatorname{null}T)+\dim(\operatorname{range}T)
+\]
+\end{proof}
+
+\begin{remark}
+Este teorema también se conoce como teorema rango-nulidad.
+Dice que la dimensión del dominio se reparte entre
+\begin{itemize}
+\item la parte que colapsa a cero, que es el espacio nulo
+\item la parte que efectivamente produce salidas distintas, que es el rango
+\end{itemize}
+\end{remark}
+
+\begin{example}[Un ejemplo que muestra la fórmula]
+Tomemos $T:\R^3\to\R^2$ dada por
+\[
+T(x,y,z)=(x+y,y+z)
+\]
+El espacio nulo se obtiene resolviendo
+\[
+x+y=0\qquad y+z=0
+\]
+Entonces $x=-y$ y $z=-y$ y
+\[
+(x,y,z)=y(-1,1,-1)
+\]
+Luego
+\[
+\dim(\operatorname{null}T)=1
+\]
+Como $\dim(\R^3)=3$, el teorema dice que
+\[
+\dim(\operatorname{range}T)=3-1=2
+\]
+En este caso el rango es todo $\R^2$, así que la transformación es sobreyectiva.
+\end{example}
+
+% ------------------------------------------------------------
+\subsection*{Consecuencias inmediatas por dimensión}
+
+Ahora que tenemos el \Cref{thm:fundamental_TL}, podemos deducir dos hechos que se usan muchísimo.
+
+\begin{proposición}\label{prop:no_inyectiva_dim}
+Supongamos que $V$ y $U$ son espacios vectoriales de dimensión finita y que
+\[
+\dim V>\dim U
+\]
+Entonces no existe transformación lineal $T:V\to U$ que sea inyectiva.
+\end{proposición}
+
+\begin{proof}
+Supongamos por contradicción que existe $T:V\to U$ inyectiva.
+Entonces por el \Cref{thm:inyectiva_null} se cumple $\operatorname{null}T=\{0\}$ y por lo tanto
+\[
+\dim(\operatorname{null}T)=0
+\]
+Por el \Cref{thm:fundamental_TL}
+\[
+\dim(\operatorname{range}T)=\dim V
+\]
+Pero $\operatorname{range}T$ es subespacio de $U$, luego
+\[
+\dim(\operatorname{range}T)\le \dim U
+\]
+Entonces $\dim V\le \dim U$, contradicción con $\dim V>\dim U$.
+\end{proof}
+
+\begin{proposición}\label{prop:no_sobreyectiva_dim}
+Supongamos que $V$ y $U$ son espacios vectoriales de dimensión finita y que
+\[
+\dim V<\dim U
+\]
+Entonces no existe transformación lineal $T:V\to U$ que sea sobreyectiva.
+\end{proposición}
+
+\begin{proof}
+Supongamos por contradicción que existe $T:V\to U$ sobreyectiva.
+Entonces $\operatorname{range}T=U$ y por lo tanto
+\[
+\dim(\operatorname{range}T)=\dim U
+\]
+Por el \Cref{thm:fundamental_TL}
+\[
+\dim(\operatorname{range}T)=\dim V-\dim(\operatorname{null}T)\le \dim V
+\]
+Luego $\dim U\le \dim V$, contradicción con $\dim V<\dim U$.
+\end{proof}
+
+\begin{example}[Ejemplo que fija la idea]
+En $\R^2$ no puede existir una transformación lineal $T:\R^2\to\R^3$ que sea sobreyectiva.
+Por más que construyas una regla lineal, tus salidas viven en un subespacio de a lo sumo dimensión $2$ dentro de $\R^3$.
+Nunca vas a poder cubrir todo $\R^3$.
+\end{example}
+
+\begin{example}[Otro ejemplo]
+En $\R^3$ no puede existir una transformación lineal $T:\R^3\to\R^2$ que sea inyectiva.
+Intuitivamente siempre hay una dirección distinta de cero que se aplasta y termina en el mismo punto de salida que otra.
+Eso se ve porque el null space necesariamente tiene dimensión al menos $1$.
+\end{example}
+
+% ------------------------------------------------------------
+\subsection*{Conexión con sistemas de ecuaciones lineales}
+
+Veremos más adelante que el \Cref{thm:fundamental_TL} y las Proposiciones \ref{prop:no_inyectiva_dim} y \ref{prop:no_sobreyectiva_dim} son fundamentales para entender sistemas de ecuaciones lineales.
+No vamos a spoilear demasiado, pero la idea general es esta.
+
+Cuando escribimos un sistema lineal homogéneo como
+\[
+Ax=0
+\]
+estamos buscando los vectores que se mandan a cero bajo una transformación lineal.
+Ese conjunto de soluciones es exactamente el espacio nulo.
+
+\begin{teorema}\label{thm:homogeneo_mas_vars}
+Un sistema de ecuaciones lineales homogéneo con más variables que ecuaciones tiene solución no nula.
+\end{teorema}
+
+\begin{proof}
+Pensá el sistema como una transformación lineal $T:\R^n\to\R^m$.
+El sistema $Ax=0$ es lo mismo que $T(x)=0$, y sus soluciones forman $\operatorname{null}T$.
+
+Como $\dim(\R^n)=n$ y $\dim(\R^m)=m$, por el \Cref{thm:fundamental_TL}
+\[
+n=\dim(\operatorname{null}T)+\dim(\operatorname{range}T)
+\]
+Pero $\operatorname{range}T$ es subespacio de $\R^m$, luego $\dim(\operatorname{range}T)\le m$.
+Entonces
+\[
+\dim(\operatorname{null}T)=n-\dim(\operatorname{range}T)\ge n-m
+\]
+Si $n>m$, se sigue que $\dim(\operatorname{null}T)\ge 1$.
+Eso implica que $\operatorname{null}T$ no puede ser $\{0\}$.
+Luego existe una solución no nula.
+\end{proof}
+
+El caso no homogéneo
+\[
+Ax=b
+\]
+significa preguntar si $b$ está o no en el rango.
+
+\begin{teorema}\label{thm:no_homog_mas_ecuaciones}
+Un sistema de ecuaciones lineales con más ecuaciones que variables no tiene solución para algunos términos constantes.
+Más precisamente, si $m>n$, entonces existe $b\in\R^m$ tal que $Ax=b$ no tiene solución.
+\end{teorema}
+
+\begin{proof}
+Pensá nuevamente el sistema como una transformación lineal $T:\R^n\to\R^m$.
+El sistema $Ax=b$ es lo mismo que $T(x)=b$.
+Esto tiene solución si y solo si $b\in\operatorname{range}T$.
+
+Por el \Cref{thm:fundamental_TL}
+\[
+\dim(\operatorname{range}T)\le \dim(\R^n)=n
+\]
+Si $m>n$, entonces $\operatorname{range}T$ es un subespacio propio de $\R^m$, porque su dimensión es estrictamente menor que $m$.
+En particular, existe algún $b\in\R^m$ que no pertenece a $\operatorname{range}T$.
+Para ese $b$, la ecuación $Ax=b$ no tiene solución.
+\end{proof}
+
+\begin{remark}
+Cuando llegues al capítulo de matrices y sistemas lineales, vale la pena volver a leer esta sección.
+Lo que hoy estamos diciendo con transformaciones lineales, después se va a traducir a propiedades de matrices, espacio nulo, rango y cantidad de soluciones.
+\end{remark}
+
+\section{Matrices}
+
+Luego de una gran introspección al mundo de los espacios vectoriales, llegó la hora de enfrentarnos a las matrices.
+En esta sección introduciremos la conexión entre lo visto y las matrices, mientras que en el capítulo siguiente,
+dedicado exclusivamente a las matrices, veremos cuestiones más \say{operatorias} como suma, producto, matrices especiales
+y propiedades.
+
+\subsection*{¿Qué es una matriz?}
+De manera informal, una matriz puede pensarse como una \emph{apilación de vectores columna}.
+Más precisamente, si
+\[
+A\in\mathbb{R}^{n\times m}
+\]
+podemos escribirla como
+\[
+A=\begin{bmatrix}
+    a_1 & a_2 & \cdots & a_m
+\end{bmatrix}
+\]
+donde cada $a_k\in\mathbb{R}^n$ es la $k$-ésima \emph{columna} de $A$ y se puede pensar a cada $a_k$ como un vector.
+En términos de entradas,
+\[
+A=\begin{bmatrix}
+    A_{1,1} & A_{1,2} & \cdots & A_{1,m}\\
+    A_{2,1} & A_{2,2} & \cdots & A_{2,m}\\
+    \vdots  & \vdots  & \ddots & \vdots\\
+    A_{n,1} & A_{n,2} & \cdots & A_{n,m}
+\end{bmatrix}
+\]
+donde $A_{j,k}$ representa la entrada en la fila $j$ y la columna $k$
+
+\medskip
+Hasta acá, una matriz es simplemente un arreglo de números.
+La pregunta importante para este capítulo es por qué aparecen matrices cuando estudiamos transformaciones lineales.
+La idea es que las matrices son una forma muy concreta de \emph{codificar} una transformación lineal una vez
+que elegimos bases
+
+\subsection*{Coordenadas: la pieza que faltaba}
+Antes de hablar de matrices asociadas a transformaciones, conviene introducir una noción fundamental: las coordenadas de un vector respecto de una base.
+
+Sea $V$ un espacio vectorial de dimensión $m$ y sea
+\[
+B=(v_1,\dots,v_m)
+\]
+una base de $V$.
+Recordemos que todo vector $v\in V$ se escribe de manera única como combinación lineal de los vectores de la base
+\[
+v=\alpha_1 v_1+\cdots+\alpha_m v_m
+\]
+Como esta representación es única, tiene sentido guardar solamente los coeficientes.
+Eso nos lleva a la siguiente definición
+
+\begin{definición}[Vector de coordenadas]
+Sea $B=(v_1,\dots,v_m)$ una base de $V$.
+Para $v\in V$, definimos el \textbf{vector de coordenadas} de $v$ respecto de $B$ como
+\[
+[v]_B :=
+\begin{pmatrix}
+\alpha_1\\
+\vdots\\
+\alpha_m
+\end{pmatrix}
+\in\mathbb{R}^m
+\]
+donde $\alpha_1,\dots,\alpha_m$ son los únicos escalares tales que
+\[
+v=\alpha_1 v_1+\cdots+\alpha_m v_m
+\]
+\end{definición}
+
+\medskip
+\noindent
+$[v]_B$ no es el vector $v$ en sí, sino su descripción en la base $B$.
+Es como decir que para construir $v$ con los \say{ladrillos} $v_1,\dots,v_m$ necesito $\alpha_1$ del primero,
+\ldots, $\alpha_m$ del último.
+Ese listado de cantidades es $[v]_B$
+
+\begin{example}
+Tomemos $V=\mathbb{R}^2$ y la base usual $B=(e_1,e_2)$ con $e_1=(1,0)$ y $e_2=(0,1)$.
+Si $v=(3,2)$, entonces
+\[
+v=3e_1+2e_2
+\]
+por lo tanto
+\[
+[v]_B=\begin{pmatrix}3\\2\end{pmatrix}
+\]
+
+Ahora probemos con otra base $B'=(b_1,b_2)$ donde $b_1=(1,1)$ y $b_2=(1,0)$
+Queremos escribir $(3,2)$ como $\alpha b_1+\beta b_2$
+\[
+\alpha(1,1)+\beta(1,0)=(\alpha+\beta,\alpha)=(3,2)
+\]
+De acá sale $\alpha=2$ y $\beta=1$.
+Entonces
+\[
+[(3,2)]_{B'}=\begin{pmatrix}2\\1\end{pmatrix}
+\]
+Mismo vector geométrico, distintas coordenadas porque cambiaron los \say{ladrillos}.
+\end{example}
+
+\subsection*{La matriz de una transformación lineal}
+Ahora sí, la matriz aparece cuando queremos describir una transformación lineal usando coordenadas.
+
+Sabemos que, por el \Cref{lem:extension_lineal}, como todo vector se puede escribir usando una base, alcanza con saber qué hace $T$ sobre los vectores de esa base.
+La matriz solo guarda esa información de manera ordenada.
+
+\begin{definición}[Matriz asociada a una transformación lineal]
+Sea $T\in\mathcal{L}(V,U)$ una transformación lineal.
+Sean
+\[
+B=(v_1,\dots,v_m)\ \text{una base de }V
+\]
+y
+\[
+C=(u_1,\dots,u_n)\ \text{una base de }U
+\]
+La \textbf{matriz} de $T$ con respecto a estas bases es la matriz
+\[
+\mathcal{M}_{C\leftarrow B}(T)\in\mathbb{R}^{n\times m}
+\]
+cuyas entradas $A_{j,k}$ están definidas por la identidad, válida para $k=1,\dots,m$
+\[
+T(v_k)=A_{1,k}u_1+\cdots+A_{n,k}u_n
+\]
+\end{definición}
+
+\medskip
+\noindent
+Lo que quiere decir es que para construir la columna $k$ de la matriz hacemos lo siguiente
+\begin{enumerate}
+    \item tomamos el vector de la base $v_k$
+    \item le aplicamos la transformación y obtenemos $T(v_k)\in U$
+    \item escribimos $T(v_k)$ en la base $C$ del codominio
+    \item los coeficientes que aparecen son exactamente la columna $k$
+\end{enumerate}
+
+Esa idea queda resumida en el siguiente resultado, que es prácticamente una traducción literal de la definición
+
+\begin{proposición}[Las columnas de la matriz]
+Con la notación anterior, la $k$-ésima columna de $\mathcal{M}_{C\leftarrow B}(T)$ es el vector de coordenadas de $T(v_k)$
+respecto de la base $C$
+\[
+\mathrm{col}_k\big(\mathcal{M}_{C\leftarrow B}(T)\big)=[T(v_k)]_C
+\]
+\end{proposición}
+
+Hasta acá definimos la matriz.
+Ahora viene el punto conceptual más importante:
+una vez fijadas las bases, aplicar $T$ equivale a multiplicar por su matriz, pero a nivel de coordenadas.
+
+\begin{teorema}[Representación matricial de una transformación lineal]
+Sea $T\in\mathcal{L}(V,U)$ y sean $B$ y $C$ bases de $V$ y $U$, respectivamente.
+Si definimos
+\[
+A=\mathcal{M}_{C\leftarrow B}(T)
+\]
+entonces para todo $v\in V$ se cumple
+\[
+[T(v)]_C = A\,[v]_B
+\]
+\end{teorema}
+
+\begin{proof}
+Tomemos un vector cualquiera $v\in V$
+Como $B=(v_1,\dots,v_m)$ es base, existen escalares $\alpha_1,\dots,\alpha_m$ tales que
+\[
+v=\alpha_1 v_1+\cdots+\alpha_m v_m
+\]
+Aplicamos $T$ y usamos linealidad
+\[
+T(v)=T(\alpha_1 v_1+\cdots+\alpha_m v_m)=\alpha_1 T(v_1)+\cdots+\alpha_m T(v_m)
+\]
+Por definición de la matriz $A$, para cada $k$ se cumple
+\[
+T(v_k)=A_{1,k}u_1+\cdots+A_{n,k}u_n
+\]
+Sustituyendo en la expresión anterior obtenemos
+\[
+T(v)=\sum_{k=1}^m \alpha_k \left(\sum_{j=1}^n A_{j,k}u_j\right)
+\]
+Reordenando términos
+\[
+T(v)=\sum_{j=1}^n \left(\sum_{k=1}^m A_{j,k}\alpha_k\right)u_j
+\]
+Esto significa que el vector de coordenadas de $T(v)$ en la base $C$ es
+\[
+[T(v)]_C=
+\begin{pmatrix}
+\sum_{k=1}^m A_{1,k}\alpha_k\\
+\vdots\\
+\sum_{k=1}^m A_{n,k}\alpha_k
+\end{pmatrix}
+\]
+Por otro lado, el vector de coordenadas de $v$ en la base $B$ es
+\[
+[v]_B=
+\begin{pmatrix}
+\alpha_1\\
+\vdots\\
+\alpha_m
+\end{pmatrix}
+\]
+Con estas dos expresiones se ve directamente que
+\[
+[T(v)]_C=A[v]_B
+\]
+\end{proof}
+
+
+Este teorema dice algo muy concreto:
+si trabajamos con vectores abstractos $v\in V$, aplicamos $T$
+si trabajamos con sus coordenadas $[v]_B\in\mathbb{R}^m$, entonces aplicar $T$ se vuelve multiplicar por $A$.
+La matriz es la traducción de $T$ al lenguaje de coordenadas.
+
+\begin{example}[Construcción explícita de una matriz y uso del teorema]
+Consideremos $T:\mathbb{R}^2\to\mathbb{R}^2$ definida por
+\[
+T(x,y)=(x+2y,\,-y)
+\]
+Tomemos las bases usuales $B=(e_1,e_2)$ y $C=(e_1,e_2)$
+
+Armemos la matriz columna por columna
+
+\smallskip
+\noindent
+\underline{Columna 1} Calculamos $T(e_1)$
+\[
+T(e_1)=T(1,0)=(1,0)=1e_1+0e_2
+\]
+Por lo tanto
+\[
+[T(e_1)]_C=\begin{pmatrix}1\\0\end{pmatrix}
+\]
+
+\smallskip
+\noindent
+\underline{Columna 2} Calculamos $T(e_2)$
+\[
+T(e_2)=T(0,1)=(2,-1)=2e_1-1e_2
+\]
+Por lo tanto
+\[
+[T(e_2)]_C=\begin{pmatrix}2\\-1\end{pmatrix}
+\]
+
+Así obtenemos
+\[
+A=\mathcal{M}_{C\leftarrow B}(T)=
+\begin{pmatrix}
+1 & 2\\
+0 & -1
+\end{pmatrix}
+\]
+
+Ahora usemos la identidad clave con $v=(3,2)$.
+En la base usual tenemos
+\[
+[v]_B=\begin{pmatrix}3\\2\end{pmatrix}
+\]
+Entonces
+\[
+[T(v)]_C = A[v]_B=
+\begin{pmatrix}
+1 & 2\\
+0 & -1
+\end{pmatrix}
+\begin{pmatrix}
+3\\2
+\end{pmatrix}
+=
+\begin{pmatrix}
+7\\-2
+\end{pmatrix}
+\]
+Y si lo calculamos directo
+\[
+T(3,2)=(3+2\cdot2,\,-2)=(7,-2)
+\]
+\end{example}
+
+\subsection*{Compatibilidad con suma, escalar y composición}
+Las siguientes propiedades formalizan que el pasaje $T\mapsto \mathcal{M}_{C\leftarrow B}(T)$ respeta las operaciones
+naturales sobre transformaciones lineales.
+Notemos que acá no estamos estudiando todavía la operatoria de matrices en sí misma, sino registrando cómo se traduce la suma y la composición al lenguaje matricial.
+
+\begin{proposición}[Matriz de la suma]
+Sean $S,T\in\mathcal{L}(V,U)$ y fijemos bases $B$ de $V$ y $C$ de $U$.
+Entonces
+\[
+\mathcal{M}_{C\leftarrow B}(S+T)=\mathcal{M}_{C\leftarrow B}(S)+\mathcal{M}_{C\leftarrow B}(T)
+\]
+\end{proposición}
+
+\begin{proposición}[Matriz del producto por un escalar]
+Sean $T\in\mathcal{L}(V,U)$, $\lambda\in\mathbb{R}$ y fijemos bases $B$ de $V$ y $C$ de $U$.
+Entonces
+\[
+\mathcal{M}_{C\leftarrow B}(\lambda T)=\lambda\,\mathcal{M}_{C\leftarrow B}(T)
+\]
+\end{proposición}
+
+\begin{proposición}[Matriz de la composición]
+Sean $T\in\mathcal{L}(V,U)$ y $S\in\mathcal{L}(U,W)$.
+Fijemos bases $B$ de $V$, $C$ de $U$ y $D$ de $W$.
+Entonces
+\[
+\mathcal{M}_{D\leftarrow B}(S\circ T)=\mathcal{M}_{D\leftarrow C}(S)\,\mathcal{M}_{C\leftarrow B}(T)
+\]
+\end{proposición}
+
+\begin{proof}
+Tomemos $v\in V$
+Usando el teorema de representación matricial dos veces obtenemos
+\[
+[S(T(v))]_D
+=
+\mathcal{M}_{D\leftarrow C}(S)\,[T(v)]_C
+\]
+y además
+\[
+[T(v)]_C=\mathcal{M}_{C\leftarrow B}(T)\,[v]_B
+\]
+Combinando
+\[
+[S(T(v))]_D
+=
+\mathcal{M}_{D\leftarrow C}(S)\,\mathcal{M}_{C\leftarrow B}(T)\,[v]_B
+\]
+Por otro lado, aplicando el teorema a $S\circ T$ se cumple
+\[
+[(S\circ T)(v)]_D=\mathcal{M}_{D\leftarrow B}(S\circ T)\,[v]_B
+\]
+Como esto vale para todo $v$, las matrices deben coincidir
+\[
+\mathcal{M}_{D\leftarrow B}(S\circ T)=\mathcal{M}_{D\leftarrow C}(S)\,\mathcal{M}_{C\leftarrow B}(T)
+\]
+\end{proof}
+
+\section{Inversibilidad e isomorfismos}
+
+\subsection*{Invertibilidad}
+Cuando trabajamos con transformaciones lineales, la palabra \say{inversa} tiene un significado muy concreto. 
+La idea es la siguiente. 
+Si $T:V\to U$ es una transformación lineal, queremos saber cuándo existe otra transformación lineal que \say{deshaga} lo que hace $T$. 
+
+Si primero aplico $T$ y luego aplico su inversa, debería volver al vector original. 
+Y si primero aplico la inversa y luego aplico $T$, también debería volver al vector original. 
+
+\begin{definición}[Inversibilidad]
+Sea $T\in\mathcal{L}(V,U)$. 
+Decimos que $T$ es \textbf{invertible} si existe $S\in\mathcal{L}(U,V)$ tal que
+\[
+S\circ T = I_V
+\]
+y
+\[
+T\circ S = I_U
+\]
+donde $I_V$ es la identidad sobre $V$ e $I_U$ es la identidad sobre $U$. 
+\end{definición}
+
+\begin{definición}[Inversa]
+Si $T\in\mathcal{L}(V,U)$ es invertible, llamamos \textbf{inversa} de $T$ a toda transformación lineal $T^{-1}\in\mathcal{L}(U,V)$ que satisface
+\[
+T^{-1}\circ T = I_V
+\]
+y
+\[
+T\circ T^{-1} = I_U
+\]
+\end{definición}
+
+\begin{proposición}[Unicidad de la inversa]
+Si $T\in\mathcal{L}(V,U)$ es invertible, entonces su inversa es única. 
+\end{proposición}
+
+Ahora viene una pregunta esencial. 
+Bajo qué condiciones podemos garantizar que la inversa existe. 
+El resultado central es que invertir es exactamente lo mismo que ser biyectiva. 
+
+\begin{teorema}[Invertibilidad y biyectividad]
+Sea $T\in\mathcal{L}(V,U)$. 
+Entonces $T$ es invertible si y solo si $T$ es inyectiva y sobreyectiva. 
+\end{teorema}
+
+\begin{proof}
+Supongamos primero que $T$ es invertible. 
+Sea $T^{-1}\in\mathcal{L}(U,V)$ su inversa. 
+
+\textbf{Inyectividad}. 
+Tomemos $v\in V$ tal que $T(v)=0$. 
+Aplicamos $T^{-1}$ a ambos lados y usamos $T^{-1}\circ T = I_V$. 
+Se obtiene
+\[
+v = T^{-1}(T(v))
+\]
+y como $T(v)=0$,
+\[
+v = T^{-1}(0)
+\]
+Como $T^{-1}$ es lineal, $T^{-1}(0)=0$. 
+Por lo tanto $v=0$. 
+Concluimos que $T$ es inyectiva. 
+
+\textbf{Sobreyectividad}. 
+Tomemos $u\in U$. 
+Definamos $v=T^{-1}(u)\in V$. 
+Entonces
+\[
+T(v)=T(T^{-1}(u))
+\]
+y como $T\circ T^{-1}=I_U$ se obtiene
+\[
+T(v)=u
+\]
+Por lo tanto $T$ es sobreyectiva. 
+
+Ahora supongamos que $T$ es inyectiva y sobreyectiva. 
+Para cada $u\in U$ existe un único $v\in V$ tal que $T(v)=u$ porque $T$ es biyectiva. 
+Definimos $S:U\to V$ por
+\[
+S(u)=v \quad \text{donde } T(v)=u
+\]
+Mostremos que $S$ es lineal. 
+Sean $u_1,u_2\in U$ y $\alpha,\beta\in\mathbb{R}$. 
+Sea $v_1=S(u_1)$ y $v_2=S(u_2)$. 
+Entonces $T(v_1)=u_1$ y $T(v_2)=u_2$. 
+Por linealidad de $T$,
+\[
+T(\alpha v_1+\beta v_2)=\alpha T(v_1)+\beta T(v_2)
+\]
+Luego,
+\[
+T(\alpha v_1+\beta v_2)=\alpha u_1+\beta u_2
+\]
+Por definición de $S$, el único vector que $T$ envía a $\alpha u_1+\beta u_2$ es $S(\alpha u_1+\beta u_2)$. 
+Por lo tanto,
+\[
+S(\alpha u_1+\beta u_2)=\alpha v_1+\beta v_2
+\]
+Esto prueba que $S$ es lineal. 
+Además, por construcción se cumple
+\[
+T(S(u))=u
+\]
+para todo $u\in U$, lo cual implica $T\circ S=I_U$. 
+También se cumple
+\[
+S(T(v))=v
+\]
+para todo $v\in V$, lo cual implica $S\circ T=I_V$. 
+Entonces $T$ es invertible y $S=T^{-1}$. 
+\end{proof}
+
+\begin{example}[Caso donde existe inversa]
+Sea $T:\mathbb{R}^2\to\mathbb{R}^2$ definida por
+\[
+T(x,y)=(2x,3y)
+\]
+Veamos que $T$ es invertible. 
+Dado $(a,b)\in\mathbb{R}^2$, si tomamos
+\[
+(x,y)=\left(\frac{a}{2},\frac{b}{3}\right)
+\]
+entonces $T(x,y)=(a,b)$. 
+Esto muestra que $T$ es sobreyectiva. 
+Además, si $T(x,y)=(0,0)$ entonces $2x=0$ y $3y=0$, luego $x=0$ e $y=0$. 
+Esto muestra que $T$ es inyectiva. 
+Por el teorema anterior, $T$ es invertible. 
+Su inversa es
+\[
+T^{-1}(a,b)=\left(\frac{a}{2},\frac{b}{3}\right)
+\]
+\end{example}
+
+\begin{example}[Caso donde no existe inversa]
+Sea $P:\mathbb{R}^2\to\mathbb{R}^2$ la proyección al eje $x$ dada por
+\[
+P(x,y)=(x,0)
+\]
+Esta transformación no es inyectiva. 
+Por ejemplo,
+\[
+P(0,1)=(0,0)
+\]
+pero $(0,1)\neq (0,0)$. 
+Como no es inyectiva, no puede ser invertible. 
+\end{example}
+
+\subsection*{Inyectividad, sobreyectividad y dimensión finita}
+A veces no queremos chequear inyectividad y sobreyectividad por separado. 
+Cuando los espacios tienen la misma dimensión finita, ocurre algo muy conveniente. 
+Si una transformación lineal no pierde información, entonces no puede \say{quedarle espacio} en el codominio sin cubrir, y viceversa. 
+
+\begin{teorema}[En dimensión finita e igual, basta una condición]
+Supongamos que $V$ y $U$ son espacios vectoriales de dimensión finita tales que $\dim V=\dim U$. 
+Sea $T\in\mathcal{L}(V,U)$. 
+Entonces
+\[
+T \text{ es invertible} \iff T \text{ es inyectiva} \iff T \text{ es sobreyectiva}
+\]
+\end{teorema}
+
+\begin{proof}
+Usamos rango nulidad. 
+Recordemos que
+\[
+\dim V = \dim(\ker T) + \dim(\operatorname{Im} T)
+\]
+Si $T$ es inyectiva, entonces $\ker T=\{0\}$ y por lo tanto $\dim(\ker T)=0$. 
+Entonces
+\[
+\dim V = \dim(\operatorname{Im} T)
+\]
+Como $\dim V=\dim U$, obtenemos $\dim(\operatorname{Im} T)=\dim U$. 
+Esto implica $\operatorname{Im} T = U$ y por lo tanto $T$ es sobreyectiva. 
+El argumento inverso es similar. 
+Si $T$ es sobreyectiva, entonces $\operatorname{Im} T=U$ y por lo tanto $\dim(\operatorname{Im} T)=\dim U=\dim V$. 
+Entonces $\dim(\ker T)=0$, luego $\ker T=\{0\}$ y $T$ es inyectiva. 
+Finalmente, si $T$ es inyectiva o sobreyectiva, entonces es biyectiva y por el teorema anterior es invertible. 
+\end{proof}
+
+\subsection*{Inversas por un solo lado en dimensión finita}
+En general, podría pasar que exista una \say{inversa por la izquierda} sin que exista una \say{inversa por la derecha}. 
+En dimensión finita e igual, eso no puede ocurrir. 
+Este resultado suele ahorrar trabajo en ejercicios. 
+
+\begin{teorema}[Inversa por un lado implica inversa por el otro]
+Supongamos que $V$ y $U$ son espacios vectoriales de dimensión finita tales que $\dim V=\dim U$. 
+Sean $T\in\mathcal{L}(V,U)$ y $S\in\mathcal{L}(U,V)$. 
+Si
+\[
+S\circ T = I_V
+\]
+entonces $T$ es invertible, $S=T^{-1}$, y además
+\[
+T\circ S = I_U
+\]
+\end{teorema}
+
+\begin{proof}
+De $S\circ T=I_V$ se deduce que $T$ es inyectiva. 
+En efecto, si $T(v)=0$ entonces
+\[
+v=(S\circ T)(v)
+\]
+y como $T(v)=0$ obtenemos $v=S(0)=0$. 
+Luego $T$ es inyectiva. 
+Como $\dim V=\dim U$ y ambos son finitos, el teorema anterior implica que $T$ es sobreyectiva e invertible. 
+Sea $T^{-1}$ su inversa. 
+Entonces $T^{-1}\circ T=I_V$. 
+Por unicidad de la inversa por la izquierda se concluye que $S=T^{-1}$. 
+Finalmente, de la definición de inversa se obtiene $T\circ S=I_U$. 
+\end{proof}
+
+\begin{corollary}[Versión simétrica]
+Bajo las mismas hipótesis, si
+\[
+T\circ S = I_U
+\]
+entonces $T$ es invertible, $S=T^{-1}$, y además
+\[
+S\circ T = I_V
+\]
+\end{corollary}
+
+\subsection*{Isomorfismos}
+Ahora pasamos a un concepto que aparece todo el tiempo en álgebra lineal. 
+En este punto ya sabemos qué significa que una transformación sea invertible. 
+La palabra \say{isomorfismo} es simplemente el nombre que usamos cuando queremos enfatizar que dos espacios son, en esencia, el mismo objeto desde el punto de vista lineal. 
+
+\begin{definición}[Isomorfismo]
+Un \textbf{isomorfismo} es una transformación lineal invertible. 
+\end{definición}
+
+Dos espacios vectoriales $V$ y $U$ se llaman \textbf{isomórficos} si existe un isomorfismo $T:V\to U$. 
+En este caso escribimos $V\simeq U$. 
+
+\begin{remark}
+Los términos \say{isomorfismo} y \say{transformación lineal invertible} significan lo mismo. 
+Solemos usar \say{isomorfismo} cuando queremos enfatizar que $V$ y $U$ tienen la misma estructura lineal. 
+\end{remark}
+
+\begin{proposición}[Criterio de dimensión para espacios finitos]
+Sean $V$ y $U$ espacios vectoriales finitos sobre el mismo cuerpo $F$. 
+Entonces $V\simeq U$ si y solo si $\dim V=\dim U$. 
+\end{proposición}
+
+\begin{proof}
+Supongamos que $V\simeq U$. 
+Entonces existe un isomorfismo $T:V\to U$. 
+Como $T$ es invertible, es biyectiva. 
+En particular, $T$ es inyectiva y sobreyectiva. 
+Esto implica que $\dim V=\dim U$. 
+
+Ahora supongamos que $\dim V=\dim U=n$. 
+Tomemos una base $B=(v_1,\dots,v_n)$ de $V$ y una base $C=(u_1,\dots,u_n)$ de $U$. 
+Definimos $T:V\to U$ por la regla
+\[
+T(v_k)=u_k
+\]
+para $k=1,\dots,n$, y extendemos por linealidad. 
+Por el lema de extensión lineal, $T$ queda bien definida y es lineal. 
+Además, $T$ envía una base en una base, por lo tanto es biyectiva. 
+Concluimos que $T$ es un isomorfismo y por lo tanto $V\simeq U$. 
+\end{proof}
+
+\begin{example}[Un isomorfismo clásico]
+Sea $\mathcal{P}_n$ el espacio de polinomios de grado a lo sumo $n$ sobre $F$. 
+Definimos
+\[
+\Phi:\mathcal{P}_n \to F^{n+1}
+\]
+por
+\[
+\Phi(a_0+a_1x+\cdots+a_n x^n)=(a_0,a_1,\dots,a_n)
+\]
+La transformación $\Phi$ es lineal. 
+Además es biyectiva porque cada polinomio queda determinado de manera única por sus coeficientes. 
+Por lo tanto $\mathcal{P}_n\simeq F^{n+1}$. 
+\end{example}
+
+\subsection*{Un isomorfismo entre transformaciones y matrices}
+Fijar bases convierte transformaciones lineales en matrices. 
+Este es el puente conceptual con el capítulo siguiente. 
+
+Una matriz no aparece porque sí. 
+Aparece porque estamos anotando, en coordenadas, lo que hace una transformación sobre una base. 
+
+\begin{teorema}[La aplicación matriz es un isomorfismo]
+Supongamos que $V$ y $U$ son espacios vectoriales finitos sobre $F$. 
+Sea $B=(v_1,\dots,v_n)$ una base de $V$ y sea $C=(u_1,\dots,u_m)$ una base de $U$. 
+Entonces la aplicación
+\[
+\mathcal{M}_{C\leftarrow B}:\mathcal{L}(V,U)\to F^{m\times n}
+\]
+que a cada $T\in\mathcal{L}(V,U)$ le asigna su matriz respecto de $B$ y $C$ es un isomorfismo. 
+\end{teorema}
+
+\begin{proof}
+Primero, $\mathcal{M}_{C\leftarrow B}$ es lineal. 
+En efecto, la matriz de $S+T$ es la suma de matrices y la matriz de $\lambda T$ es $\lambda$ veces la matriz. 
+
+Segundo, $\mathcal{M}_{C\leftarrow B}$ es inyectiva. 
+Si $\mathcal{M}_{C\leftarrow B}(T)=0$, entonces todas las columnas son cero, lo cual implica $T(v_k)=0$ para todo $k$. 
+Como todo vector de $V$ es combinación lineal de los $v_k$, por linealidad se obtiene $T(v)=0$ para todo $v\in V$. 
+Entonces $T$ es la transformación cero, y esto muestra inyectividad. 
+
+Tercero, $\mathcal{M}_{C\leftarrow B}$ es sobreyectiva. 
+Dada cualquier matriz $A\in F^{m\times n}$, definimos $T:V\to U$ imponiendo que las columnas de $A$ sean las coordenadas de $T(v_k)$ en la base $C$. 
+Eso define $T(v_k)$ para cada $k$. 
+Por el lema de extensión lineal, existe una única transformación lineal $T$ con esa acción en la base. 
+Por construcción, su matriz es $A$. 
+Concluimos que $\mathcal{M}_{C\leftarrow B}$ es sobreyectiva. 
+
+Como $\mathcal{M}_{C\leftarrow B}$ es lineal y biyectiva, es un isomorfismo. 
+\end{proof}
+
+\begin{corollary}[Dimensión de $\mathcal{L}(V,U)$]
+Supongamos que $V$ y $U$ son de dimensión finita. 
+Entonces $\mathcal{L}(V,U)$ es de dimensión finita y se cumple
+\[
+\dim\mathcal{L}(V,U)=(\dim V)(\dim U)
+\]
+\end{corollary}
+
+\subsection*{Inversa y matriz}
+Si $T:V\to V$ es invertible, su inversa también es lineal. 
+En bases fijas, esto se traduce en una identidad que conecta inversas de transformaciones con inversas de matrices. 
+
+\begin{proposición}[Matriz de la inversa]
+Sea $V$ un espacio vectorial de dimensión finita y sea $B$ una base de $V$. 
+Sea $T\in\mathcal{L}(V,V)$ invertible. 
+Entonces
+\[
+\mathcal{M}_{B\leftarrow B}(T^{-1})=\big(\mathcal{M}_{B\leftarrow B}(T)\big)^{-1}
+\]
+\end{proposición}
+
+\begin{proof}
+Sea $A=\mathcal{M}_{B\leftarrow B}(T)$. 
+Por compatibilidad de la matriz con la composición,
+\[
+\mathcal{M}_{B\leftarrow B}(T\circ T^{-1})=\mathcal{M}_{B\leftarrow B}(T)\mathcal{M}_{B\leftarrow B}(T^{-1})
+\]
+Como $T\circ T^{-1}=I_V$, se tiene
+\[
+\mathcal{M}_{B\leftarrow B}(I_V)=A\mathcal{M}_{B\leftarrow B}(T^{-1})
+\]
+Pero $\mathcal{M}_{B\leftarrow B}(I_V)$ es la matriz identidad. 
+Por lo tanto $\mathcal{M}_{B\leftarrow B}(T^{-1})$ es la inversa de $A$. 
+Esto prueba el resultado. 
+\end{proof}

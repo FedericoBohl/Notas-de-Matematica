@@ -1,0 +1,933 @@
+Antes de meternos en matrices, que es lo que vamos a utilizar casi siempre, analicemos un mundo más tranquilo: los vectores.
+
+En análisis real analizaremos bajo que supuestos podemos hablar de un espacio vectorial. Ahora únicamente lo presentaremos para empezar a dar una definición y ver que a pesar de la tecnicidad, es algo fácil de comprender. Primero, definamos estas dos operaciones que son la base para asegurar la existencia de un espacio vectorial.
+
+Imaginemos que tenemos un conjunto $F\subseteq\R$\footnote{No es necesario que pertenezca a los reales, es una simplificación dado a que es donde vamos a estar la mayoría de las veces.} entonces podemos imaginar el espacio de mayor dimensión $$F^n = \{(x_1,x_2,\cdots,x_n)\;|\;x_k\in F \;\forall k=1,2,\dots,n\}$$ En este contexto, diremos que $x_k$ es la $k$-ésima coordenada de $(x_1,x_2,\cdots,x_n)$.
+
+\begin{definición}[Suma]
+    Sumar en un conjunto $V$ es una función que asigna un elemento $u+v\in V$ a un par de elementos $v,u\in V$.
+\end{definición}
+
+\begin{remark}[Suma en $F^n$]
+    Sean $x,y \in F^n$, su suma es $$x+y=(x_1,\cdots,x_n)+(y_1,\cdots,y_n)=(x_1+y_1,\cdots,x_n+y_n)$$
+\end{remark}
+
+\begin{definición}[Multiplicación escalar]
+    La multiplicación escalar en $V$ es una función que asigna un elemento $\lambda v\in V$ a cada $\lambda \in F$ y a cada $v\in V$.
+\end{definición}
+
+\begin{remark}[Multiplicación escalar en $F^n$]
+    Sean $x \in F^n$ y $\lambda \in F$, el producto escalar es $$\lambda x=\lambda (x_1,\cdots,x_n)=(\lambda x_1,\cdots,\lambda x_n)$$
+\end{remark}
+
+\begin{definición}[Espacio vectorial]\label{def: Espacio Vectorial}
+Un \textbf{espacio vectorial} es un conjunto $V$ tal que cumple las siguientes condiciones
+\begin{enumerate}
+  \item Si $v_1,v_2 \in V$, entonces $v_1+v_2 \in V$.
+  \item Existe un elemento $v$ tal que $v+0=0+v=v$.
+  \item Si $v\in V$ existe, entonces existe $w \in V$ tal que $v+w=0$
+  \item $v+w=w+v$, con $v,w \in V$.
+  \item Si existe un escalar $\lambda \in \R$ y existe $v \in V$ entonces $\lambda v \in V$.\end{enumerate}
+\end{definición}
+\begin{remark}
+    Se suele escribir al espacio vectorial como una terna $(V,+,\cdot)$.
+\end{remark}
+
+\begin{example}[Demostración de cumplimiento de los requisitos para ser un espacio vectorial]
+Sea $C$ un conjunto de funciones
+\[
+C=\{\,f:[0,1]\to\mathbb{R} : f \text{ es continua}\,\}
+\]
+un espacio vectorial. Vamos a demostrar si se cumplen las condiciones para que lo sea:
+
+\begin{enumerate}
+  \item Si $f,g\in C$, definimos la función suma
+  \[
+  f+g:[0,1]\to\mathbb{R},\qquad x\mapsto f(x)+g(x).
+  \]
+  La suma de funciones continuas es continua, por lo que $(f+g)\in C$ y, para todo $x\in[0,1]$,
+  \[
+  (f+g)(x)=f(x)+g(x).
+  \]
+
+  \item La función que devuelve siempre el elemento nulo es
+  \[
+  0:[0,1]\to\mathbb{R},\qquad x\mapsto 0.
+  \]
+  Entonces, para todo $f\in C$ y todo $x\in[0,1]$,
+  \[
+  (0+f)(x)=0(x)+f(x)=0+f(x)=f(x).
+  \]
+
+  \item Dada $f\in C$, definimos su inverso aditivo como
+  \[
+  -f:[0,1]\to\mathbb{R},\qquad x\mapsto -f(x).
+  \]
+  Como $f$ es continua, entonces $-f$ también lo es, y por tanto $-f\in C$. Además, para todo $x\in[0,1]$,
+  \[
+  (f+(-f))(x)=f(x)+(-f(x))=0.
+  \]
+
+  \item Conmutatividad: para todo $f,g\in C$ y todo $x\in[0,1]$,
+  \[
+  (f+g)(x)=f(x)+g(x)=g(x)+f(x)=(g+f)(x).
+  \]
+
+  \item Si $f\in C$ y $\lambda\in\mathbb{R}$, definimos el producto por un escalar
+  \[
+  \lambda f:[0,1]\to\mathbb{R},\qquad x\mapsto \lambda\,f(x).
+  \]
+  Como $f$ es continua y la multiplicación por una constante preserva continuidad, se sigue que $\lambda f$ es continua,
+  es decir, $\lambda f\in C$.
+\end{enumerate}
+\end{example}
+
+\section{Representación gráfica}
+Vamos a reducirnos a un mundo donde podamos gráficar, digamos $V\subseteq\R^2$
+
+\begin{figure}[ht]
+\centering
+
+% =======================
+% (a) Suma de vectores
+% =======================
+\begin{minipage}{0.48\textwidth}
+\centering
+\textbf{(a) Suma de vectores}
+\medskip
+
+\begin{tikzpicture}[scale=0.9]
+  % Grilla
+  \draw[step=1, very thin, gray!40] (-0.5,-0.5) grid (6.5,4.5);
+
+  % Ejes
+  \draw[thick] (-0.25,0) -- (6.6,0) node[below right] {$x$};
+  \draw[thick] (0,-0.25) -- (0,4.6) node[above left] {$y$};
+
+  % Ticks y etiquetas
+  \foreach \x in {0,1,2,3,4,5,6}{
+    \draw (\x,0) -- (\x,-0.12) node[below] {\small \x};
+  }
+  \foreach \y in {0,1,2,3,4}{
+    \draw (0,\y) -- (-0.12,\y) node[left] {\small \y};
+  }
+
+  % Vectores: u=(2,1), v=(1,2), u+v=(3,3)
+  \coordinate (O) at (0,0);
+  \coordinate (U) at (2,1);
+  \coordinate (V) at (1,2);
+  \coordinate (W) at (3,3); % U+V
+
+  % Flechas desde el origen
+  \draw[-{Latex[length=3mm]}, very thick] (O) -- (U)
+    node[midway, below right] {\small $\vec u$};
+  \draw[-{Latex[length=3mm]}, very thick] (O) -- (V)
+    node[midway, above left] {\small $\vec v$};
+
+  % Vector suma
+  \draw[-{Latex[length=3mm]}, very thick] (O) -- (W)
+    node[midway, above left] {\small $\vec u+\vec v$};
+
+  % Trasladar v a la punta de u (método "punta-cola")
+  \draw[-{Latex[length=3mm]}, thick, dashed] (U) -- (W)
+    node[midway, right] {\small $\vec v$};
+
+  % (Opcional) Paraleogramo: líneas guía
+  \draw[dashed, thin] (V) -- (W);
+  \draw[dashed, thin] (U) -- (W);
+
+  % Puntos finales
+  \fill (U) circle (1.8pt);
+  \fill (V) circle (1.8pt);
+  \fill (W) circle (2.2pt) node[above right] {\small $(3,3)$};
+\end{tikzpicture}
+\end{minipage}
+\hfill
+% =======================
+% (b) Producto por escalar
+% =======================
+\begin{minipage}{0.48\textwidth}
+\centering
+\textbf{(b) Producto por escalar}
+\medskip
+
+\begin{tikzpicture}[scale=0.9]
+  % Grilla
+  \draw[step=1, very thin, gray!40] (-0.5,-0.5) grid (6.5,4.5);
+
+  % Ejes
+  \draw[thick] (-0.25,0) -- (6.6,0) node[below right] {$x$};
+  \draw[thick] (0,-0.25) -- (0,4.6) node[above left] {$y$};
+
+  % Ticks y etiquetas
+  \foreach \x in {0,1,2,3,4,5,6}{
+    \draw (\x,0) -- (\x,-0.12) node[below] {\small \x};
+  }
+  \foreach \y in {0,1,2,3,4}{
+    \draw (0,\y) -- (-0.12,\y) node[left] {\small \y};
+  }
+
+  % Vector v=(2,1) y 2v=(4,2)
+  \coordinate (O)  at (0,0);
+  \coordinate (V)  at (2,1);
+  \coordinate (KV) at (4,2);
+
+  % Flechas
+  \draw[-{Latex[length=3mm]}, very thick] (O) -- (V)
+    node[midway, above left] {\small $\vec v$};
+  \draw[-{Latex[length=3mm]}, very thick] (O) -- (KV)
+    node[midway, below right] {\small $2\vec v$};
+
+  % Línea de dirección (misma recta)
+  \draw[dashed, thick] (O) -- (6,3); % colineal con (2,1)
+
+  % Proyecciones para leer coordenadas
+  \draw[dashed, thick] (4,0) -- (4,2);
+  \draw[dashed, thick] (0,2) -- (4,2);
+  \fill (KV) circle (2.2pt) node[above left] {\small $(4,2)$};
+\end{tikzpicture}
+\end{minipage}
+
+\caption{Suma de vectores (izquierda) y producto por un escalar (derecha) en el plano con grilla y ejes.}
+\end{figure}
+
+Un vector en el plano se representa como una \emph{flecha} que va desde el origen hasta un punto $(a,b)$: la flecha “codifica” el desplazamiento
+$a$ unidades en $x$ y $b$ unidades en $y$. La grilla te permite leer esas componentes directamente.
+
+\medskip
+En el gráfico \textbf{(a)}, la suma $\vec u+\vec v$ se entiende como “caminar” primero el desplazamiento $\vec u$ y luego el desplazamiento $\vec v$.
+Por eso se dibuja $\vec v$ \emph{trasladado} (línea punteada) comenzando en la punta de $\vec u$. El punto donde termina ese segundo paso es el extremo de $\vec u+\vec v$. Equivalentemente, podés pensar el paralelogramo: los dos vectores generan un paralelogramo y la diagonal desde el origen es la suma.
+
+\medskip
+En el gráfico \textbf{(b)}, el producto por un escalar (por ejemplo $2\vec v$) \emph{estira} o \emph{encoge} el vector sin cambiar su dirección:
+multiplicar por $2$ duplica el largo y lleva el extremo de $(2,1)$ a $(4,2)$. En general, si $\lambda>1$ estira, si $0<\lambda<1$ encoge,
+y si $\lambda<0$ además invierte el sentido (apunta al lado opuesto).
+
+\section{Combinaciones lineales}
+
+Volvamos a mirar el gráfico \textbf{(b)} de la figura anterior. La \textbf{multiplicación escalar} toma un vector y lo ``estira'' o ``encoge'' sobre su misma dirección. Geométricamente, si fijamos un vector no nulo $\vec v$, entonces al multiplicarlo por distintos escalares $\lambda\in\mathbb R$ la punta de la flecha se mueve sobre una \textbf{recta que pasa por el origen} y tiene la dirección de $\vec v$:
+\[
+\lambda \vec v \quad \text{con } \lambda\in\mathbb R.
+\]
+Si $\lambda>0$, el vector conserva su dirección; si $\lambda<0$, además de reescalarlo, \textbf{invierte el sentido}.
+
+\medskip
+
+Por ejemplo, si $\vec v=(2,1)$, entonces $2\vec v=(4,2)$ y $(-1)\vec v=(-2,-1)$.
+La colección de todos esos múltiplos escalares forma la ``línea'' generada por $\vec v$, que denotaremos por
+\[
+\mathcal{L}[\vec v]\equiv \{\lambda \vec v\;|\;\lambda \in \mathbb{R}\}.
+\]
+\begin{remark}
+En muchos libros, a este conjunto se lo llama \emph{span} o \emph{subespacio generado} por $\vec v$ y se escribe $\operatorname{span}(\vec v)$. Más adelante vamos a formalizar esta noción para varios vectores.
+\end{remark}
+
+\begin{remark}
+Si $\vec v=\mathbf 0$, entonces $\mathcal{L}[\mathbf 0]=\{\mathbf 0\}$. Por eso, cuando hablamos de ``una recta generada por un vector'', usualmente asumimos $\vec v\neq \mathbf 0$.
+\end{remark}
+
+\subsection*{Dependencia lineal para dos vectores}
+
+Sean $\vec v,\vec u\in V$ con $\vec v\neq \mathbf 0$. Diremos que $\vec u$ \textbf{depende linealmente} de $\vec v$ si $\vec u$ pertenece a la recta generada por $\vec v$, es decir, si existe $\lambda\in\mathbb R$ tal que
+\[
+\vec u=\lambda \vec v
+\quad \Longleftrightarrow \quad
+\vec u\in \mathcal{L}[\vec v].
+\]
+Esta relación es esencialmente simétrica para vectores no nulos: si $\vec u=\lambda \vec v$ con $\lambda\neq 0$, entonces $\vec v=(1/\lambda)\vec u$. (Cuando aparece el vector $\mathbf 0$ hay que tener cuidado: $\mathbf 0=\lambda \vec v$ siempre, pero no al revés si $\vec v\neq \mathbf 0$.)
+
+\subsection*{Combinaciones lineales y el subespacio generado}
+
+\begin{definición}[Combinación lineal]
+Una combinación lineal de una lista de vectores $v_1,v_2,\dots,v_n\in V$ es una expresión de la forma
+\[
+a_1v_1+a_2v_2+\cdots+a_nv_n,
+\]
+donde $a_1,a_2,\dots,a_n \in \mathbb{R}$ son escalares.
+\end{definición}
+
+Tomemos ahora dos vectores $v_1,v_2\in V$. Consideremos el conjunto de \textbf{todas} sus combinaciones lineales:
+\[
+\mathcal{L}[v_1,v_2]\equiv\{a_1v_1+a_2v_2\; |\; a_1, a_2\in\mathbb{R}\}.
+\]
+Este conjunto es el \textbf{subespacio generado por $v_1$ y $v_2$}. Geométricamente:
+\begin{itemize}
+    \item en $\mathbb R^2$, si $v_1$ y $v_2$ son independientes, entonces $\mathcal{L}[v_1,v_2]=\mathbb R^2$ (todo el plano);
+    \item en $\mathbb R^3$, si $v_1$ y $v_2$ son independientes, $\mathcal{L}[v_1,v_2]$ es un plano que pasa por el origen;
+    \item en un espacio vectorial abstracto $V$, sigue siendo un subespacio cuya ``dimensión'' es a lo sumo $2$ (puede colapsar a una recta si hay dependencia).
+\end{itemize}
+
+\subsection*{¿Qué ocurre si hay dependencia?}
+
+Supongamos que $v_2$ depende linealmente de $v_1$, es decir, que existe $r\in\mathbb R$ tal que
+\[
+v_2 = r\,v_1.
+\]
+Entonces, cualquier combinación lineal de $v_1$ y $v_2$ se reduce a un múltiplo de $v_1$:
+\[
+a_1v_1+a_2v_2
+=
+a_1v_1+a_2(r\,v_1)
+=
+(a_1+a_2r)\,v_1
+=
+\lambda v_1,
+\qquad \lambda:=a_1+a_2r.
+\]
+Por lo tanto,
+\[
+\mathcal{L}[v_1,v_2]=\mathcal{L}[v_1].
+\]
+Es decir: si $v_2$ no aporta una dirección nueva (porque está sobre la misma recta que $v_1$), entonces el ``subespacio generado'' por ambos no crece: sigue siendo una recta.
+
+\subsection*{Dependencia e independencia: definición general}
+
+La idea central es la siguiente: una lista de vectores es \textbf{dependiente} cuando existe alguna combinación lineal \emph{no trivial} que da el vector cero.
+
+\begin{definición}[Dependencia lineal]
+Sean $v_1,v_2,\dots,v_n\in V$. Decimos que estos vectores son \textbf{linealmente dependientes} si y solo si existen escalares
+$c_1,c_2,\dots,c_n\in\mathbb{R}$, \textbf{no todos cero}, tales que
+\[
+c_1v_1+c_2v_2+\cdots+c_nv_n=\mathbf 0
+\]
+\end{definición}
+
+Ahora es respetable preguntarse por qué la combinación lineal \textbf{debe} ser igual a cero y la razón es que de esta manera un vector cualquiera, digamos $v_1$, depende linealmente del resto:
+\begin{align*}
+    c_1v_1+c_2v_2+\cdots+c_nv_n&=\0\\
+    -c_1v_1&=c_2v_2+c_3v_3+\cdots+c_nv_n\\
+    v_1&=-\frac{c_2}{c_1}v_2-\frac{c_3}{c_1}v_3-\cdots-\frac{c_n}{c_1}v_n\\
+    v_1&=\tilde c_2 v_2+\tilde c_3 v_3+\cdots+\tilde c_n v_n
+\end{align*}
+y vemos como claramente un vector $v_i$ es una combinación lineal de todos los vectores $j\ne i$.
+\begin{corollary}[Independencia lineal]
+Los vectores $v_1,\dots,v_n$ son \textbf{linealmente independientes} si y solo si la única forma de obtener el vector cero como combinación lineal es la trivial:
+\[
+c_1v_1+\cdots+c_nv_n=\mathbf 0
+\quad \Longrightarrow \quad
+c_1=c_2=\cdots=c_n=0
+\]
+\end{corollary}
+
+\begin{remark}
+Un detalle útil: si la lista contiene al vector cero, entonces es automáticamente dependiente, porque
+\[
+1\cdot \mathbf 0 + 0\cdot v_2 + \cdots + 0\cdot v_n=\mathbf 0
+\]
+con coeficientes no todos cero.
+\end{remark}
+
+Más adelante, cuando veamos veamos sistemas lineales veremos que podemos definir el problema
+\begin{align*}
+    c_1v_1+c_2v_2+\cdots+c_nv_n=\mathbf 0\\[5pt]
+    \begin{bmatrix}
+        v_1&v_2&\cdots&v_n
+    \end{bmatrix}\begin{bmatrix}
+        c_1\\c_2\\\vdots\\c_n
+    \end{bmatrix}=\0
+\end{align*}
+
+\begin{teorema}
+    Un conjunto de $n$ vectores $v_1,v_2,\dots,v_n\in V\subseteq\R^n$ es linealmente independiente si y solo si $$\operatorname{det}\begin{bmatrix}
+        v_1&v_2&\cdots&v_n
+    \end{bmatrix}\ne 0$$
+\end{teorema}
+\begin{proof}
+    Ver capitulo de sistemas lineales y el teorema termina siendo trivialmente el problema de solución homogénea.
+\end{proof}
+
+\subsection*{Criterio práctico para dos vectores}
+
+Para dos vectores no nulos, la dependencia equivale a ``ser múltiplos''.
+
+\begin{proposición}[Dos vectores]
+Sean $v_1,v_2\in V$ con $v_1\neq \mathbf 0$ y $v_2\neq \mathbf 0$. Entonces son linealmente dependientes si y solo si existe $a\in\mathbb R$ tal que
+\[
+v_2=a v_1
+\qquad
+(\text{equivalentemente, } v_1 \text{ es múltiplo de } v_2).
+\]
+\end{proposición}
+
+\begin{proof}
+Si $v_2=a v_1$, entonces $(-a)v_1 + 1\cdot v_2=\mathbf 0$ con coeficientes no todos cero; por lo tanto, $\{v_1,v_2\}$ es dependiente.
+
+Recíprocamente, si existen $c_1,c_2$ no ambos cero tales que $c_1v_1+c_2v_2=\mathbf 0$, entonces no puede ocurrir $c_2=0$, porque implicaría $c_1v_1=\mathbf 0$ y, como $v_1\neq \mathbf 0$, forzaría $c_1=0$, contradicción. Por lo tanto $c_2\neq 0$ y podemos despejar:
+\[
+v_2=-\frac{c_1}{c_2}\,v_1.
+\]
+\end{proof}
+
+\subsection*{Ejemplos cortos}
+
+\begin{example}[Dependencia en $\mathbb R^2$]
+Sea $v_1=(1,2)$ y $v_2=(2,4)$. Notemos que $v_2=2v_1$. Luego son dependientes y, de hecho,
+\[
+2v_1 - v_2=\mathbf 0.
+\]
+Además, $\mathcal{L}[v_1,v_2]=\mathcal{L}[v_1]$ (no se genera un plano nuevo: sólo una recta).
+\end{example}
+
+\begin{example}[Independencia en $\mathbb R^2$]
+Sea $v_1=(1,0)$ y $v_2=(0,1)$. Si $c_1v_1+c_2v_2=\mathbf 0$, entonces
+\[
+(c_1,c_2)=(0,0).
+\]
+Por lo tanto son independientes y $\mathcal{L}[v_1,v_2]=\mathbb R^2$.
+\end{example}
+
+\begin{example}[Dependencia en un espacio de funciones]
+En $C[0,1]$, sea $f(x)=x$ y $g(x)=2x$. Entonces $g=2f$, por lo que $\{f,g\}$ es dependiente y
+\[
+(-2)f + 1\cdot g = 0 \quad (\text{función cero}).
+\]
+\end{example}
+
+\section{Span (espacio generado)}
+
+Notemos que cuando representamos a los vectores gráficamente, usamos el eje cartesiano para representarlos. Si bien esto es correcto, y es lo que vamos a utilizar en casi todos los casos, \emph{no surge de la nada}. En el fondo, el eje cartesiano es una manera ordenada de decir: ``voy a describir cualquier vector como una combinación de algunos vectores especiales''.
+
+\medskip
+
+Imaginemos los vectores $\hat i=(1,0)$ y $\hat j=(0,1)$, y el vector $\vec v=(3,-2)$. Ya sabemos cómo graficar $\vec v$ en el eje cartesiano: dibujamos una flecha desde el origen hasta el punto $(3,-2)$. Ahora veamos de dónde surge esa representación.
+
+Pensemos al vector $(3,-2)$ como \textbf{dos escalares} que multiplican a $\hat i$ y $\hat j$. En otras palabras,
+\[
+\vec v=(3,-2)=3\cdot \hat i + (-2)\cdot \hat j
+\]
+Es decir, $\vec v$ se puede expresar como una \textbf{combinación lineal} de $\hat i$ y $\hat j$. Y esto es justamente lo que hacemos cada vez que decimos ``el vector es $(x,y)$'': estamos diciendo que ese vector es $x\hat i+y\hat j$.
+
+\medskip
+
+De esta manera, le damos importancia a estos vectores nombrándolos de manera particular: \textbf{vectores base} (más adelante los definiremos en general, con la definición formal de base).
+
+\begin{definición}[Vectores base]
+    En el caso de dos dimensiones, dado un sistema de coordenadas, los vectores $\hat i,\hat j$ son llamados \textbf{vectores base} de dicho sistema, tales que cualquier otro vector se puede representar como una combinación lineal de dichos vectores.
+\end{definición}
+
+\begin{example}[Ejemplo rápido]
+Si $\vec w=(x,y)$, entonces
+\[
+\vec w = x(1,0)+y(0,1)=x\hat i+y\hat j
+\]
+Por ejemplo, $(2,5)=2\hat i+5\hat j$ y $(-1,4)=(-1)\hat i+4\hat j$.
+\end{example}
+
+\medskip
+
+Aún mejor, ahora supongamos que $V=\R^2$. Entonces podemos ver que la combinación lineal $c_1\hat i+c_2\hat j$ siempre devuelve un vector en $V$. De hecho, cualquier vector en $V$ puede ser generado con $\hat i$ y $\hat j$ utilizando los $c_1,c_2$ apropiados. En este caso diremos que $(\hat i,\hat j)$ \emph{generan} $V$, es decir que $V$ es un \textbf{espacio generado} por esos vectores.
+
+\medskip
+
+Esto es importante porque generaliza: en vez de usar siempre $\hat i,\hat j$, podemos tomar \emph{otros} vectores y preguntarnos qué espacio generan. Entonces vamos a darle una definición más profunda.
+
+\begin{definición}[Espacio generado]
+    Sea un conjunto de $k$ vectores $v_1,\dots,v_k\in V\subseteq\R^n$, tenemos que el \textbf{espacio generado} por $v_1,\dots,v_k$ es el conjunto de todas las combinaciones lineales que puede crear con ellos:
+    \[
+    \operatorname{span} (v_1,\dots,v_k)=\mathcal{L}[v_1,\dots,v_k]\equiv \{c_1v_1+\cdots+c_kv_k\;|\; c_1,\dots,c_k\in \R\}
+    \]
+\end{definición}
+
+\begin{remark}
+    Si se tiene que
+    \[
+    V=\operatorname{span}(v_1,\dots,v_k)
+    \]
+    entonces decimos que $v_1,\dots,v_k$ \textbf{generan} a $V$.
+\end{remark}
+
+\begin{example}[Span de un vector en $\R^2$]
+Sea $v=(2,1)$. Entonces $\operatorname{span}(v)$ es el conjunto de todos los múltiplos $\lambda(2,1)$ con $\lambda\in\R$.
+Gráficamente, esto es una recta que pasa por el origen con dirección $(2,1)$.
+\end{example}
+
+\begin{example}[Span de dos vectores en $\R^2$]
+Sean $v_1=(1,0)$ y $v_2=(0,1)$. Cualquier vector $(x,y)$ se puede escribir como $(x,y)=xv_1+yv_2$.
+Luego,
+\[
+\operatorname{span}(v_1,v_2)=\R^2
+\]
+En cambio, si $v_1=(1,1)$ y $v_2=(2,2)$, como $v_2=2v_1$ no aportan una dirección nueva y el span es sólo una recta:
+\[
+\operatorname{span}(v_1,v_2)=\operatorname{span}(v_1)
+\]
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\animategraphics[autoplay,loop,width=0.85\linewidth]{7}{Animaciones/span gif/span_frame_}{0}{47}
+\caption{(Animación) Generación del espacio vectorial a traves de dos vectores base}
+\end{figure}
+
+
+
+
+% ------------------------------------------------------------
+\section{Subespacios}
+
+Vamos a trabajar con un espacio vectorial $F$ genérico. Si se desea, se puede imaginar que $F\subseteq\R^n$ (por ejemplo, $F=\R^2$ o $F=\R^3$), que es el caso más común cuando lo representamos geométricamente.
+
+Puede ser útil para la comprensión hacer una analogía con conjuntos y subconjuntos: así como un subconjunto puede heredar propiedades del conjunto grande, un \emph{subespacio} es un subconjunto que ``hereda'' la estructura de espacio vectorial.
+
+\begin{definición}[Subespacio]
+    Un subconjunto $V$ de $F$ se llama \textbf{subespacio} de $F$ si $V$ también es un espacio vectorial (cumpliendo todas las condiciones para ser un espacio vectorial presentadas en la definición \ref{def: Espacio Vectorial}).
+\end{definición}
+
+En la práctica, en vez de chequear \emph{todas} las propiedades de espacio vectorial, se usa un criterio corto:
+
+\begin{remark}[Criterio práctico]
+Para verificar que $V\subseteq F$ es un subespacio, alcanza con chequear:
+\begin{enumerate}
+    \item $\mathbf 0\in V$.
+    \item Si $v,w\in V$, entonces $v+w\in V$ (cierre por suma).
+    \item Si $v\in V$ y $\lambda\in\R$, entonces $\lambda v\in V$ (cierre por producto escalar).
+\end{enumerate}
+Si se cumplen estas tres cosas, entonces $V$ es un subespacio.
+\end{remark}
+
+\begin{example}[Ejemplos típicos en $\R^2$]
+En $F=\R^2$:
+\begin{itemize}
+    \item $V=\{(x,0):x\in\R\}$ (el eje $x$) es subespacio.
+    \item $U=\{(0,y):y\in\R\}$ (el eje $y$) es subespacio.
+    \item $W=\{(x,1):x\in\R\}$ \textbf{no} es subespacio porque no contiene al $\mathbf 0$.
+\end{itemize}
+\end{example}
+
+% ------------------------------------------------------------
+
+\subsection*{Suma de subespacios}
+
+Además vamos a querer realizar operaciones con subespacios.
+
+\begin{definición}[Suma de subespacios]
+    Sean $V_1,V_2,\dots,V_n$ subespacios de $F$. La suma de $V_1,V_2,\dots,V_n$ es el conjunto de todas las posibles sumas de elementos de $V_1,V_2,\dots,V_n$:
+    \[
+    V_1+V_2+\cdots+V_n=\{v_1+v_2+\cdots+v_n\;|\; v_1\in V_1,\; v_2\in V_2,\;\dots,\;v_n\in V_n\}.
+    \]
+\end{definición}
+
+\begin{remark}
+    Un punto importante: $V_1+V_2$ \textbf{no} es lo mismo que $V_1\cup V_2$.
+    La unión toma ``cosas que están en uno o en el otro'', mientras que la suma toma ``sumas de una cosa de uno con una cosa del otro''.
+    De hecho, $V_1\cup V_2$ casi nunca es subespacio (salvo casos muy particulares).
+\end{remark}
+
+\begin{example}[Ejemplo en $\R^2$]
+Sea $F=\R^2$, $V=\{(x,0)\}$ y $U=\{(0,y)\}$. Entonces
+\[
+V+U=\{(x,0)+(0,y)\}=\{(x,y)\}=\R^2.
+\]
+En este caso la suma de dos rectas perpendiculares reconstruye todo el plano.
+\end{example}
+
+% ------------------------------------------------------------
+
+\subsection*{Suma directa}
+
+Ahora bien, tenemos que distinguir la suma de subespacios de la \say{suma directa}. En algunos casos nos puede interesar que un vector
+\[
+v\in V_1+\cdots+V_n
+\]
+pueda ser representado de una \textbf{única} manera como
+\[
+v=v_1+\cdots+v_n, \qquad v_i\in V_i.
+\]
+Esto es exactamente la idea de suma directa: ``descomposición sin ambigüedad''.
+
+\begin{definición}[Suma directa]
+    Sean $V_1,\dots,V_n$ subespacios de $F$. Diremos que la suma $V_1+\cdots+V_n$ es \textbf{suma directa} y escribiremos
+    \[
+    V_1\oplus V_2\oplus\cdots\oplus V_n
+    \]
+    si cada vector $v\in V_1+\cdots+V_n$ puede escribirse de manera \textbf{única} como $v=v_1+\cdots+v_n$ con $v_i\in V_i$.
+\end{definición}
+
+Para trabajarla, es útil una caracterización equivalente que mira sólo al cero.
+
+\begin{teorema}[Criterio del cero para suma directa]\label{thm:criterio_cero_suma_directa}
+    Supongamos que $V_1,V_2,\dots,V_n$ son subespacios de $F$. Entonces
+    \[
+    V_1+V_2+\cdots+V_n\ \text{es una suma directa}
+    \iff
+    \bigl(v_1+\cdots+v_n=\mathbf 0 \Rightarrow v_1=\cdots=v_n=\mathbf 0\bigr),
+    \]
+    donde $v_i\in V_i$.
+\end{teorema}
+
+\begin{proof}
+\textbf{($\Rightarrow$)} Supongamos que $V_1+\cdots+V_n$ es suma directa, es decir, que la representación es única.
+Tomemos $v_1\in V_1,\dots,v_n\in V_n$ tales que
+\[
+v_1+\cdots+v_n=\mathbf 0.
+\]
+Pero el vector $\mathbf 0$ también se puede escribir como
+\[
+\mathbf 0=\mathbf 0+\mathbf 0+\cdots+\mathbf 0
+\quad \text{con } \mathbf 0\in V_i \text{ para todo } i.
+\]
+Como la descomposición es única, necesariamente
+\[
+v_1=\mathbf 0,\ \dots,\ v_n=\mathbf 0.
+\]
+
+\medskip
+
+\textbf{($\Leftarrow$)} Ahora supongamos que se cumple la propiedad:
+si $v_1+\cdots+v_n=\mathbf 0$ entonces todos los $v_i$ deben ser $\mathbf 0$.
+Queremos ver que la descomposición es única.
+
+Tomemos un vector $v\in V_1+\cdots+V_n$ y supongamos que tiene \emph{dos} descomposiciones:
+\[
+v=v_1+\cdots+v_n
+\qquad\text{y}\qquad
+v=w_1+\cdots+w_n,
+\]
+con $v_i,w_i\in V_i$.
+Restamos ambas igualdades:
+\[
+\mathbf 0
+=
+(v_1+\cdots+v_n)-(w_1+\cdots+w_n)
+=
+(v_1-w_1)+\cdots+(v_n-w_n).
+\]
+Ahora, como $V_i$ es subespacio, tenemos $(v_i-w_i)\in V_i$. Aplicando la propiedad del enunciado,
+concluimos que
+\[
+v_i-w_i=\mathbf 0 \quad \text{para todo } i,
+\]
+es decir $v_i=w_i$ para todo $i$. Por lo tanto, la descomposición era única.
+\end{proof}
+
+\begin{remark}[Caso $n=2$]
+Para dos subespacios, la condición se vuelve especialmente simple:
+\[
+V_1\oplus V_2
+\iff
+V_1\cap V_2=\{\mathbf 0\}.
+\]
+Esto coincide con la intuición: la única cosa que pueden compartir es el cero.
+\end{remark}
+
+\begin{remark}[Cuidado cuando $n\ge 3$]
+Cuando hay \emph{tres o más} subespacios, la condición
+$\bigcap_{i=1}^n V_i=\{\mathbf 0\}$ por sí sola \textbf{no} garantiza suma directa.
+La suma directa pide unicidad de descomposición, que es una condición más fuerte.
+\end{remark}
+
+% ------------------------------------------------------------
+
+\subsection*{Ejemplos}
+
+\begin{example}[Ejemplo de suma directa en $\R^2$]
+Imaginemos $F=\R^2$ con los subespacios
+\[
+V=\{(x,0):x\in\R\} \qquad\text{y}\qquad U=\{(0,y):y\in\R\}.
+\]
+Se tiene $V\cap U=\{(0,0)\}$ y además
+\[
+V+U=\{(x,0)+(0,y)\}=\{(x,y)\}=\R^2.
+\]
+Entonces $V\oplus U=\R^2=F$.
+
+Más aún, la descomposición es única: cualquier $(x,y)$ se escribe \emph{exactamente} como
+\[
+(x,y)=(x,0)+(0,y),
+\]
+y no hay otra forma de hacerlo con un vector del eje $x$ y otro del eje $y$.
+\end{example}
+
+\begin{example}[Ejemplo donde la suma no es directa]
+Sea $F=\R^2$, $V_1=\operatorname{span}(e_1)$ y $V_2=\R^2$.
+Entonces $V_1+V_2=\R^2$, pero la suma no es directa porque
+\[
+V_1\cap V_2 = V_1 \neq \{\mathbf 0\}.
+\]
+Y se ve la falta de unicidad: por ejemplo, el vector $e_1$ se puede escribir como
+\[
+e_1 = e_1 + 0 \quad (\text{con } e_1\in V_1,\, 0\in V_2),
+\]
+pero también como
+\[
+e_1 = 0 + e_1 \quad (\text{con } 0\in V_1,\, e_1\in V_2).
+\]
+\end{example}
+
+\begin{example}[Alerta típica para $n=3$]
+En $F=\R^2$, tomemos
+\[
+V_1=\operatorname{span}(e_1),\quad
+V_2=\operatorname{span}(e_2),\quad
+V_3=\operatorname{span}(e_1+e_2).
+\]
+Se cumple $V_1\cap V_2\cap V_3=\{\mathbf 0\}$, pero la descomposición no es única porque
+\[
+e_1+e_2 = e_1 + e_2 + 0
+\quad\text{(usando } V_1,V_2,V_3),
+\]
+y también
+\[
+e_1+e_2 = 0 + 0 + (e_1+e_2).
+\]
+Esto muestra por qué, cuando $n\ge 3$, la condición de intersección total igual a $\{\mathbf 0\}$ no alcanza.
+\end{example}
+
+
+
+% ------------------------------------------------------------
+\section{Base}
+
+Vimos recién que un conjunto de vectores $v_1,\dots,v_n$ genera un espacio mediante todas sus combinaciones lineales. Ahora viene una idea muy simple pero clave: \textbf{a veces hay vectores ``de más''}. Es decir, puede pasar que algunos vectores no aporten nada nuevo porque ya se pueden armar con los demás.
+
+\medskip
+
+Supongamos que tenemos únicamente $v_1$ y $v_2$ en un espacio vectorial $V$, y que son linealmente independientes. Si hubiera un tercer vector $v_3$ que dependiera linealmente de, digamos, $v_2$, entonces existiría $\lambda\in\R$ tal que $v_3=\lambda v_2$. En ese caso,
+\begin{align*}
+c_1 v_1+c_2v_2+c_3v_3
+&=c_1v_1+c_2v_2+c_3(\lambda v_2)\\
+&=c_1v_1+(c_2+c_3\lambda)v_2\\
+&=c_1v_1+\tilde c_2v_2
+\end{align*}
+donde $\tilde c_2:=c_2+c_3\lambda$.
+
+\medskip
+
+Esto te dice algo muy importante: \textbf{agregar un vector que depende linealmente del resto no altera el espacio generado}. Todo lo que podías escribir usando $v_1,v_2,v_3$ lo podías escribir ya con $v_1$ y $v_2$.
+
+\begin{example}[Ejemplo rápido en $\R^2$]
+Tomemos $v_1=(1,0)$, $v_2=(0,1)$ y $v_3=(0,2)$.
+Notá que $v_3=2v_2$, o sea que $v_3$ es dependiente de $v_2$.
+
+Cualquier combinación lineal de los tres es
+\[
+c_1v_1+c_2v_2+c_3v_3
+=
+c_1(1,0)+c_2(0,1)+c_3(0,2)
+=
+(c_1,\;c_2+2c_3)
+\]
+que es lo mismo que escribir $(c_1,\tilde c_2)$ usando sólo $v_1$ y $v_2$.
+Entonces $\operatorname{span}(v_1,v_2,v_3)=\operatorname{span}(v_1,v_2)=\R^2$.
+\end{example}
+
+\medskip
+
+Entonces aparece la noción de \textbf{base}: queremos un conjunto de vectores que \emph{sí} genere el espacio, pero sin redundancias.
+
+\begin{definición}[Base]
+    La \textbf{base} de $V$ es la lista de vectores de $V$ que son linealmente independientes y generan a $V$.
+\end{definición}
+
+\begin{remark}[Interpretación]
+Una base es, informalmente, un conjunto generador \textbf{sin redundancias}. Si un vector se puede armar con los otros, entonces sobra para generar el mismo espacio.
+\end{remark}
+
+\begin{example}[Base canónica de $\R^2$]
+Los vectores $\hat i=(1,0)$ y $\hat j=(0,1)$ son linealmente independientes y generan $\R^2$. Por lo tanto, forman una base de $\R^2$.
+Además, la igualdad
+\[
+(x,y)=x\hat i+y\hat j
+\]
+te muestra que los coeficientes $(x,y)$ son las \textbf{coordenadas} del vector en esa base.
+\end{example}
+
+\begin{example}[Otra base de $\R^2$]
+Tomemos $u_1=(1,1)$ y $u_2=(1,-1)$. Estos dos vectores son independientes (no son múltiplos entre sí) y generan todo $\R^2$.
+En particular, cualquier $(x,y)$ se puede escribir como
+\[
+(x,y)=a(1,1)+b(1,-1)=(a+b,\;a-b)
+\]
+y eligiendo
+\[
+a=\frac{x+y}{2}\qquad b=\frac{x-y}{2}
+\]
+podemos representar cualquier vector.
+\end{example}
+
+\medskip
+
+De esta manera, los vectores base que vimos anteriormente son aquellos vectores linealmente independientes que elegimos para crear nuestro espacio vectorial. Y lo más importante: una vez que elegimos una base, \textbf{todo vector del espacio se puede describir por sus coordenadas} (los escalares de la combinación lineal).
+
+% ------------------------------------------------------------
+\section{Dimensión de un espacio vectorial}
+
+Hasta ahora trabajamos con ideas como span, base y dependencia lineal. La dimensión aparece como una consecuencia natural de esas tres ideas.
+
+La pregunta intuitiva es esta:
+\begin{quote}
+¿Cuántos vectores independientes necesito para generar todo el espacio?
+\end{quote}
+
+En $\R^2$ parece claro que hacen falta dos direcciones independientes. En $\R^3$ parecen hacer falta tres. Pero la dimensión es la forma de decir esto en general, incluso cuando el espacio no es geométrico como el espacio de polinomios o el de funciones.
+
+\begin{definición}[Dimensión]
+Decimos que un espacio vectorial $V$ tiene \textbf{dimensión} $n$ si existe una base de $V$ con $n$ vectores y escribimos
+\[
+\dim(V)=n
+\]
+Si $V$ tiene alguna base finita decimos que $V$ es de \textbf{dimensión finita}
+Si no existe ninguna base finita decimos que $V$ es de \textbf{dimensión infinita}
+\end{definición}
+
+\begin{remark}
+La dimensión no mide cuántos elementos tiene el conjunto, mide cuántas direcciones independientes hacen falta para describir todos los vectores del espacio.
+Una recta en $\R^2$ tiene infinitos puntos pero dimensión $1$.
+Un plano en $\R^3$ tiene infinitos puntos pero dimensión $2$.
+\end{remark}
+
+Cuando decimos que un espacio tiene dimensión $n$, lo que estamos diciendo es que existe una base con $n$ vectores. Y más importante todavía, estamos diciendo que no existe una base con una cantidad distinta de vectores.
+
+Esto último es clave. Si un espacio pudiera tener una base de $3$ vectores y otra base de $5$, la dimensión no estaría bien definida. Por eso, antes de aceptar la definición, necesitamos un teorema que garantice que todas las bases tienen el mismo tamaño.
+
+\subsection*{Cuando la dimensión está bien definida}
+
+\begin{teorema}[Invariancia del tamaño de una base]\label{thm:dimension_bien_definida}
+Si $V$ es un espacio vectorial que tiene una base finita, entonces cualquier base de $V$ tiene la misma cantidad de vectores.
+En particular, la dimensión está bien definida.
+\end{teorema}
+
+La prueba formal usa un resultado conocido como lema de intercambio o lema de Steinitz.
+La idea es simple.
+Si tenés un conjunto que genera el espacio y otro conjunto que es independiente, entonces el independiente no puede tener más elementos que el generador.
+Si tuviera más, el conjunto generador no podría sostener esa cantidad de direcciones independientes sin volverse redundante.
+
+\begin{teorema}[Lema de intercambio de Steinitz]\label{thm:steinitz}
+Sea $V$ un espacio vectorial.
+Sea $(g_1,\dots,g_m)$ una lista que genera $V$, es decir $\operatorname{span}(g_1,\dots,g_m)=V$.
+Sea $(w_1,\dots,w_k)$ una lista linealmente independiente en $V$.
+Entonces necesariamente
+\[
+k\le m
+\]
+\end{teorema}
+
+\begin{proof}
+La idea es ir reemplazando generadores por vectores independientes sin perder la capacidad de generar el espacio.
+
+Como $(g_1,\dots,g_m)$ genera $V$, en particular genera a $w_1$.
+Entonces existe una combinación lineal
+\[
+w_1=a_1g_1+\cdots+a_mg_m
+\]
+Alguno de los coeficientes $a_j$ tiene que ser distinto de cero.
+Si todos fueran cero, tendríamos $w_1=0$, lo cual es imposible porque una lista independiente no puede contener al vector cero.
+
+Como $a_j\neq 0$, podemos despejar $g_j$ como combinación lineal de $w_1$ y de los otros $g$.
+Eso significa que si reemplazamos $g_j$ por $w_1$, la nueva lista sigue generando todo el espacio.
+Seguimos teniendo $m$ vectores y seguimos generando $V$.
+
+Ahora repetimos el argumento con $w_2$, luego con $w_3$, y así sucesivamente.
+Cada vez que incorporamos un nuevo $w_i$, consumimos uno de los $g$ originales.
+
+Como empezamos con $m$ generadores, no podemos hacer este reemplazo más de $m$ veces.
+Por lo tanto, no puede haber más de $m$ vectores independientes.
+Esto prueba que $k\le m$.
+\end{proof}
+
+\begin{proof}[Demostración del Teorema \ref{thm:dimension_bien_definida}]
+Sea $(v_1,\dots,v_n)$ una base de $V$ y sea $(u_1,\dots,u_m)$ otra base de $V$.
+
+Como $(v_1,\dots,v_n)$ genera $V$ y $(u_1,\dots,u_m)$ es linealmente independiente, por el Teorema \ref{thm:steinitz} se cumple
+\[
+m\le n
+\]
+Ahora invertimos los roles.
+Como $(u_1,\dots,u_m)$ genera $V$ y $(v_1,\dots,v_n)$ es linealmente independiente, se cumple
+\[
+n\le m
+\]
+Luego $n=m$, y por lo tanto todas las bases tienen el mismo tamaño.
+\end{proof}
+
+\begin{remark}
+Este resultado es el que legitima la definición de dimensión.
+A partir de acá, cuando decimos $\dim(V)$, estamos hablando de un número bien definido.
+\end{remark}
+
+% ------------------------------------------------------------
+\subsection*{Ejemplos clásicos}
+
+\begin{example}[$\dim(\R^n)=n$]
+En $\R^n$ los vectores canónicos
+\[
+e_1=(1,0,\dots,0)\qquad e_2=(0,1,0,\dots,0)\qquad \dots \qquad e_n=(0,\dots,0,1)
+\]
+son linealmente independientes y generan todo $\R^n$.
+Por lo tanto forman una base y en consecuencia
+\[
+\dim(\R^n)=n
+\]
+\end{example}
+
+\begin{example}[Un subespacio en $\R^3$ de dimensión 2]
+Sea
+\[
+V=\{(x,y,z)\in\R^3:x+y+z=0\}
+\]
+Este conjunto es un subespacio.
+Además, cualquier elemento de $V$ se puede parametrizar como
+\[
+(x,y,z)=(s,t,-s-t)=s(1,0,-1)+t(0,1,-1)
+\]
+Esto muestra que $V$ está generado por dos vectores.
+Esos dos vectores son linealmente independientes.
+Luego
+\[
+\dim(V)=2
+\]
+\end{example}
+
+\begin{example}[Espacio de polinomios]
+Sea $\mathcal P_n$ el espacio de polinomios reales de grado $\le n$.
+Una base natural es
+\[
+(1,t,t^2,\dots,t^n)
+\]
+Cualquier polinomio de grado $\le n$ se escribe como combinación lineal de esos monomios.
+Además, esos monomios son linealmente independientes.
+Luego
+\[
+\dim(\mathcal P_n)=n+1
+\]
+\end{example}
+
+\begin{example}[Un espacio de dimensión infinita]
+Sea $C([0,1])$ el espacio de funciones continuas en $[0,1]$.
+Este espacio es de dimensión infinita.
+
+Una evidencia concreta es que los polinomios
+\[
+1,t,t^2,t^3,\dots
+\]
+son linealmente independientes dentro de $C([0,1])$.
+Si una combinación lineal finita cumple
+\[
+a_0+a_1t+\cdots+a_nt^n=0 \quad \text{para todo } t\in[0,1]
+\]
+entonces el polinomio es el polinomio nulo y por lo tanto todos los coeficientes son cero.
+Eso muestra que existen listas independientes de tamaño arbitrariamente grande.
+En un espacio de dimensión finita esto no puede pasar.
+Luego la dimensión debe ser infinita.
+\end{example}
+
+% ------------------------------------------------------------
+\subsection*{Cómo pensar la dimensión en la práctica}
+
+Cuando el espacio es un subespacio de $\R^n$ muchas veces conviene pensar así.
+\begin{itemize}
+    \item Encontrar un conjunto de vectores que genere el subespacio y quitar redundancias hasta obtener una lista independiente
+    \item Encontrar una lista de vectores linealmente independientes dentro del subespacio y completarla hasta obtener una base
+\end{itemize}
+
+En espacios como $\mathcal P_n$ la base suele ser evidente.
+En espacios definidos por ecuaciones como $x+y+z=0$ uno puede parametrizar y leer cuántos parámetros libres aparecen.
+
+\begin{remark}[Nota de color para más adelante matrices]
+Más adelante vamos a ver que para subespacios de $\R^n$ descritos por ecuaciones lineales, la dimensión se conecta con resolver sistemas lineales.
+Aparecen conceptos como espacio nulo y rango.
+Una matriz permite codificar de manera compacta esas ecuaciones.
+Cuando llegues a matrices vas a ver que la dimensión se vuelve casi mecánica de calcular en muchos ejemplos.
+Pero la idea conceptual sigue siendo la misma.
+Cuántas direcciones independientes necesito para generar todo el espacio.
+\end{remark}

@@ -1,0 +1,252 @@
+%=================================================================
+% Manual de Matemática para la Maestría en Economía — Skeleton
+% Autor: F. Bohl (plantilla generada)
+%=================================================================
+\documentclass[10pt,oneside]{book}
+\usepackage{newpxtext}
+%\usefonttheme{serif}
+\setlength{\parskip}{0.6em} % o 0.5\baselineskip
+\setlength{\parindent}{0pt} % sin sangría (por si acaso)
+
+%--------------------- Paquetes ----------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-nodecimaldot]{babel}
+\usepackage{geometry}
+\geometry{a4paper,margin=1in}
+\usepackage{setspace}
+%\onehalfspacing % (opcional)
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{dsfont}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=teal,urlcolor=magenta}
+\usepackage[nameinlink,noabbrev]{cleveref}
+% Theorem boxes with colors and rounded corners
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{theorems,skins,breakable}
+
+%--------------------- Entornos de Teoremas ----------------------
+% Objetivo: encabezado "Teorema (1.2): Título" y el cuerpo DEBAJO del encabezado.
+% Estrategia: amsthm para el encabezado + tcolorboxenvironment para el estilo visual.
+
+% === Estilos de encabezado (amsthm) ===
+\newtheoremstyle{econthm}% name
+  {6pt}% Space above
+  {6pt}% Space below
+  {\itshape}% Body font
+  {0pt}% Indent amount
+  {\bfseries}% Head font
+  {}% Head punctuation
+  {\newline}% Space after head  <-- fuerza el cuerpo debajo del título
+  {\thmname{#1} \thmnumber{(#2)}\thmnote{: #3}}% Head spec
+
+\newtheoremstyle{econdef}
+  {6pt}{6pt}{\normalfont}{0pt}{\bfseries}{}{\newline}
+  {\thmname{#1} \thmnumber{(#2)}\thmnote{: #3}}
+
+\newtheoremstyle{econrmk}
+  {6pt}{6pt}{\normalfont}{0pt}{\itshape}{}{\newline}
+  {\thmname{#1} \thmnumber{(#2)}\thmnote{: #3}}
+
+% === Numeración independiente por tipo y reinicio por capítulo ===
+\theoremstyle{econthm}
+\newtheorem{theorem}{Teorema}[chapter]
+\newtheorem{proposition}{Proposición}[chapter]
+\newtheorem{corollary}{Corolario}[chapter]
+\newtheorem{axiom}{Axioma}[chapter]
+
+\theoremstyle{econdef}
+\newtheorem{definition}{Definición}[chapter]
+
+\theoremstyle{econrmk}
+\newtheorem{remark}{Observación}[chapter]
+\newtheorem{example}{Ejemplo}[chapter]
+
+% === Cajas de color y esquinas redondeadas (tcolorbox) ===
+% Envuelve cada entorno (título + cuerpo) en una tcolorbox con tus colores/estilo.
+\tcolorboxenvironment{theorem}{enhanced, breakable,
+  colback=violet!5, colframe=violet!70!black, boxrule=0.8pt, arc=2mm,
+  left=1em, right=1em, top=1em, bottom=1em}
+\tcolorboxenvironment{definition}{enhanced, breakable,
+  colback=blue!5, colframe=blue!70!black, boxrule=0.8pt, arc=2mm,
+  left=1em, right=1em, top=1em, bottom=1em}
+\tcolorboxenvironment{corollary}{enhanced, breakable,
+  colback=yellow!10, colframe=yellow!50!black, boxrule=0.8pt, arc=2mm,
+  left=1em, right=1em, top=1em, bottom=1em}
+\tcolorboxenvironment{proposition}{enhanced, breakable,
+  colback=yellow!10, colframe=yellow!50!black, boxrule=0.8pt, arc=2mm,
+  left=1em, right=1em, top=1em, bottom=1em}
+\tcolorboxenvironment{axiom}{enhanced, breakable,
+  colback=red!5, colframe=red!70!black, boxrule=0.8pt, arc=2mm,
+  left=1em, right=1em, top=1em, bottom=1em}
+\tcolorboxenvironment{example}{enhanced, breakable,
+  colback=gray!10, colframe=gray!60!black, boxrule=0.8pt, arc=2mm,
+  left=1em, right=1em, top=1em, bottom=1em}
+\tcolorboxenvironment{remark}{enhanced, breakable,
+  colback=gray!10, colframe=gray!60!black, boxrule=0.8pt, arc=2mm,
+  left=1em, right=1em, top=1em, bottom=1em}
+
+% (Opcional) Separación vertical extra antes/después de cada caja:
+% añade before skip / after skip si querés más aire alrededor:
+% \tcolorboxenvironment{theorem}{..., before skip=6pt, after skip=6pt}
+
+
+
+%--------------------------- Macros ------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+
+
+%--------------------------- Documento --------------------------
+\begin{document}
+
+\frontmatter
+\title{Manual de Matemática para Economía}
+\author{Federico Bohl}
+\date{\today}
+\maketitle
+\tableofcontents
+
+\mainmatter
+
+%=========================================================
+% CONVENCIONES DE PROFUNDIDAD Y USO DEL APUNTE
+%=========================================================
+
+\section*{Convención de niveles de profundidad}
+
+Este apunte está estructurado según tres niveles de profundidad, que determinan
+el contenido, el grado de detalle y el rol de cada sección.
+
+\begin{itemize}
+  \item \textbf{Nivel A — Dominio}: 
+  Definiciones formales, teoremas centrales, intuición matemática,
+  interpretación económica, ejemplos trabajados y comentarios técnicos.
+  El objetivo es desarrollar competencia operativa y capacidad de reconstrucción
+  de argumentos.
+  
+  \item \textbf{Nivel B — Comprensión sólida}: 
+  Definiciones esenciales, enunciados relevantes sin demostraciones completas,
+  intuición y referencias cruzadas. El objetivo es reconocer estructuras y
+  entender cuándo y cómo se aplican los resultados.
+  
+  \item \textbf{Nivel C — Referencia}: 
+  Identidades, fórmulas, notación y resultados técnicos de consulta.
+  No incluye demostraciones ni desarrollo narrativo.
+\end{itemize}
+
+Regla general: un economista académico fuerte domina pocas herramientas (Nivel A),
+comprende muchas (Nivel B) y consulta el resto sin fricción (Nivel C).
+
+%=========================================================
+% PARTE I — FUNDAMENTOS
+%=========================================================
+
+\part{Fundamentos}
+
+\chapter{Notación y técnicas de demostración \hfill \textnormal{[Nivel B]}}
+
+\section{Conjuntos, funciones y relaciones}
+\section{Orden, supremo/ínfimo y completitud}
+\section{Técnicas de demostración (inducción, contradicción, etc.)}
+\section{Convenciones de notación y estilo \hfill \textnormal{[Nivel A]}}
+
+%=========================================================
+% PARTE I — ÁLGEBRA LINEAL Y CÁLCULO MATRICIAL
+%=========================================================
+
+\chapter{Álgebra lineal y cálculo matricial}
+
+\section{Espacios vectoriales, bases y dimensión \hfill \textnormal{[Nivel B]}}
+
+\section{Normas, productos internos y ortogonalidad \hfill \textnormal{[Nivel B]}}
+
+\section{Transformaciones lineales y matrices \hfill \textnormal{[Nivel A]}}
+Incluye sistemas dinámicos lineales, interpretación operador--matriz y
+representaciones estado--espacio.
+
+\section{Autovalores, autovectores, diagonalización y formas cuadráticas 
+\hfill \textnormal{[Nivel A]}}
+Énfasis en estabilidad, dinámica y criterios espectrales relevantes para economía.
+
+\section{Descomposiciones (SVD, Schur), proyecciones y pseudo--inversa 
+\hfill \textnormal{[Nivel B]}}
+
+\section{Cálculo matricial: $\tr$, $\det$, $\mathrm{vec}$, Kronecker 
+\hfill \textnormal{[Nivel C]}}
+
+\section{Derivadas y reglas de cálculo matricial \hfill \textnormal{[Nivel B]}}
+
+%=========================================================
+% PARTE I — ANÁLISIS REAL Y MULTIVARIADO
+%=========================================================
+
+\chapter{Análisis real y multivariado}
+
+\section{Sucesiones, series y convergencia en $\mathbb{R}$ y $\mathbb{R}^n$ 
+\hfill \textnormal{[Nivel B]}}
+
+\section{Continuidad y diferenciabilidad; regla de la cadena 
+\hfill \textnormal{[Nivel A]}}
+
+\section{Taylor multivariable y Hessianos \hfill \textnormal{[Nivel A]}}
+
+\section{Teorema de la Función Implícita (IFT) \hfill \textnormal{[Nivel A]}}
+
+\section{Teorema del máximo y de la envolvente \hfill \textnormal{[Nivel A]}}
+
+%=========================================================
+% PARTE I — ANÁLISIS CONVEXO Y DUALIDAD
+%=========================================================
+
+\chapter{Análisis convexo y dualidad}
+
+\section{Conjuntos convexos, separaciones y proyecciones 
+\hfill \textnormal{[Nivel A]}}
+
+\section{Funciones convexas, subgradiente y convexidad fuerte 
+\hfill \textnormal{[Nivel A]}}
+
+\section{Programación convexa; condiciones KKT y Slater 
+\hfill \textnormal{[Nivel A]}}
+
+\section{Lagrangiano, dualidad débil/fuerte y brecha dual 
+\hfill \textnormal{[Nivel B]}}
+
+%=========================================================
+% REGLAS DE ESCRITURA SEGÚN NIVEL
+%=========================================================
+
+\section*{Reglas de escritura}
+
+\begin{itemize}
+  \item Las secciones de \textbf{Nivel A} deben incluir:
+  definiciones formales, resultados centrales, intuición,
+  interpretación económica, ejemplos trabajados y comentarios técnicos.
+  
+  \item Las secciones de \textbf{Nivel B} incluyen definiciones esenciales,
+  enunciados importantes sin pruebas completas, intuición y referencias
+  a secciones de Nivel A.
+  
+  \item Las secciones de \textbf{Nivel C} funcionan como apéndices técnicos:
+  listas de identidades, notación y resultados de consulta, sin desarrollo narrativo.
+\end{itemize}
+
+Cada concepto debe tener un único ``hogar principal'' en el apunte.
+Las apariciones en otros capítulos deben realizarse mediante referencias cruzadas,
+evitando duplicación de definiciones o demostraciones.
+
+
+\end{document}

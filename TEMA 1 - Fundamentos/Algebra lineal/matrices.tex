@@ -1,0 +1,670 @@
+\section{Definiciones y notación}
+
+\begin{definición}[Matriz]
+Una \emph{matriz} $A$ de dimensión $m\times n$ es un arreglo rectangular de números
+\[
+A = (a_{ij})_{i=1,\dots,m;\, j=1,\dots,n}.
+\]
+donde $m$ es el número de filas y $n$ es el número de columnas.
+\end{definición}
+Si $m=n$, se dice que $A$ es \emph{cuadrada} de orden $n$.
+
+Casi todos los casos, vamos a trabajar sin pérdida de generalidad con el conjunto de números reales, implicando que una matriz $A$ de dimensión $m\times n$ (tambien escrito como $A_{m\times n}$ se encuentra en el conjunto $A\in \R^{m\times n}$.
+
+Esta definición es más técnica que la que se necesita para entender que es una matriz. Una matriz no deja de ser una \textbf{generalización} del concepto \emph{número} y la podemos pensar a veces como una tabla de datos. Al ser una generalización de un número, vamos a querer hacer lo mismo que haciamos en el colegio con los números.
+
+\section{Operaciones básicas}
+
+\begin{definición}[Suma]
+Si $A,B\in \R^{m\times n}$, su suma $A+B$ se define elemento a elemento:
+$(A+B)_{ij}=a_{ij}+b_{ij}$.
+\end{definición}
+
+\begin{proposición}
+La suma es conmutativa y asociativa: $A+B=B+A$ y $(A+B)+C=A+(B+C)$.
+\end{proposición}
+
+\begin{example}[Suma 2$\times$2]
+\[
+A=\begin{pmatrix}1&2\\3&4\end{pmatrix},\quad
+B=\begin{pmatrix}2&0\\-1&5\end{pmatrix}
+\quad\Rightarrow\quad
+A+B=\begin{pmatrix}3&2\\2&9\end{pmatrix}.
+\]
+\end{example}
+\begin{definición}[Escalar]
+Dado a que una matriz es la generalización de lo que antes llamábamos número, para no generar confusiones llamamos a un número ordinario (como por ejemplo el número 15) como \textbf{escalar}.
+\end{definición}
+
+\begin{definición}[Multiplicación por escalar]
+Para un escalar $\lambda\in\R$ y una matriz $A\in \R^{m\times n}$ tenemos que $(\lambda A)_{ij}=\lambda\,a_{ij}$.
+\end{definición}
+
+\begin{example}
+\[
+2\begin{pmatrix}1&-3\\0&4\end{pmatrix}
+=
+\begin{pmatrix}2&-6\\0&8\end{pmatrix}.
+\]
+\end{example}
+
+Para multiplicar matrices (lo cual suele ser engorroso) hay algo que tenemos que tener en cuenta y que es fundamental, que haya compatibilidad en las dimensiones de las matrices para poder multiplicarlas
+
+\begin{definición}[Compatibilidad]
+Si $A\in\R^{m\times n}$ y $x\in\R^{n}$, entonces $Ax\in\R^{m}$ está definido.
+Si $A\in\R^{m\times n}$ y $B\in\R^{n\times p}$, entonces $AB\in\R^{m\times p}$ está definido.
+\end{definición}
+
+\begin{definición}[Producto de matrices]
+Sea $A\in\R^{m\times n}$ y $B\in\R^{n\times p}$, tenemos que $C_{m\times p}=A_{m\times n}\, B_{n\times p}$ donde
+\[
+C_{ij}=(AB)_{ij}=\sum_{k=1}^{n} a_{ik}b_{kj}.
+\]
+\end{definición}
+
+\begin{definición}[Conmutatividad]
+Dos matrices son \textbf{conmutativas} si $AB=BA$ (notar que no siempre es cierto).    
+\end{definición}
+
+\begin{example}[Producto 2$\times$2]
+\[
+A=\begin{pmatrix}1&2\\3&4\end{pmatrix},\quad
+B=\begin{pmatrix}0&1\\2&-1\end{pmatrix}.
+\]
+Entonces
+\[
+AB=
+\begin{pmatrix}
+1\cdot 0+2\cdot 2 & 1\cdot 1+2\cdot (-1)\\
+3\cdot 0+4\cdot 2 & 3\cdot 1+4\cdot (-1)
+\end{pmatrix}
+=
+\begin{pmatrix}
+4&-1\\
+8&-1
+\end{pmatrix}.
+\]
+\end{example}
+
+
+\begin{definición}[Transpuesta]
+La transpuesta $A^\top$ se define por $(A^\top)_{ij}=a_{ji}$.
+\end{definición}
+A veces se escribe la transpuesta como $A'$.
+\begin{proposición}
+$(A+B)^\top=A^\top+B^\top$, $(AB)^\top=B^\top A^\top$.
+\end{proposición}
+
+\begin{example}
+\[
+A=\begin{pmatrix}1&2&3\\0&-1&4\end{pmatrix}
+\Rightarrow
+A^\top=\begin{pmatrix}1&0\\2&-1\\3&4\end{pmatrix}.
+\]
+\end{example}
+
+
+\section{Matrices especiales}
+
+\begin{definición}[Matriz cero]
+La matriz cero $\0$ tiene todas las entradas en 0:
+\end{definición}
+
+\begin{definición}
+La matriz identidad $\I_n$ es una matriz diagonal con unos:
+$\I_n=\diag(1,\dots,1)$.
+\end{definición}
+
+\begin{example}
+Sea $A\in R^{3\times 3}$
+\[
+\I_3=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix},
+\qquad
+A\I_3=A,\ \ \I_3A=A
+\]
+\end{example}
+
+\begin{definición}[Matriz diagonal]
+Una matriz $D$ se dice diagonal si $d_{ij}=0$ para $i\neq j$.
+\end{definición}
+
+\begin{definición}[Matriz diagonal]
+Una matriz $D$ se dice escalar si se la puede expresar como $D=\lambda \I$.
+\end{definición}
+
+\begin{example}
+\[
+D=\begin{pmatrix}2&0&0\\0&-1&0\\0&0&5\end{pmatrix}
+\]
+\end{example}
+
+\begin{definición}[Matriz triangular]
+Una matriz $U$ es triangular superior si $u_{ij}=0$ para $i>j$; inferior si $u_{ij}=0$ para $i<j$.
+\end{definición}
+
+\begin{example} En este caso tenemos una triangular superior
+\[
+U=\begin{pmatrix}1&2&3\\0&-1&4\\0&0&2\end{pmatrix}
+\quad\Rightarrow\quad
+\det(U)=1\cdot(-1)\cdot 2=-2.
+\]
+\end{example}
+
+\begin{definición}[Matriz simétrica]
+Una matriz $A$ es simétrica si $A^\top=A$.
+\end{definición}
+
+\begin{example}
+\[
+A=\begin{pmatrix}2&-1\\-1&3\end{pmatrix}
+\Rightarrow A^\top=A.
+\]
+\end{example}
+
+\begin{definición}[Matriz ortogonal]
+Una matriz $Q$ es ortogonal si $Q^\top Q=\I$ (equivalentemente, $Q^{-1}=Q^\top$).
+\end{definición}
+
+\begin{example}
+\[
+Q=\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+\Rightarrow
+Q^\top Q=
+\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+=
+\begin{pmatrix}1&0\\0&1\end{pmatrix}=\I_2.
+\]
+\end{example}
+
+\begin{definición}[Matriz Singular]
+Una matriz cuadrada $A$ es \emph{singular} si no es invertible (equiv., $\det(A)=0$).
+Si es invertible, se dice \emph{no singular}.
+\end{definición}
+
+\begin{example}
+\[
+A=\begin{pmatrix}1&2\\2&4\end{pmatrix}
+\Rightarrow \det(A)=1\cdot 4-2\cdot 2=0 \Rightarrow A \text{ es singular.}
+\]
+\end{example}
+
+\begin{definición}[Matriz de permutación]
+Una matriz de permutación $P$ se obtiene permutando filas de $\I$.
+\end{definición}
+
+\begin{example}
+\[
+P=\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}
+\]
+\end{example}
+
+\begin{definición}[Matrices idempotentes y nilpotentes]
+$A$ es idempotente si $A^2=A$. Es nilpotente si existe $k$ tal que $A^k=\0$.
+\end{definición}
+
+\begin{example}[Idempotente]
+\[
+P=\begin{pmatrix}1&0\\0&0\end{pmatrix}
+\Rightarrow
+P^2=P,
+\]
+\end{example}
+
+\begin{example}[Nilpotente]
+\[
+N=\begin{pmatrix}0&1\\0&0\end{pmatrix}
+\Rightarrow
+N^2=\0.
+\]
+\end{example}
+
+\section{Traza y rango}
+
+\subsection*{Traza}
+\begin{definición}[Traza]
+Para $A\in\R^{n\times n}$, $\tr(A)=\sum_{i=1}^n a_{ii}$.
+\end{definición}
+
+\begin{proposición}
+$\tr(A+B)=\tr(A)+\tr(B)$ y $\tr(AB)=\tr(BA)$ (cuando ambos productos están definidos y son cuadrados).
+\end{proposición}
+
+\begin{example}
+\[
+A=\begin{pmatrix}2&-1\\5&3\end{pmatrix}
+\Rightarrow
+\tr(A)=2+3=5.
+\]
+\end{example}
+
+\subsection*{Rango}
+\begin{definición}[Rango]
+El rango $\rank(A)$ es la dimensión del espacio columna (equivalente, el máximo número de columnas linealmente independientes).
+\end{definición}
+
+\begin{example}
+\[
+A=\begin{pmatrix}1&2\\2&4\end{pmatrix}
+\]
+tiene columnas dependientes (la segunda es $2$ veces la primera), entonces $\rank(A)=1$.
+\end{example}
+
+\section{Inversa y propiedades asociadas}
+
+\begin{definición}[Inversa]
+Para $A\in\R^{n\times n}$, la inversa $A^{-1}$ satisface $AA^{-1}=A^{-1}A=\I$.
+Existe si y solo si $\det(A)\neq 0$.
+\end{definición}
+
+\begin{proposición}
+Si $A,B$ son invertibles, entonces $(AB)^{-1}=B^{-1}A^{-1}$ y $(A^\top)^{-1}=(A^{-1})^\top$.
+\end{proposición}
+
+\begin{example}[Inversa 2$\times$2]
+Si
+\[
+A=\begin{pmatrix}a&b\\c&d\end{pmatrix},\quad ad-bc\neq 0,
+\]
+entonces
+\[
+A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
+\]
+Por ejemplo, para $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$, $\det(A)=-2$ y
+\[
+A^{-1}=\frac{1}{-2}\begin{pmatrix}4&-2\\-3&1\end{pmatrix}
+=
+\begin{pmatrix}-2&1\\1.5&-0.5\end{pmatrix}.
+\]
+\end{example}
+
+\section{División de matrices}
+En el mundo de las matrices, dividir una matriz no es más que multiplicar por una matriz inversa .Supongamos que tenemos las siguientes matrices
+Sea
+\[
+A=\begin{pmatrix}1&0\\2&1\end{pmatrix},\quad
+B=\begin{pmatrix}1&1\\0&2\end{pmatrix}.
+\]
+Como $\det(B)=2\neq 0$, existe
+\[
+B^{-1}=\begin{pmatrix}1&-1/2\\0&1/2\end{pmatrix}.
+\]
+Entonces
+\[
+AB^{-1}=
+\begin{pmatrix}1&0\\2&1\end{pmatrix}
+\begin{pmatrix}1&-1/2\\0&1/2\end{pmatrix}
+=
+\begin{pmatrix}1&-1/2\\2&-1/2+1/2\end{pmatrix}
+=
+\begin{pmatrix}1&-1/2\\2&0\end{pmatrix},
+\]
+
+\section{Matrices definida positiva (SPD) y forma cuadrática}
+Al igual que con los números del colegio, vamos a querer saber si la matriz es \say{positiva} o \say{negativa}.
+\begin{definición}
+Una matriz simétrica $A$ es definida positiva si $x^\top A x>0$ para todo $x\neq 0$.
+\end{definición}
+
+\begin{example}
+\[
+A=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}
+\]
+es simétrica. Para $x=(x_1,x_2)^\top$,
+\[
+x^\top A x=2x_1^2-2x_1x_2+2x_2^2
+= (x_1-x_2)^2 + x_1^2 + x_2^2>0\ \ \text{si }x\neq 0.
+\]
+Luego $A$ es definida positiva.
+\end{example}
+
+
+\section{Operaciones avanzadas}
+
+\subsection*{Potencias y polinomios en matrices}
+\begin{definición}[Potencia de Matriz]
+Para $A$ cuadrada, $$A^k = \underbrace{A\cdots A}_{k\text{ veces}}$$
+\end{definición}
+
+\begin{example}
+\[
+A=\begin{pmatrix}1&1\\0&1\end{pmatrix}
+\Rightarrow
+A^2=\begin{pmatrix}1&2\\0&1\end{pmatrix},\quad
+A^3=\begin{pmatrix}1&3\\0&1\end{pmatrix}.
+\]
+\end{example}
+
+
+\begin{definición}[Polinomio de Matrices]
+Para $A$ cuadrada, un polinomio es $$p(A)=\sum_{j=0}^m c_j A^j$$
+\end{definición}
+
+\subsection*{Exponencial matricial}
+\begin{definición}
+\[
+e^{A}=\sum_{k=0}^\infty \frac{A^k}{k!}.
+\]
+\end{definición}
+Es por eso que en ecuaciones en dinámicas lineales el problema, $x'(t)=Ax(t)$ tiene solución $x(t)=e^{At}x(0)$.
+
+\begin{example}[Caso diagonal]
+Si $A=\diag(2,3)$, entonces
+\[
+e^{At}=\diag(e^{2t},e^{3t}).
+\]
+\end{example}
+
+\subsection*{Producto de Kronecker}
+\begin{definición}
+Si $A\in\R^{m\times n}$ y $B\in\R^{p\times q}$, entonces
+$A\otimes B\in\R^{mp\times nq}$ se define como bloques: $(A\otimes B)_{ij}=a_{ij}B$.
+\end{definición}
+
+\begin{example}
+\[
+A=\begin{pmatrix}1&2\\0&-1\end{pmatrix},\quad
+B=\begin{pmatrix}1&3\\2&0\end{pmatrix}.
+\]
+Entonces
+\[
+A\otimes B=
+\begin{pmatrix}
+1\cdot B & 2\cdot B\\
+0\cdot B & -1\cdot B
+\end{pmatrix}
+=
+\begin{pmatrix}
+1&3&2&6\\
+2&0&4&0\\
+0&0&-1&-3\\
+0&0&-2&0
+\end{pmatrix}.
+\]
+\end{example}
+
+
+\section{Determinante}
+En \'algebra lineal, el \emph{determinante} de una matriz cuadrada es un n\'umero real asociado a la transformaci\'on lineal que la matriz representa. Aunque existen f\'ormulas algebraicas para calcularlo, su interpretaci\'on geom\'etrica ofrece una intuici\'on m\'as profunda. El determinante mide cu\'anto se escala el \'area o el volumen de una regi\'on cuando se aplica una transformaci\'on lineal y, adem\'as, indica si la orientaci\'on del espacio se conserva o se invierte.
+
+
+\subsection*{Determinantes en dos dimensiones}
+
+\begin{definición}[Determinante como factor de escala en $\mathbb{R}^2$]
+Sea $T:\mathbb{R}^2\to\mathbb{R}^2$ una transformaci\'on lineal representada por una matriz cuadrada $A$. El \emph{determinante} de $A$, denotado \(\det(A)\), es el n\'umero que describe el factor por el cual $T$ multiplica el \'area de cualquier regi\'on del plano. Si $\det(A)>0$, el \'area se escala por $|\det(A)|$ y la orientaci\'on del plano se conserva; si $\det(A)<0$, el \'area se escala por $|\det(A)|$ pero la orientaci\'on se invierte.
+\end{definición}
+
+Miremos el siguiente ejemplo donde utilizamos a $V=\R^2$, con los vectores base unitarios, tras realizar la siguiente transformación lineal
+$$A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\qquad \det(A)=3$$
+\begin{figure}[htbp]
+\centering
+
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=1]
+  \path[use as bounding box] (-0.6,-0.6) rectangle (3.6,3.6);
+
+  \draw[step=1,gray!25,very thin] (-0.2,-0.2) grid (3.2,3.2);
+  \draw[-Latex, line width=0.6pt] (-0.2,0) -- (3.4,0) node[right] {$x$};
+  \draw[-Latex, line width=0.6pt] (0,-0.2) -- (0,3.4) node[above] {$y$};
+
+  \filldraw[fill=blue!12, draw=blue!60!black, line width=0.9pt]
+    (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+
+  \draw[-Latex, line width=0.9pt] (0,0) -- (1,0) node[below right] {$e_1$};
+  \draw[-Latex, line width=0.9pt] (0,0) -- (0,1) node[above left] {$e_2$};
+
+  \node[anchor=west] at (0.05,3.25) {\small Dominio};
+\end{tikzpicture}
+
+{\small (a) El cuadrado unidad tiene área $1$.\par}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=1]
+  \path[use as bounding box] (-0.6,-0.6) rectangle (5.2,5.2);
+
+  \draw[-Latex, line width=0.6pt] (-0.2,0) -- (5.0,0) node[right] {$x$};
+  \draw[-Latex, line width=0.6pt] (0,-0.2) -- (0,5.0) node[above] {$y$};
+
+  \begin{scope}[cm={2,1,1,2,(0,0)}]
+    \draw[step=1,gray!25,very thin] (-0.2,-0.2) grid (2.3,2.3);
+
+    \filldraw[fill=red!12, draw=red!60!black, line width=0.9pt]
+      (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+
+    \draw[-Latex, line width=0.9pt, red!70!black] (0,0) -- (1,0) node[below right] {$Ae_1$};
+    \draw[-Latex, line width=0.9pt, red!70!black] (0,0) -- (0,1) node[above left] {$Ae_2$};
+  \end{scope}
+
+  \node[anchor=west] at (0.05,4.75) {\small Imagen bajo $A$};
+\end{tikzpicture}
+
+{\small (b) El área se multiplica por $|\det(A)|=3$.\par}
+\end{minipage}
+\end{figure}
+
+Si calculamos el área roja, obtendríamos que el area es exactamente 3 que es justamente el área original (1) multiplicada por el determinante de la transformación lineal. 
+
+\begin{proposición}[F\'ormula del determinante de una matriz $2\times 2$]
+Sea
+\[
+ A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}
+\]
+una matriz $2\times 2$. El determinante se calcula mediante la f\'ormula
+\[
+\det(A) = ad - bc
+\]
+Este valor coincide con el factor por el cual la transformaci\'on lineal asociada a $A$ escala las \'areas en el plano.
+\end{proposición}
+\begin{proof}
+    Esto es más bien una demostración informal, pero sirve para entender que el determinante es un factor de escalamiento de las áreas que calculamos antes de la transformación lineal. Imaginemos que dos vectores(si quieren la base canónica), al aplicarle la transformación lineal $$A=\begin{bmatrix}a&b\\c&d
+    \end{bmatrix}$$ Donde la flecha de abajo resulta ser $ax+cy$ y la flecha de arriba es $bx+dy$. Las podemos gráficar en la siguiente figura. 
+    \begin{figure}[htbp]
+        \centering
+        \begin{tikzpicture}[x=1.25cm,y=1.25cm]
+        
+        % Valores numéricos solo para fijar proporciones del dibujo
+        % (las etiquetas siguen siendo a,b,c,d)
+        \pgfmathsetmacro{\a}{6.0}
+        \pgfmathsetmacro{\b}{2.4}
+        \pgfmathsetmacro{\c}{2.0}
+        \pgfmathsetmacro{\d}{4.0}
+        \pgfmathsetmacro{\A}{\a+\b}
+        \pgfmathsetmacro{\H}{\c+\d}
+        
+        % Coordenadas
+        \coordinate (O)  at (0,0);
+        \coordinate (U)  at (6,2);
+        \coordinate (V)  at (2.4,4);
+        \coordinate (W)  at (8.4,6);
+        \coordinate (P)  at (6,0);
+        \coordinate (T)  at (2.4,6);
+        \coordinate (L)  at (0,4);
+        \coordinate (R)  at (8.4,2);
+        \coordinate (BR) at (8.4,0);
+        \coordinate (TL) at (0,6);
+        
+        % Marco del rectángulo contenedor
+        \draw[white,line width=1.4pt] (O) rectangle (W);
+        
+        
+        % Piezas (las 6 regiones)
+        \fill[purple!70,opacity=0.90] (L) -- (TL) -- (T) -- (V) -- cycle; % bc (arriba-izq)
+        \fill[purple!70,opacity=0.90] (P) -- (BR) -- (R) -- (U) -- cycle; % bc (abajo-der)
+        
+        \fill[red!75!black,opacity=0.85] (O) -- (P) -- (U) -- cycle;      % ac/2 (abajo)
+        \fill[red!75!black,opacity=0.85] (V) -- (T) -- (W) -- cycle;      % ac/2 (arriba)
+        
+        \fill[teal!70!cyan,opacity=0.85] (O) -- (L) -- (V) -- cycle;      % bd/2 (izq)
+        \fill[teal!70!cyan,opacity=0.85] (U) -- (R) -- (W) -- cycle;      % bd/2 (der)
+        
+        \fill[olive!60!black,opacity=0.85] (O) -- (U) -- (W) -- (V) -- cycle; % paralelogramo
+        
+        % Bordes internos (en blanco, como en la referencia)
+        \draw[white,line width=1.05pt] (O) -- (U) -- (W) -- (V) -- cycle;
+        \draw[white,line width=0.9pt] (O) -- (P) -- (U);
+        \draw[white,line width=0.9pt] (O) -- (L) -- (V);
+        \draw[white,line width=0.9pt] (V) -- (T) -- (TL);
+        \draw[white,line width=0.9pt] (U) -- (R) -- (BR);
+        \draw[white,line width=0.9pt] (L) -- (TL) -- (T);
+        \draw[white,line width=0.9pt] (P) -- (BR) -- (R);
+        
+        
+        \coordinate (O)  at (0,0);
+        \coordinate (U)  at (6,2);
+        \coordinate (V)  at (2.4,4);
+        \coordinate (W)  at (8.4,6);
+        \coordinate (P)  at (6,0);
+        \coordinate (T)  at (2.4,6);
+        \coordinate (L)  at (0,4);
+        \coordinate (R)  at (8.4,2);
+        \coordinate (BR) at (8.4,0);
+        \coordinate (TL) at (0,6);
+        % Etiquetas de áreas
+        \node[text=white,scale=1.5] at (1.2,5) {$bc$};
+        
+        \node[text=white,scale=1.5] at (7.2,1) {$bc$};
+        
+        \node[text=white,scale=1.5] at (4,2/3) {$\dfrac{ac}{2}$};
+        \node[text=white,scale=1.5] at (13.2/3,16/3) {$\dfrac{ac}{2}$};
+        \node[text=white,scale=1.5] at (2.4/3,8/3) {$\dfrac{bd}{2}$};
+        \node[text=white,scale=1.5] at (22.8/3,10/3) {$\dfrac{bd}{2}$};
+        
+        \node[text=white,scale=1.5] at ($(O)!0.5!(W)$) {$ad-bc$};
+        
+        % Braces (a,b,c,d) en el contorno del rectángulo
+        \draw[decorate,decoration={brace,amplitude=6pt,raise=5pt,mirror}]
+          (O) -- (P) node[midway,below=12pt,text=green!80!white,scale=1.75] {$a$};
+        \draw[decorate,decoration={brace,amplitude=6pt,raise=5pt,mirror}]
+          (P) -- (BR) node[midway,below=12pt,text=red!70!white,scale=1.75] {$b$};
+        
+        \draw[decorate,decoration={brace,amplitude=6pt,raise=5pt}]
+          (TL) -- (T) node[midway,above=12pt,text=red!70!white,scale=1.75] {$b$};
+        \draw[decorate,decoration={brace,amplitude=6pt,raise=5pt}]
+          (T) -- (W) node[midway,above=12pt,text=green!80!white,scale=1.75] {$a$};
+        
+        \draw[decorate,decoration={brace,amplitude=6pt,raise=5pt}]
+          (O) -- (L) node[midway,left=12pt,text=red!70!white,scale=1.75] {$d$};
+        \draw[decorate,decoration={brace,amplitude=6pt,raise=5pt}]
+          (L) -- (TL) node[midway,left=12pt,text=green!80!white,scale=1.75] {$c$};
+        
+        \draw[decorate,decoration={brace,amplitude=6pt,raise=5pt,mirror}]
+          (BR) -- (R) node[midway,right=12pt,text=green!80!white,scale=1.75] {$c$};
+        \draw[decorate,decoration={brace,amplitude=6pt,raise=5pt,mirror}]
+          (R) -- (W) node[midway,right=12pt,text=red!70!white,scale=1.75] {$d$};
+        
+        
+        % Ejes
+        \draw[-Latex, line width=1.2pt] (-0.5,0) -- (9,0) node[right] {$x$};
+        \draw[-Latex, line width=1.2pt] (0,-0.5) -- (0,7) node[above] {$y$};
+        
+        \draw[-Latex, line width=2pt, blue!70!black] (0,0) -- (U);
+        \draw[-Latex, line width=2pt, blue!70!black] (0,0) -- (V);
+        
+        \end{tikzpicture}
+    \end{figure}
+\end{proof}
+
+\begin{example}[Escala de \'area]
+Consid\'erese la matriz
+\[
+ B = \begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}
+ \]
+La transformaci\'on $T_B$ estira el vector $\mathbf{i}$ por un factor de $3$ y el vector $\mathbf{j}$ por un factor de $2$. Aplicada al cuadrado unidad, cuya \'area inicial es $1$, la imagen es un rect\'angulo de lados $3$ y $2$, por lo que su \'area es $6$. En consecuencia, $\det(B)=3\cdot 2=6$, lo que coincide con el factor de escala del \'area.
+\end{example}
+
+\begin{teorema}[Determinante cero e inversibilidad]
+Sea $A$ una matriz cuadrada de orden $2$. Las siguientes afirmaciones son equivalentes:
+\begin{enumerate}
+  \item $\det(A)=0$.
+  \item La transformaci\'on lineal asociada a $A$ aplasta todo el plano sobre una l\'inea o un punto, de modo que el \'area de cualquier regi\'on se hace cero.
+  \item Las columnas (o filas) de $A$ son linealmente dependientes.
+  \item La matriz $A$ no es invertible.
+\end{enumerate}
+\end{teorema}
+
+\begin{corollary}[Criterio de invertibilidad]
+Una matriz $A\in\mathbb{R}^{2\times 2}$ es invertible si y s\'olo si $\det(A)\neq 0$. En ese caso, la transformaci\'on lineal asociada conserva la dimensi\'on del espacio y no aplasta \'areas a cero.
+\end{corollary}
+
+Algo muy particular de cuando el determinante es cero, es que en vez de cambiar la grilla estirandola o aplastandola, lo que hace es reducir la dimensión del output. Por ejemplo, sea la matriz con determinante $0$
+
+$$C=\begin{pmatrix}1&2\\2&4\end{pmatrix}$$
+
+\begin{figure}[htbp]
+\centering
+
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=1]
+  \path[use as bounding box] (-0.6,-0.6) rectangle (3.6,3.6);
+
+  \draw[step=1,gray!25,very thin] (-0.2,-0.2) grid (3.2,3.2);
+  \draw[-Latex, line width=0.6pt] (-0.2,0) -- (3.4,0) node[right] {$x$};
+  \draw[-Latex, line width=0.6pt] (0,-0.2) -- (0,3.4) node[above] {$y$};
+
+  \filldraw[fill=blue!12, draw=blue!60!black, line width=0.9pt]
+    (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+
+  \draw[-Latex, line width=0.9pt] (0,0) -- (1,0) node[below right] {$e_1$};
+  \draw[-Latex, line width=0.9pt] (0,0) -- (0,1) node[above left] {$e_2$};
+\end{tikzpicture}
+
+{\small (a) Área inicial igual a $1$.\par}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.75]
+  \path[use as bounding box] (-0.8,-0.8) rectangle (6.2,8.2);
+
+  \draw[-Latex, line width=0.6pt] (-0.2,0) -- (6.0,0) node[right] {$x$};
+  \draw[-Latex, line width=0.6pt] (0,-0.2) -- (0,8.0) node[above] {$y$};
+
+  \begin{scope}[cm={1,2,2,4,(0,0)}]
+    \draw[step=1,gray!25,very thin] (-0.2,-0.2) grid (1.5,1.5);
+
+    % El "cuadrado" se colapsa a un segmento.
+    \draw[line width=1.2pt, red!70!black] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+
+    \draw[-Latex, line width=0.9pt, red!70!black] (0,0) -- (1,0) node[below right] {$Ce_1$};
+    \draw[-Latex, line width=0.9pt, red!70!black] (0,0) -- (0,1) node[above left] {$Ce_2$};
+  \end{scope}
+\end{tikzpicture}
+
+{\small (b) Colapso de dimensión: aparece una dirección “perdida”.\par}
+\end{minipage}
+
+\caption{Si $\det=0$, el mapa aplasta áreas a un conjunto de área nula. Esto es la intuición geométrica detrás de la no inversibilidad.}
+\end{figure}
+
+
+\begin{proposición}[Determinante negativo y orientaci\'on]
+Sea $A\in\mathbb{R}^{2\times 2}$ una matriz con $\det(A)\neq 0$. Si $\det(A)<0$, entonces la transformaci\'on lineal asociada a $A$ invierte la orientaci\'on del plano. Esto significa que un tri\'angulo orientado positivamente en el plano original se convierte en uno orientado negativamente tras aplicar $A$.
+\end{proposición}
+
+\begin{example}[Inversi\'on de la orientaci\'on]
+Consid\'erese la matriz
+\[
+ C = \begin{pmatrix} 1 & 3 \\ 2 & 4 \end{pmatrix}
+\]
+Su determinante es $\det(C) = 1\cdot 4 - 3\cdot 2 = -2$. El valor absoluto, $2$, indica que el \'area de cualquier regi\'on se duplica; el signo negativo indica que la orientaci\'on del plano se invierte. Por ejemplo, los vectores base $\mathbf{i}$ y $\mathbf{j}$, que forman una base orientada positivamente, se transforman en dos vectores cuya orientaci\'on es la opuesta.
+\end{example}
+
+Con esto, podemos entender por qué una matriz tiene inversa si y solo sí su determinante es cero. Habíamos dicho que multiplicar a un vector por una matriz era exactamente lo mismo que aplicarle la transformación lineal asociada. Entonces si tenemos una base de un espacio, la matriz al igual que la transformación remoldean este espacio. La inversa es solamente aquella función que deshace lo que la matriz original le hizo al espacio (es decir $A^{-1}A=I$). ¿Cuál es el problema cuando $\det A=0$? Que en ese caso la transformación lineal reduce la dimensión del espacio, y no hay ningún otra transformación que pueda deshacer eso. Por ejemplo, si la transformación lineal $T:\R^2\to \R$, claramente $\nexists\;T^{-1}:\R\to\R^2$.
+
+\subsection*{Propiedades adicionales del determinante}
+
+\begin{proposición}[Multiplicatividad del determinante]
+Sean $A$ y $B$ matrices cuadradas del mismo orden. Entonces
+\[
+\det(AB) = \det(A)\,\det(B).
+\]
+Geom\'etricamente, si $A$ escala las \'areas o vol\'umenes por un factor $\det(A)$ y $B$ los escala por $\det(B)$, la aplicaci\'on consecutiva $AB$ los escala por el producto de ambos factores.
+\end{proposición}
+
+\begin{corollary}[Regla de Cramer (enunciado)]
+Dado un sistema de dos ecuaciones lineales en dos inc\'ognitas con matriz de coeficientes $A$ y determinante no nulo, las soluciones pueden expresarse como cocientes de determinantes. Esta es una aplicaci\'on directa de la multiplicatividad y del car\'acter algebraico del determinante, aunque su demostraci\'on formal excede el objetivo de este documento introductorio.
+\end{corollary}

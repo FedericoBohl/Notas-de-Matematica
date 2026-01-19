@@ -1,0 +1,492 @@
+En el colegio nos proponían problemas como el siguiente
+\[
+1+3x=5
+\]
+y nos invitaban a resolverlo con distintas técnicas.
+La más común era \say{despejar} la variable.
+La intuición detrás de ese gesto era simple.
+Queríamos encontrar el número $x$ que vuelve verdadera la igualdad.
+
+Ahora el trabajo sigue siendo el mismo, pero con una generalización.
+En lugar de una sola ecuación, tenemos varias ecuaciones que deben cumplirse al mismo tiempo.
+Por ejemplo, consideremos
+\[
+\begin{cases}
+1+3x+9y=5\\
+3-y+x=0
+\end{cases}
+\]
+Este sistema es equivalente a
+\[
+\begin{cases}
+3x+9y=4\\
+x-y=-3
+\end{cases}
+\]
+Si alguna vez lo resolviste, probablemente hiciste alguna combinación de \say{despejar y reemplazar}.
+Ese método funciona en ejemplos pequeños.
+El problema es que no escala bien cuando hay muchas ecuaciones y muchas incógnitas.
+Por eso conviene dar un paso atrás y entender qué estamos haciendo.
+
+\begin{definición}[Ecuación lineal]
+Una ecuación en las variables $x_1,\dots,x_n$ se dice \textbf{lineal} si tiene la forma
+\[
+a_1x_1+a_2x_2+\cdots+a_nx_n=c
+\]
+donde $a_1,\dots,a_n$ y $c$ son escalares.
+\end{definición}
+
+Un sistema de ecuaciones lineales es simplemente una colección de ecuaciones lineales que deben cumplirse simultáneamente.
+La notación matricial permite escribir ese sistema de manera compacta y, sobre todo, permite razonar sobre su estructura.
+
+Si definimos
+\[
+A=
+\begin{bmatrix}
+3 & 9\\
+1 & -1
+\end{bmatrix}
+\qquad
+X=
+\begin{bmatrix}
+x\\
+y
+\end{bmatrix}
+\qquad
+B=
+\begin{bmatrix}
+4\\
+-3
+\end{bmatrix}
+\]
+entonces el sistema se escribe como
+\begin{equation}\tag{PSL}\label{eq:PSL}
+AX=B
+\end{equation}
+
+\begin{remark}
+La frase \say{resolver el sistema} significa encontrar todos los vectores $X$ que satisfacen \eqref{eq:PSL}.
+No siempre existe solución.
+A veces hay una única solución.
+A veces hay infinitas.
+A veces no hay ninguna.
+La primera tarea conceptual del capítulo es entender por qué.
+\end{remark}
+
+\section{Tres maneras de mirar el mismo sistema}
+
+Una de las razones por las que los sistemas lineales se sienten mecánicos es que a menudo se enseñan como un algoritmo.
+Pero detrás del algoritmo hay ideas geométricas claras.
+En este capítulo vamos a mirar \eqref{eq:PSL} con tres lentes distintos.
+Los tres dicen lo mismo, pero cada uno ilumina un aspecto diferente.
+
+\subsection*{La imagen por filas: intersección de rectas y planos}
+
+Cada ecuación lineal describe un conjunto geométrico.
+En $\mathbb{R}^2$, una ecuación lineal describe una recta.
+En $\mathbb{R}^3$, describe un plano.
+En general, describe un hiperplano.
+
+En nuestro ejemplo, cada ecuación define una recta en el plano.
+Resolver el sistema significa encontrar el punto que está en ambas rectas a la vez.
+Si las rectas se cortan en un punto, hay solución única.
+Si son paralelas distintas, no hay solución.
+Si son la misma recta, hay infinitas soluciones. La Figura \ref{fig:rowpicture} resume los tres escenarios posibles en $\R^2$.
+
+\begin{figure}[htbp]
+\centering
+
+\begin{minipage}{0.32\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \draw[step=1, gray!20, very thin] (-0.2,-0.2) grid (4.2,4.2);
+  \draw[-Latex, line width=0.8pt] (0,0) -- (4.4,0) node[right] {$x$};
+  \draw[-Latex, line width=0.8pt] (0,0) -- (0,4.4) node[above] {$y$};
+
+  \draw[thick] (0,1) -- (1,0) node[below right] {};
+  \draw[thick] (0,0) -- (4,4);
+
+  \node[align=center] at (2,4.7) {Solución\\única};
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.32\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \draw[step=1, gray!20, very thin] (-0.2,-0.2) grid (4.2,4.2);
+  \draw[-Latex, line width=0.8pt] (0,0) -- (4.4,0) node[right] {$x$};
+  \draw[-Latex, line width=0.8pt] (0,0) -- (0,4.4) node[above] {$y$};
+
+  \draw[thick] (0,1) -- (1,0);
+  \draw[thick] (0,2) -- (2,0);
+
+  \node[align=center] at (2,4.7) {Sin\\solución};
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.32\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \draw[step=1, gray!20, very thin] (-0.2,-0.2) grid (4.2,4.2);
+  \draw[-Latex, line width=0.8pt] (0,0) -- (4.4,0) node[right] {$x$};
+  \draw[-Latex, line width=0.8pt] (0,0) -- (0,4.4) node[above] {$y$};
+
+  \draw[thick] (0,1) -- (1,0);
+  \draw[thick, dashed] (0,1) -- (1,0);
+
+  \node[align=center] at (2,4.7) {Infinitas\\soluciones};
+\end{tikzpicture}
+\end{minipage}
+
+\caption{La interpretación por filas en $\mathbb{R}^2$ según cómo se relacionan las rectas del sistema.}
+\label{fig:rowpicture}
+\end{figure}
+
+
+\begin{example}[Tres resultados posibles en $\mathbb{R}^2$]
+Consideremos los siguientes sistemas.
+El primero tiene solución única
+\[
+\begin{cases}
+x+y=1\\
+x-y=0
+\end{cases}
+\]
+El segundo no tiene solución
+\[
+\begin{cases}
+x+y=1\\
+x+y=2
+\end{cases}
+\]
+El tercero tiene infinitas soluciones
+\[
+\begin{cases}
+x+y=1\\
+2x+2y=2
+\end{cases}
+\]
+En el segundo caso, las rectas son paralelas distintas.
+En el tercero caso, las dos ecuaciones describen la misma recta.
+\end{example}
+
+\subsection*{La imagen por columnas: combinar columnas para obtener $B$}
+
+Esta es la interpretación que mejor conecta con lo visto de \emph{span} e independencia lineal.
+Es también la que explica de manera más directa qué significa que el sistema sea consistente.
+
+Escribamos la ecuación matricial por columnas.
+Si $A$ tiene columnas $a_1,\dots,a_n$ y si $X=(x_1,\dots,x_n)^\top$, entonces
+\[
+AX=x_1a_1+\cdots+x_na_n
+\]
+Por lo tanto, \eqref{eq:PSL} equivale a
+\[
+x_1a_1+\cdots+x_na_n=B
+\]
+Resolver el sistema significa encontrar coeficientes que escriban $B$ como combinación lineal de las columnas de $A$.
+En particular, el sistema tiene solución si y solo si $B$ pertenece al subespacio generado por las columnas de $A$.La Figura \ref{fig:columnpicture} muestra la lectura por columnas de $AX=B$, que es la que conecta directamente con $\operatorname{span}$ e independencia lineal.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.7]
+  \draw[step=1, gray!20, very thin] (-1.5,-4.5) grid (10.5,4.5);
+  \draw[-Latex, line width=0.8pt] (-1.5,0) -- (10.8,0) node[right] {$x$};
+  \draw[-Latex, line width=0.8pt] (0,-4.5) -- (0,4.8) node[above] {$y$};
+
+  \draw[-Latex, line width=1.2pt] (0,0) -- (3,1) node[above right] {$a_1$};
+  \draw[-Latex, line width=1.2pt] (0,0) -- (9,-1) node[below right] {$a_2$};
+  \draw[-Latex, line width=1.2pt] (0,0) -- (4,-3) node[below right] {$B$};
+
+  \node[align=left] at (6.5,3.8)
+  {$AX=B$ significa encontrar $x,y$ tales que\\
+  $x\,a_1+y\,a_2=B$};
+\end{tikzpicture}
+\caption{Interpretación por columnas para $AX=B$. Resolver es escribir $B$ como combinación lineal de las columnas de $A$.}
+\label{fig:columnpicture}
+\end{figure}
+
+
+\begin{definición}[Espacio columna]\label{def: ColSpace}
+El \textbf{espacio columna} de $A$, denotado $\operatorname{Col}(A)$, es el subespacio generado por sus columnas
+\[
+\operatorname{Col}(A)=\operatorname{span}\{a_1,\dots,a_n\}
+\]
+\end{definición}
+
+\begin{remark}
+La condición conceptual de existencia es
+\[
+B\in \operatorname{Col}(A)
+\]
+Esta frase dice exactamente lo mismo que \say{el sistema es consistente}.
+\end{remark}
+
+\subsection*{La imagen como transformación: $A$ actúa sobre el espacio}
+
+La matriz $A$ también se puede ver como la regla de una transformación lineal.
+En dimensión finita, multiplicar por $A$ es aplicar una transformación lineal
+\[
+T:\mathbb{R}^n\to\mathbb{R}^m
+\qquad
+T(X)=AX
+\]
+Entonces el problema \eqref{eq:PSL} se puede leer así.
+Buscamos un vector $X$ que, al ser transformado por $T$, caiga exactamente en el vector $B$.
+
+Esta interpretación es especialmente útil para entender dos cosas.
+La primera es qué significa perder dimensión.
+La segunda es qué significa que haya direcciones que colapsan a cero.
+
+\section{Qué significa resolver: existencia y cantidad de soluciones}
+
+Ahora que tenemos las tres lecturas, podemos describir el conjunto solución con precisión.
+
+\begin{definición}[Conjunto solución]
+El \textbf{conjunto solución} del sistema \eqref{eq:PSL} es
+\[
+\mathcal{S}=\{X\in \mathbb{R}^n: AX=B\}
+\]
+\end{definición}
+
+En términos geométricos, $\mathcal{S}$ puede ser vacío, un punto, o un subespacio afín de dimensión positiva.
+En términos algebraicos, la estructura de $\mathcal{S}$ se entiende a partir del sistema homogéneo asociado.
+
+\begin{definición}[Sistema homogéneo]\label{def: NullSpace}
+El sistema
+\[
+AX=0
+\]
+se llama el \textbf{sistema homogéneo} asociado a \eqref{eq:PSL}.
+Su conjunto solución se llama el \textbf{espacio nulo} de $A$ y se denota $\operatorname{null}(A)$.
+\end{definición}
+
+\begin{remark}
+La frase \say{hay variables libres} significa que el espacio nulo no es trivial.
+La frase \say{hay solución única} significa que el espacio nulo es trivial y que además el sistema es consistente.
+\end{remark}
+
+\section{Operaciones equivalentes y eliminación gaussiana}
+
+En cursos iniciales suele aparecer una regla práctica.
+Uno toma el sistema, opera con las filas, y llega a una forma \say{más simple}.
+Lo importante es entender qué lo vuelve legítimo.
+La respuesta es que ciertas operaciones transforman el sistema en otro que tiene exactamente el mismo conjunto solución.
+
+\begin{definición}[Operaciones elementales por filas]
+Las siguientes operaciones sobre un sistema se llaman \textbf{operaciones elementales}.
+\begin{itemize}
+\item Intercambiar dos ecuaciones.
+\item Multiplicar una ecuación por un escalar no nulo.
+\item Sumar a una ecuación un múltiplo de otra ecuación.
+\end{itemize}
+\end{definición}
+
+\begin{proposición}[Las operaciones elementales preservan soluciones]
+Si un sistema se obtiene de otro mediante operaciones elementales, entonces ambos sistemas tienen el mismo conjunto solución.
+\end{proposición}
+
+\begin{proof}
+Intercambiar ecuaciones no cambia qué significa satisfacerlas todas.
+Multiplicar una ecuación por un escalar no nulo no cambia su conjunto de soluciones.
+Sumar un múltiplo de una ecuación a otra reemplaza una ecuación por una combinación lineal de ecuaciones que ya debían cumplirse.
+En los tres casos, un vector satisface el sistema original si y solo si satisface el nuevo.
+\end{proof}
+
+La eliminación gaussiana no es más que aplicar estas operaciones de manera ordenada para producir ceros bajo ciertos coeficientes.
+La forma final se llama forma escalonada.
+
+\begin{definición}[Matriz aumentada y forma escalonada]
+La \textbf{matriz aumentada} del sistema \eqref{eq:PSL} es
+\[
+[A\mid B]
+\]
+Una matriz está en \textbf{forma escalonada por filas} si, leyendo de arriba hacia abajo, los primeros coeficientes no nulos de cada fila aparecen cada vez más a la derecha y si todas las filas nulas quedan al final.
+\end{definición}
+
+\begin{remark}
+La forma escalonada hace visibles tres cosas.
+Muestra si aparece una contradicción del tipo $0=1$.
+Muestra cuántas variables quedan determinadas por pivotes.
+Muestra cuántas variables quedan libres.
+\end{remark}
+
+\begin{example}[Una contradicción aparece como una fila imposible]
+Consideremos el sistema
+\[
+\begin{cases}
+x+y=1\\
+x+y=2
+\end{cases}
+\]
+La matriz aumentada es
+\[
+\begin{bmatrix}
+1 & 1 & \vline & 1\\
+1 & 1 & \vline & 2
+\end{bmatrix}
+\]
+Restando la primera fila a la segunda obtenemos una forma escalonada
+\[
+\begin{bmatrix}
+1 & 1 & \vline & 1\\
+0 & 0 & \vline & 1
+\end{bmatrix}
+\]
+La segunda fila significa $0=1$.
+Eso explica por qué no hay solución.
+\end{example}
+
+\section{Solución homogénea y solución particular}
+
+Una vez que un sistema es consistente, la estructura completa del conjunto solución se describe con una idea que vale oro.
+Toda solución se obtiene sumando una solución particular con una solución del homogéneo.
+
+\begin{teorema}[Estructura del conjunto solución]\label{thm:estructura}
+Supongamos que el sistema $AX=B$ es consistente y sea $X_p$ una solución particular
+\[
+AX_p=B
+\]
+Entonces el conjunto solución es
+\[
+\mathcal{S}=X_p+\operatorname{null}(A)
+\]
+Es decir, $X$ satisface $AX=B$ si y solo si existe $Z\in \operatorname{null}(A)$ tal que
+\[
+X=X_p+Z
+\]
+\end{teorema}
+
+\begin{proof}
+Sea $X$ una solución de $AX=B$.
+Restamos las ecuaciones $AX=B$ y $AX_p=B$.
+Obtenemos
+\[
+A(X-X_p)=0
+\]
+Entonces $Z=X-X_p$ pertenece a $\operatorname{null}(A)$ y
+\[
+X=X_p+Z
+\]
+Recíprocamente, si $Z\in \operatorname{null}(A)$, entonces $AZ=0$.
+Por linealidad,
+\[
+A(X_p+Z)=AX_p+AZ=B
+\]
+Por lo tanto $X_p+Z$ también es solución.
+\end{proof}
+
+Este teorema explica por qué aparecen infinitas soluciones.
+Si $\operatorname{null}(A)$ contiene vectores no nulos, entonces hay muchas direcciones $Z$ que no cambian el lado derecho.
+Sumarlas a una solución particular produce otra solución.
+
+Para terminar de entender en profundidad por qué podemos separar la solución final en la homogénea y la particular, resta avanzar al capítulo siguiente donde el concepto de ortogonalidad y el Teorema Fundamental del Álgebra Lineal (\cref{thm: Teorema fundamental del álgebra lineal}) explica la justificación final de lo visto en este capítulo (y considero que es fascinante).
+
+\begin{corollary}[Unicidad de la solución]
+Si el sistema $AX=B$ es consistente, entonces tiene solución única si y solo si
+\[
+\operatorname{null}(A)=\{0\}
+\]
+\end{corollary}
+
+\begin{proof}
+Si $\operatorname{null}(A)=\{0\}$, el teorema \ref{thm:estructura} implica que todas las soluciones son $X=X_p$.
+Si $\operatorname{null}(A)\neq\{0\}$, existe $Z\neq 0$ con $AZ=0$ y entonces $X_p+Z$ también es solución, lo cual impide unicidad.
+\end{proof}
+
+\section{Rango, nulidad, determinante y dependencia lineal}
+\subsection*{Pivotes, variables libres y dimensión}
+
+Cuando hacemos eliminación gaussiana sobre $A$, aparecen columnas con pivotes.
+El número de pivotes es el rango.
+
+\begin{definición}[Rango]
+El \textbf{rango} de $A$, denotado $\operatorname{rank}(A)$, es la dimensión de su espacio columna
+\[
+\operatorname{rank}(A)=\dim(\operatorname{Col}(A))
+\]
+\end{definición}
+
+El rango mide cuántas columnas aportan información nueva.
+También mide cuántas variables pueden quedar \say{determinadas} en una forma escalonada.
+
+\begin{teorema}[Rango–nulidad]
+Si $A$ es una matriz $m\times n$, entonces
+\[
+\operatorname{rank}(A)+\dim(\operatorname{null}(A))=n
+\]
+donde $n$ es el número de variables en el vector $X$.
+\end{teorema}
+
+\begin{remark}
+Este teorema formaliza una intuición importante.
+Si hay pocos pivotes, hay muchas direcciones que $A$ manda a cero.
+Esas direcciones son precisamente el espacio nulo.
+\end{remark}
+
+Como consecuencia inmediata, si $A$ tiene $m$ filas, entonces $\operatorname{rank}(A)\le m$.
+Por lo tanto,
+\[
+\dim(\operatorname{null}(A))=n-\operatorname{rank}(A)\ge n-m
+\]
+De esta manera, si $n>m$ entonces quedan variables libres en la solución homogénea y el sistema queda indeterminado.
+
+\subsection*{Cuándo existe solución}
+
+La condición conceptual ya la dijimos.
+El sistema es consistente si y solo si $B\in \operatorname{Col}(A)$.
+La eliminación gaussiana da un criterio práctico equivalente usando la matriz aumentada.
+
+\begin{teorema}[Criterio de consistencia por rango]
+El sistema $AX=B$ es consistente si y solo si
+\[
+\operatorname{rank}(A)=\operatorname{rank}([A\mid B])
+\]
+\end{teorema}
+
+\begin{remark}
+Si al escalonar la matriz aumentada aparece una fila del tipo
+\[
+\begin{bmatrix}
+0 & \cdots & 0 & \vline & 1
+\end{bmatrix}
+\]
+entonces el sistema es inconsistente.
+Esa fila codifica una contradicción.
+\end{remark}
+
+\subsection*{Columnas independientes y nulidad trivial}
+\begin{proposición}[Columnas LI y espacio nulo]
+Las columnas de $A$ son linealmente independientes si y solo si
+\[
+\operatorname{null}(A)=\{0\}
+\]
+\end{proposición}
+
+\begin{proof}
+Decir que las columnas son linealmente independientes significa que la única combinación lineal que da el vector cero es la trivial.
+Eso equivale a que la única solución de $AX=0$ sea $X=0$.
+Eso es exactamente $\operatorname{null}(A)=\{0\}$.
+\end{proof}
+
+\subsection*{El caso cuadrado y la relación con el determinante}
+
+Cuando $A$ es $n\times n$, aparece una simplificación fuerte.
+En ese caso, hablar de rango completo, nulidad trivial, columnas independientes, y determinante no nulo, termina siendo lo mismo.
+
+\begin{teorema}[Equivalencias en el caso cuadrado]
+Sea $A$ una matriz $n\times n$.
+Entonces las siguientes afirmaciones son equivalentes.
+\begin{enumerate}
+\item $\det(A)\neq 0$.
+\item $\operatorname{null}(A)=\{0\}$.
+\item Las columnas de $A$ son linealmente independientes.
+\item Para todo $B$ el sistema $AX=B$ tiene solución única.
+\end{enumerate}
+\end{teorema}
+
+En cambio, si $\det(A)=0$, entonces el sistema nunca puede tener solución única.
+En ese caso, pueden ocurrir dos cosas.
+Puede no haber solución, si $B$ cae fuera de $\operatorname{Col}(A)$.
+Puede haber infinitas soluciones, si $B$ cae dentro de $\operatorname{Col}(A)$.
+

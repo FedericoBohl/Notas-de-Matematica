@@ -1,0 +1,770 @@
+Realmente aprender esta unidad fue un placer. Entender esto es el salto entre saber álgebra lineal y comprender álgebra lineal. Acá vamos a poder entender por qué ocurre todo lo que vimos en el capítulo de sistemas lineales y también una parte central de lo que se hace en econometría.
+
+\section{Normas y productos internos}
+
+\subsection*{Normas}
+A partir de ahora, para este capítulo y el siguiente vamos a empezar a pensar en términos de \emph{distancia} y \emph{geometría}. La noción primitiva será la \emph{longitud} de un vector, que medimos con una \textbf{norma}. A partir de una norma, definimos una distancia entre vectores como
+\[
+d(u,v)=\norm{u-v}
+\]
+Esto nos permite formalizar qué significa que dos vectores estén ``cerca'' o ``lejos''.
+
+\begin{definición}[Norma]
+Sea un espacio vectorial $(V,+,\cdot)$. Una \textbf{norma} es una función $\norm{\cdot}:V\to\R$ que cumple las siguientes propiedades:
+\begin{enumerate}
+\item $\norm{v}\ge 0$ para todo $v\in V$.
+\item $\norm{v}=0$ si y solo si $v=0$.
+\item $\norm{\lambda v}=|\lambda|\,\norm{v}$ para todo $\lambda\in\R$ y todo $v\in V$.
+\item (Desigualdad triangular)\footnote{Más adelante veremos demostraciones en los casos que más usaremos (por ejemplo, normas inducidas por productos internos y normas $\ell_k$).}: para todo $v,w\in V$
+\[
+\norm{v+w}\le \norm{v}+\norm{w}
+\]
+\end{enumerate}
+\end{definición}
+
+En $\R^n$ vamos a trabajar con normas del siguiente estilo
+\[
+\norm{v}_k=\left(|v_1|^k+|v_2|^k+\cdots+|v_n|^k\right)^{1/k}
+\]
+para algún $k\ge 1$. La más familiar es la norma euclídea ($k=2$)
+\[
+\norm{v}_2=\sqrt{v_1^2+v_2^2+\cdots+v_n^2}
+\]
+También es útil la norma $\ell_1$ (suma de valores absolutos) y la norma $\ell_\infty$ (máximo componente en valor absoluto).
+
+\begin{example}[Comparación de normas en $\R^2$]
+Sea $v=(3,-4)$. Entonces
+\[
+\norm{v}_1=|3|+|-4|=7
+\]
+\[
+\norm{v}_2=\sqrt{3^2+(-4)^2}=5
+\]
+\[
+\norm{v}_\infty=\max\{|3|,|-4|\}=4
+\]
+Este ejemplo muestra que ``medir distancia'' depende de la norma elegida, aun cuando trabajemos sobre el mismo espacio $\R^n$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+% Requiere:
+% \usepackage{tikz}
+\begin{tikzpicture}
+% Ejes
+\draw[->] (-2.2,0) -- (2.4,0) node[right] {$x_1$};
+\draw[->] (0,-2.2) -- (0,2.4) node[above] {$x_2$};
+
+% Bola unitaria l_infty (cuadrado)
+\draw[thick] (-1,-1) rectangle (1,1);
+\node[above right] at (1,1) {$\norm{x}_\infty\le 1$};
+
+% Bola unitaria l_1 (rombo)
+\draw[thick] (0,1) -- (1,0) -- (0,-1) -- (-1,0) -- cycle;
+\node[above left] at (0,1) {$\norm{x}_1\le 1$};
+
+% Bola unitaria l_2 (círculo)
+\draw[thick] (0,0) circle (1);
+\node[below right] at (0.95,-0.95) {$\norm{x}_2\le 1$};
+\end{tikzpicture}
+\caption{Bolas unitarias en $\R^2$ para $\ell_1$, $\ell_2$ y $\ell_\infty$.}
+\end{figure}
+
+\subsection*{Producto interno}
+Una norma mide longitudes, pero por sí sola no codifica ángulos ni ortogonalidad. Para incorporar esa geometría (y, además, recuperar una norma a partir de ella) introducimos el \textbf{producto interno}. En $\R^n$, el caso más importante es el \textbf{producto escalar}.
+
+\begin{definición}[Producto escalar]
+Para $x,y\in\R^n$, el \textbf{producto escalar} de $x$ e $y$, denotado por $x^\top y$, se define como
+\[
+x^\top y=x_1y_1+\cdots+x_ny_n
+\]
+\end{definición}
+
+%No se bien como traducir dot product al español
+%Chequiar luego de escribir esta sección si no lo definí antes (no eliminar este comentario)
+
+\begin{remark}
+Bajo la norma euclídea se cumple
+\[
+x^\top x=\norm{x}_2^2
+\]
+\end{remark}
+
+En economía y econometría casi siempre trabajamos sobre espacios reales. Sin embargo, conviene dar la definición general porque (i) aclara qué propiedades son esenciales y (ii) prepara el terreno para trabajar con operadores y descomposiciones más adelante.
+
+\begin{definición}[Producto interno]
+Sea $V$ un espacio vectorial sobre $\mathbb{F}$, donde $\mathbb{F}=\R$ o $\mathbb{F}=\mathbb{C}$. Un \textbf{producto interno} es una función que asigna a cada par $(u,v)$ un escalar $\inner{u}{v}\in\mathbb{F}$ y satisface, para todo $u,v,w\in V$ y todo $\lambda\in\mathbb{F}$:
+\begin{enumerate}
+\item \textbf{Positividad}: $\inner{v}{v}\ge 0$.
+\item \textbf{Definitividad}: $\inner{v}{v}=0\iff v=0$.
+\item \textbf{Aditividad}: $\inner{u+v}{w}=\inner{u}{w}+\inner{v}{w}$.
+\item \textbf{Homogeneidad}: $\inner{\lambda u}{v}=\lambda\,\inner{u}{v}$.
+\item \textbf{Simetría del conjugado}: $\inner{u}{v}=\overline{\inner{v}{u}}$.
+\end{enumerate}
+En el caso complejo, esto implica que el producto interno es conjugado-lineal en el segundo argumento.
+\end{definición}
+
+\begin{remark}
+En un espacio de producto interno, la función
+\[
+\norm{v}=\sqrt{\inner{v}{v}}
+\]
+define una norma, llamada \textbf{norma inducida}.
+\end{remark}
+
+\begin{definición}[Espacio de producto interno]
+Un \textbf{espacio de producto interno} es un espacio vectorial $V$ equipado con un producto interno $\inner{\cdot}{\cdot}$.
+\end{definición}
+
+Hasta ahora veníamos trabajando con el espacio vectorial $(V,+,\cdot)$. A partir de ahora, cuando hablemos de $V$ asumiremos (salvo que digamos lo contrario) que estamos en un espacio de producto interno $(V,+,\inner{\cdot}{\cdot})$.
+
+\begin{remark}
+En el espacio euclídeo $\R^n$, el producto interno usual coincide con el producto escalar
+\[
+\inner{x}{y}=x^\top y
+\]
+\end{remark}
+
+\begin{example}[Producto interno ponderado]
+Sea $M\in\R^{n\times n}$ simétrica definida positiva. Definimos
+\[
+\inner{x}{y}_M=x^\top M y
+\]
+Entonces $\inner{\cdot}{\cdot}_M$ es un producto interno en $\R^n$. Este caso es útil porque cambia la noción de ángulo y ortogonalidad, y aparece naturalmente en econometría (por ejemplo, en problemas ponderados o con matrices de varianzas).
+\end{example}
+
+\section{Ortogonalidad}
+En $\R^2$, se puede demostrar que para dos vectores no nulos $u,v$ se cumple, bajo el producto escalar usual,
+\[
+u^\top v=\norm{u}_2\,\norm{v}_2\cos(\theta)
+\]
+donde $\theta$ es el ángulo entre $u$ y $v$ pensados como flechas.
+
+%Insertar gráfico de dos vectores no perpendiculares y dos perpendiculares
+
+\begin{figure}[ht]
+\centering
+% Requiere:
+% \usepackage{tikz}
+\begin{tikzpicture}[x=1.1cm,y=1.1cm, line cap=round, line join=round]
+\draw[->] (0,0) -- (2.4,0) node[right] {$x_1$};
+\draw[->] (0,0) -- (0,2.4) node[above] {$x_2$};
+
+\coordinate (O) at (0,0);
+\coordinate (u) at (2.1,0.7);
+\coordinate (v) at (1.2,2.0);
+
+\draw[-{Stealth[length=3mm]}, thick] (O) -- (u) node[below right] {$u$};
+\draw[-{Stealth[length=3mm]}, thick] (O) -- (v) node[above right] {$v$};
+
+% Arco para el ángulo (aproximado)
+\draw (0.8,0.3) arc (0:45:0.8);
+\node at (1.05,0.78) {$\theta$};
+
+\end{tikzpicture}
+\caption{Interpretación geométrica del producto escalar.}
+\end{figure}
+
+Si $\theta=90^\circ$, entonces $\cos(\theta)=0$ y por lo tanto el producto es cero. Esto motiva la definición general.
+
+\begin{definición}[Ortogonalidad]
+Dos vectores $u,v\in V$ se dicen \textbf{ortogonales} si
+\[
+\inner{u}{v}=0
+\]
+\end{definición}
+
+\begin{remark}
+La palabra \say{ortogonal} viene del griego \emph{orthogonios}, que significa ángulo recto.
+\end{remark}
+
+En economía y econometría, casi siempre trabajamos en $\R^n$ con el producto interno usual. En ese contexto, la condición práctica de ortogonalidad se escribe con matrices.
+
+\begin{remark}[Ortogonalidad en $\R^n$ y la condición $x^\top y=0$]
+En $\R^n$ con el producto escalar usual,
+\[
+\inner{x}{y}=x^\top y
+\]
+Por lo tanto, para $x,y\in\R^n$,
+\[
+x\perp y\quad\Longleftrightarrow\quad x^\top y=0
+\]
+Esta es exactamente la forma en que la ortogonalidad aparece en econometría, por ejemplo cuando decimos que los residuos son ortogonales a las regresoras o a un subespacio generado por columnas de una matriz.
+\end{remark}
+
+\begin{teorema}[Teorema de Pitágoras]\label{thm: Pitágoras}
+Si $u,v\in V$ son ortogonales, entonces
+\begin{equation}\label{eq: Pitágoras}
+\norm{u+v}^2=\norm{u}^2+\norm{v}^2
+\end{equation}
+\end{teorema}
+
+\begin{proof}
+Como la norma es inducida por el producto interno,
+\[
+\norm{u+v}^2=\inner{u+v}{u+v}
+\]
+Por aditividad, homogeneidad y simetría,
+\[
+\inner{u+v}{u+v}=\inner{u}{u}+\inner{u}{v}+\inner{v}{u}+\inner{v}{v}
+\]
+Si $u\perp v$, entonces $\inner{u}{v}=0$ y $\inner{v}{u}=0$, por lo que
+\[
+\norm{u+v}^2=\inner{u}{u}+\inner{v}{v}=\norm{u}^2+\norm{v}^2
+\]
+\end{proof}
+
+\begin{remark}
+En $\R^n$, este resultado coincide con la expansión algebraica clásica, y es una forma de ver por qué la condición $x^\top y=0$ captura el concepto geométrico de perpendicularidad.
+\end{remark}
+
+\begin{proposición}
+Sean $v_1,v_2,\dots,v_k$ vectores no nulos y mutuamente ortogonales en $V$. Entonces $v_1,\dots,v_k$ son linealmente independientes.
+\end{proposición}
+
+\begin{proof}
+Supongamos que
+\[
+a_1v_1+\cdots+a_kv_k=0
+\]
+Tomando producto interno con $v_j$ y usando ortogonalidad,
+\[
+\inner{a_1v_1+\cdots+a_kv_k}{v_j}=a_j\inner{v_j}{v_j}=0
+\]
+Como $v_j\ne 0$, se tiene $\inner{v_j}{v_j}>0$, por lo tanto $a_j=0$. Esto vale para todo $j$.
+\end{proof}
+
+\section{Bases ortonormales}
+\begin{definición}[Lista ortonormal]
+Una lista de vectores $e_1,\dots,e_k\in V$ es \textbf{ortonormal} si
+\[
+\inner{e_j}{e_\ell}=
+\begin{cases}
+1 & \text{si } j=\ell\\
+0 & \text{si } j\ne \ell
+\end{cases}
+\]
+\end{definición}
+
+De manera sencilla, una lista es ortonormal si cada vector es ortogonal al resto y además tiene norma igual a uno. A estos vectores se los suele llamar \textbf{unitarios}. En $\R^n$, los vectores canónicos son el ejemplo más básico.
+
+\begin{remark}
+Si definimos la matriz $\mathrm{E}=(e_1,\dots,e_k)$ cuyas columnas son los vectores, entonces la ortonormalidad equivale a
+\[
+\mathrm{E}^\top\mathrm{E}=I_k
+\]
+\end{remark}
+
+\begin{definición}[Base ortonormal]
+Una \textbf{base ortonormal} de $V$ es una lista ortonormal que además es una base de $V$.
+\end{definición}
+
+En $\R^2$, para todo $\theta$ se cumple
+\[
+\cos^2\theta+\sin^2\theta=1
+\]
+y podemos concluir que el par de vectores
+\[
+v_1=(\cos\theta,\sin\theta)\qquad v_2=(-\sin\theta,\cos\theta)
+\]
+forma una base ortonormal.
+
+\begin{figure}[htbp]
+\centering
+\animategraphics[autoplay,loop,width=0.5\textwidth]{7}{Animaciones/orthonormal_frames_png_160/orthoframe_}{000}{159}
+\caption{(Animación) Rotación de una base ortonormal $(v_1,v_2)$ sobre el círculo unitario al variar $\theta$.}
+\end{figure}
+
+
+\begin{proposición}
+Supongamos que $\dim V<\infty$. Entonces toda lista ortonormal en $V$ de tamaño $\dim V$ es una base ortonormal.
+\end{proposición}
+
+\begin{proposición}
+Todo espacio de producto interno de dimensión finita tiene una base ortonormal.
+\end{proposición}
+
+\subsection*{Descomposición ortogonal}
+Ahora vamos a usar la ortogonalidad para descomponer vectores. Supongamos que $u,v\in V$ con $v\ne 0$. Queremos escribir a $u$ como una componente paralela a $v$ más una componente ortogonal a $v$.
+
+%Agregár gráfico de un triangulo rectángulo con vectores v,w e hipotenúsa u
+
+Buscamos $c\in\R$ tal que
+\[
+u=cv+w
+\]
+con $w\perp v$. Como $w=u-cv$, la condición $w\perp v$ es
+\[
+0=\inner{u-cv}{v}=\inner{u}{v}-c\,\inner{v}{v}
+\]
+Por lo tanto,
+\[
+c=\frac{\inner{u}{v}}{\inner{v}{v}}=\frac{\inner{u}{v}}{\norm{v}^2}
+\]
+y obtenemos la \textbf{descomposición ortogonal}
+\[
+u=\frac{\inner{u}{v}}{\norm{v}^2}\,v+\underbrace{\left(u-\frac{\inner{u}{v}}{\norm{v}^2}\,v\right)}_{w}
+\]
+
+\begin{remark}
+El término
+\[
+P_V u=\frac{\inner{u}{v}}{\norm{v}^2}\,v
+\]
+se llama \textbf{proyección} de $u$ sobre la dirección generada por $v$. En el próximo capítulo, este mismo objeto aparecerá como el bloque básico de las proyecciones sobre subespacios y de la pseudoinversa.
+\end{remark}
+
+\begin{example}[Una proyección en $\R^2$]
+Sea $u=(2,1)$ y $v=(1,2)$. Entonces
+\[
+u^\top v=2\cdot 1+1\cdot 2=4
+\]
+\[
+\norm{v}_2^2=v^\top v=1^2+2^2=5
+\]
+Por lo tanto,
+\[
+P_V u=\frac{4}{5}\,v=\left(\frac{4}{5},\frac{8}{5}\right)
+\]
+y la componente ortogonal es
+\[
+w=u-P_V u=\left(2,1\right)-\left(\frac{4}{5},\frac{8}{5}\right)=\left(\frac{6}{5},-\frac{3}{5}\right)
+\]
+Se verifica que $w^\top v=0$.
+\end{example}
+
+\subsection*{Procedimiento de Gram--Schmidt}
+La pregunta natural ahora es cómo obtener una base ortonormal a partir de una base cualquiera. El siguiente procedimiento lo permite.
+
+Supongamos que $v_1,\dots,v_n$ es una lista linealmente independiente en $V$. Definimos $f_1=v_1$ y, para $k=2,\dots,n$, definimos inductivamente
+\[
+f_k=v_k-\frac{\inner{v_k}{f_1}}{\norm{f_1}^2}\,f_1-\cdots-\frac{\inner{v_k}{f_{k-1}}}{\norm{f_{k-1}}^2}\,f_{k-1}
+\]
+Luego, para cada $k=1,\dots,n$, definimos
+\[
+e_k=\frac{f_k}{\norm{f_k}}
+\]
+Entonces $e_1,\dots,e_n$ es una base ortonormal de $\operatorname{span}(v_1,\dots,v_n)$ y además
+\[
+\operatorname{span}(v_1,\dots,v_k)=\operatorname{span}(e_1,\dots,e_k)
+\]
+para cada $k=1,\dots,n$.
+
+\begin{example}[Gram--Schmidt en $\R^2$]
+Sea $v_1=(1,1)$ y $v_2=(1,0)$. Definimos
+\[
+f_1=v_1=(1,1)
+\]
+\[
+f_2=v_2-\frac{v_2^\top f_1}{\norm{f_1}^2}\,f_1
+\]
+Como $v_2^\top f_1=1$ y $\norm{f_1}^2=2$, queda
+\[
+f_2=(1,0)-\frac{1}{2}(1,1)=\left(\frac{1}{2},-\frac{1}{2}\right)
+\]
+Normalizando,
+\[
+e_1=\frac{1}{\sqrt{2}}(1,1)\qquad e_2=\frac{1}{\sqrt{2}}(1,-1)
+\]
+y se obtiene una base ortonormal.
+\end{example}
+
+\subsection*{Subespacios ortogonales}
+Ahora en vez de hablar de vectores individuales, vamos a agrupar y hablar de subespacios.
+
+\begin{definición}[Ortogonalidad de subespacios]
+Sean $U,W$ subespacios de $V$. Decimos que $U$ y $W$ son ortogonales ($U\perp W$) si
+\[
+\inner{u}{w}=0\qquad\forall\,u\in U,\ \forall\,w\in W
+\]
+\end{definición}
+
+\begin{remark}
+Notemos que no es casualidad que en probabilidad se use $A\perp B$ como notación informal para independencia, aunque conceptualmente son nociones distintas.
+\end{remark}
+
+\begin{definición}[Complemento ortogonal]
+Sea $U\subseteq V$. El \textbf{complemento ortogonal} de $U$, denotado $U^\perp$, es el conjunto
+\[
+U^\perp=\{v\in V:\ \inner{u}{v}=0\ \text{para todo}\ u\in U\}
+\]
+\end{definición}
+
+\begin{example}[Complemento ortogonal en $\R^3$]
+Sea $U=\operatorname{span}\{(1,1,0)\}\subset\R^3$ con el producto escalar usual. Entonces $v=(x,y,z)\in U^\perp$ si y solo si
+\[
+(1,1,0)^\top (x,y,z)=x+y=0
+\]
+Por lo tanto,
+\[
+U^\perp=\{(x,y,z)\in\R^3:\ x+y=0\}
+\]
+Esto es un plano que pasa por el origen.
+\end{example}
+
+El complemento ortogonal cumple las siguientes propiedades útiles:
+\begin{itemize}
+\item $\{0\}^\perp=V$.
+\item $V^\perp=\{0\}$.
+\item $U\cap U^\perp=\{0\}$.
+\item Si $G$ y $H$ son subespacios de $V$ y $G\subseteq H$, entonces $H^\perp\subseteq G^\perp$.
+\end{itemize}
+
+\begin{proposición}
+Supongamos que $V$ es de dimensión finita y $U$ es un subespacio de $V$. Entonces
+\[
+V=U\oplus U^\perp
+\]
+y además
+\[
+\big(U^\perp\big)^\perp=U
+\]
+\end{proposición}
+
+\section{Teorema Fundamental del Álgebra Lineal}
+Primero que nada, definamos los llamados \textbf{cuatro subespacios fundamentales} de una matriz $A\in\R^{n\times m}$, pensada como una aplicación lineal $A:\R^m\to\R^n$.
+
+\begin{itemize}
+\item El espacio columna: $\col(A)\subseteq\R^n$.
+\item El espacio nulo: $\nullsp(A)\subseteq\R^m$.
+\item El espacio fila: $\row(A)=\col(A^\top)\subseteq\R^m$.
+\item El espacio nulo izquierdo: $\nullsp(A^\top)\subseteq\R^n$.
+\end{itemize}
+
+Donde recordemos que el espacio columna fue presentado en la \cref{def: ColSpace} y el espacio nulo en la \cref{def: NullSpace}.
+
+\begin{proposición}[Rango--nulidad]
+El número de columnas de $A$ es igual a
+\[
+m=\dim\row(A)+\dim\nullsp(A)
+\]
+Equivalentemente, $\rank(A)+\dim\nullsp(A)=m$.
+\end{proposición}
+
+\begin{teorema}[Teorema fundamental de la ortogonalidad] %Chequear dimensionalidad
+Dada una matriz $A\in\R^{n\times m}$ se cumple que
+\begin{itemize}
+\item $\row(A)\perp\nullsp(A)$ en $\R^m$.
+\item $\col(A)\perp\nullsp(A^\top)$ en $\R^n$.
+\end{itemize}
+\end{teorema}
+
+\begin{teorema}[Teorema fundamental del álgebra lineal] \label{thm: Teorema fundamental del álgebra lineal}
+Dada una matriz $A\in \R^{n\times m}$, se cumple que
+\begin{itemize}
+\item $\nullsp(A)=\row(A)^\perp$ en $\R^m$.
+\item $\nullsp(A^\top)=\col(A)^\perp$ en $\R^n$.
+\end{itemize}
+En particular,
+\[
+\R^m=\row(A)\oplus\nullsp(A)\qquad \R^n=\col(A)\oplus\nullsp(A^\top)
+\]
+\end{teorema}
+
+Esto es música pura: este teorema decide exactamente qué ecuaciones pueden ser resueltas. En el capítulo de sistemas lineales dijimos que el sistema
+\[
+AX=B
+\]
+tiene solución si y solo si $B\in\col(A)$. Con el nuevo lenguaje, esto equivale a pedir que $B$ sea ortogonal al espacio nulo izquierdo.
+
+\begin{proposición}[Condición de solvencia vía nulidad izquierda]
+Sea $A\in\R^{n\times m}$ y $B\in\R^n$. El sistema $AX=B$ tiene solución si y solo si
+\[
+Y^\top B=0\qquad\text{para todo }Y\in\nullsp(A^\top)
+\]
+Equivalentemente,
+\[
+Y^\top B=0\quad\text{siempre que}\quad Y^\top A=0
+\]
+\end{proposición}
+
+\begin{proof}
+Por el teorema fundamental, $\col(A)=\nullsp(A^\top)^\perp$ en $\R^n$. Por lo tanto,
+\[
+B\in\col(A)\quad\Longleftrightarrow\quad B\in\nullsp(A^\top)^\perp
+\]
+y esto es equivalente a $Y^\top B=0$ para todo $Y\in\nullsp(A^\top)$.
+\end{proof}
+
+Cuando encontrábamos la solución del problema invirtiendo la matriz $A$, lo que sucedía era que estábamos en el caso especial donde $\col(A)=\R^n$ y la preimagen de cada $B$ era única. En general, cuando $A$ no es invertible o no es cuadrada, la geometría correcta es ``proyección sobre la columna'' y ``soluciones mínimas'', que es exactamente lo que aparecen en proyecciones y pseudoinversa. Temas que vamos a cubrir en el siguiente capítulo.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, line cap=round, line join=round]
+
+% =====================================================
+% Parámetros generales
+% =====================================================
+\def\L{-6}      % centro del lado izquierdo
+\def\R{ 6}      % centro del lado derecho
+\def\thetaN{35} % inclinación izquierda
+\def\thetaM{15} % inclinación derecha
+\def\d{2.6}     % separación entre subespacios
+\def\w{5}       % ancho de bloques
+\def\h{3}       % alto de bloques
+
+% =====================================================
+% Espacio R^m (dominio)
+% =====================================================
+\coordinate (On) at (\L,0);
+
+% direcciones ortogonales unitarias
+\coordinate (un) at ({cos(\thetaN)},{sin(\thetaN)});
+\coordinate (vn) at ({cos(\thetaN-90)},{sin(\thetaN-90)});
+
+% tamaños
+\def\WN{5.2}
+\def\HN{3.3}
+
+% --- Bloque superior: row(A) = col(A^T)
+\coordinate (Row0) at ($(On)+(0,2.5)$);
+\coordinate (Row1) at ($(Row0)+\WN*(un)$);
+\coordinate (Row2) at ($(Row1)+\HN*(vn)$);
+\coordinate (Row3) at ($(Row0)+\HN*(vn)$);
+
+\draw (Row0) -- (Row1) -- (Row2) -- (Row3) -- cycle;
+
+\coordinate (RowCtr) at ($0.25*(Row0)+0.25*(Row1)+0.25*(Row2)+0.25*(Row3)$);
+\node[align=center] at ($(RowCtr)+(-0.6,0.2)$) {\Large $\col (A^\top)$};
+
+% --- Bloque inferior: null(A)
+\coordinate (Null0) at ($(On)+\HN*(vn)+(0,2.5)$);
+\coordinate (Null1) at ($(Null0)+\WN*(vn)$);
+\coordinate (Null2) at ($(Null1)-\HN*(un)$);
+\coordinate (Null3) at ($(Null0)-\HN*(un)$);
+
+\draw (Null0) -- (Null1) -- (Null2) -- (Null3) -- cycle;
+
+\coordinate (NullCtr) at ($0.25*(Null0)+0.25*(Null1)+0.25*(Null2)+0.25*(Null3)$);
+\node[align=center] at ($(NullCtr)+(-0.6,-0.2)$) {\Large $\nullsp (A)$};
+
+% etiqueta R^m y dimensiones
+\node at ($(On)+(0.5,0)$) {\Large $\mathbb{R}^m$};
+\node[above] at ($(RowCtr)+(-2,1)$) {$\dim r$};
+\node[below] at ($(NullCtr)+(-2.25,-1)$) {$\dim m-r$};
+
+% =====================================================
+% Descomposición x = X_p + x_h
+%=====================================================
+\def\aR{3.6}
+\def\bR{1.2}
+\def\cN{1.0}
+\def\dN{1.0}
+
+\coordinate (xr) at ($(Row0)+\aR*(un)+\bR*(vn)$);
+\coordinate (xn) at ($(Null0)+\cN*(vn)-\dN*(un)$);
+\coordinate (x) at ($(Row0)+\aR*(un)+\HN*(vn)+\cN*(vn)$);
+
+\fill (xr) circle (1.6pt) node[above left] {$\Large X_p$};
+\fill (xn) circle (1.6pt) node[below left] {$\Large X_h$};
+\fill (x)  circle (1.6pt) node[below right] {$\Large X=X_p+X_h$};
+
+\draw[densely dashed] (x) -- (xr);
+\draw[densely dashed] (x) -- (xn);
+
+% Marcador 90° entre Row(A) y Null(A)
+\def\epsR{0.40}
+\coordinate (Q1) at ($(Row3)-\epsR*(un)$);
+\coordinate (Q2) at ($(Q1)-\epsR*(vn)$);
+\coordinate (Q3) at ($(Row3)-\epsR*(vn)$);
+\draw (Q1) -- (Q2) -- (Q3);
+
+% =====================================================
+% Espacio R^n (codominio)
+% =====================================================
+\coordinate (Om) at (\R,0);
+
+\coordinate (um) at ({cos(\thetaM)},{sin(\thetaM)});
+\coordinate (vm) at ({cos(\thetaM-90)},{sin(\thetaM-90)});
+
+\def\WM{5.2}
+\def\HM{3.3}
+
+% --- Bloque superior: col(A)
+\coordinate (Col0) at (Om);
+\coordinate (Col1) at ($(Col0)-\WM*(vm)$);
+\coordinate (Col2) at ($(Col1)+\HM*(um)$);
+\coordinate (Col3) at ($(Col0)+\HM*(um)$);
+
+\draw (Col0) -- (Col1) -- (Col2) -- (Col3) -- cycle;
+
+\coordinate (ColCtr) at ($0.25*(Col0)+0.25*(Col1)+0.25*(Col2)+0.25*(Col3)$);
+\node[align=center] at ($(ColCtr)+(0.7,0.2)$) {\Large $\col(A)$};
+
+% --- Bloque inferior: null(A^T)
+\coordinate (LNull3) at (Om);
+\coordinate (LNull2) at ($(LNull3)-\WM*(um)$);
+\coordinate (LNull1) at ($(LNull2)+\HM*(vm)$);
+\coordinate (LNull0) at ($(LNull3)+\HM*(vm)$);
+
+\draw (LNull0) -- (LNull1) -- (LNull2) -- (LNull3) -- cycle;
+
+\coordinate (LNullCtr) at ($0.25*(LNull0)+0.25*(LNull1)+0.25*(LNull2)+0.25*(LNull3)$);
+\node[align=center] at ($(LNullCtr)+(0.7,-0.2)$) {\Large $\nullsp(A^\top)$};
+
+% Etiqueta R^n y dimensiones
+\node at ($(Om)+(1.25,-0.2)$) {\Large $\mathbb{R}^n$};
+\node[above] at ($(ColCtr)+(1.9,1.0)$) {$\dim r$};
+\node[below] at ($(LNullCtr)+(1.5,-2.0)$) {$\dim n-r$};
+
+% Punto b dentro de col(A)
+\def\aB{3.2}
+\def\bB{1.1}
+\coordinate (b) at ($(Col0)-\aB*(vm)+\bB*(um)$);
+\fill (b) circle (1.8pt) node[above right] {$\Large B$};
+
+% Marcador 90° en Om
+\def\epsM{0.40}
+\coordinate (QM1) at ($(Om)+\epsM*(um)$);
+\coordinate (QM2) at ($(QM1)+\epsM*(vm)$);
+\coordinate (QM3) at ($(Om)+\epsM*(vm)$);
+\draw (QM1) -- (QM2) -- (QM3);
+
+% =====================================================
+% Flechas de la aplicación lineal
+% =====================================================
+\draw[-{Stealth[length=3mm]}, thick] (xr) -- (b)
+  node[midway, above] {$AX_p=B$};
+
+\draw[-{Stealth[length=3mm]}, thick] (x) -- (b)
+  node[midway, below right] {$AX=B$};
+
+\draw[-{Stealth[length=3mm]}, thick] (xn) -- (Om)
+  node[midway, below] {$AX_h=0$};
+
+\end{tikzpicture}
+\caption{Resumen geométrico del teorema fundamental del álgebra lineal.}
+\end{figure}
+
+\section{Proyecciones}
+Al final, vamos a ver que efectivamente no leimos todo esto por nada y que las proyecciones son útiles para resolver problemas prácticos. De hecho, econometría se basa prácticamente en esto.
+Primero, veamosló de manera sencilla. Imaginemos que tenemos dos vectores $a,b\in\R^n$. Nuestro objetivo es encontrar el vector $p\in\operatorname{span}(a)$ que esté lo más cerca posible de $b$, es decir, que minimice la distancia $\norm{b-p}_2$.
+Para eso, definimos el error $e=b-p$. Entonces, queremos minimizar $\norm{e}_2$. Aquí viene la magia: por el teorema de Pitágoras (\cref{thm: Pitágoras}), la distancia es mínima cuando $e\perp a$, es decir, cuando $a^\top e=0$. A su vez, si sabemos que $p\in\operatorname{span}(a)$, entonces $p=ca$ para algún escalar $c$. Por lo tanto
+\begin{align*}
+  a^\top e&=0\\
+  a^\top (b-ca)&=0\\
+  a^\top b - c\,a^\top a&=0\\
+  c&=\frac{a^\top b}{a^\top a}
+\end{align*}
+
+De esta manera, el vector $p$ que minimiza la distancia es
+\[p=\frac{a^\top b}{a^\top a}\,a\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1]
+
+  % Ejes
+  \draw[->] (-0.2,0) -- (4.2,0) node[right] {$x_1$};
+  \draw[->] (0,-0.2) -- (0,3.2) node[above] {$x_2$};
+
+  % Vectores (fijos)
+  \coordinate (O) at (0,0);
+  \coordinate (a) at (3.5,1);
+  \coordinate (b) at (2,2.7);
+
+  % Escalar c = (a·b)/(a·a)
+  \pgfmathsetmacro{\dotab}{(3.5*2 + 1*2.7)}
+  \pgfmathsetmacro{\dotaa}{(3.5*3.5 + 1*1)}
+  \pgfmathsetmacro{\cproj}{\dotab/\dotaa}
+
+  % p = c a
+  \coordinate (p) at ({\cproj*3.5},{\cproj*1});
+
+  % Flechas
+  \draw[->, thick, blue] (O) -- (a) node[below right] {$a$};
+  \draw[->, thick, red]  (O) -- (b) node[above left] {$b$};
+  \draw[->, thick, violet] (O) -- (p) node[below right] {$p$};
+
+  % Error punteado
+  \draw[dashed, thick] (p) -- (b) node[midway, right] {$e=b-p$};
+
+  % Marcador de ángulo recto en p (entre p->b y p->a)
+  \pic[draw, angle radius=7mm] {right angle = b--p--a};
+
+\end{tikzpicture}
+\caption{Proyección ortogonal del vector $b$ sobre $\operatorname{span}(a)$.}
+\end{figure}
+
+
+Este procedimiento ilustra una idea general: dado un subespacio, existe un único vector dentro de él que aproxima mejor a un vector dado, y el error asociado es ortogonal al subespacio.
+
+\begin{definición}[Proyección ortogonal]
+Sea $V$ un espacio de producto interno y sea $U\subset V$ un subespacio.  
+La \textbf{proyección ortogonal} sobre $U$ es el operador
+\[
+P_U:V\to U\subset V
+\]
+que a cada vector $v\in V$ le asigna el único vector $u\in U$ que minimiza la distancia
+\[
+\norm{v-u}
+\]
+entre todos los vectores de $U$.
+\end{definición}
+
+El vector $u=P_U v$ recibe el nombre de proyección ortogonal de $v$ sobre $U$.
+
+\begin{proposición}
+Sea $V$ un espacio de producto interno y sea $U\subset V$ un subespacio. Entonces,
+  \begin{itemize}
+    \item La proyección ortogonal $P_U$ está bien definida.
+    \item $P$ es una matriz simétrica y idempotente, es decir,\[P_U=P_U^\top\qquad P_U^2=P_U\]
+  \end{itemize}
+
+\end{proposición}
+
+\begin{remark}
+El vector $u=P_U v$ se caracteriza por la propiedad de que el error
+\[
+w=v-u
+\]
+es ortogonal a todo vector de $U$, es decir, $w\in U^\perp$. En particular, todo vector $v\in V$ admite una descomposición única de la forma
+\[
+v = P_U v + w, \qquad w\in U^\perp.
+\]
+Que es la descomposición que hicimos previamente.
+\end{remark}
+
+Si bien para la siguiente desigualdad no necesitamos proyecciones, es un buen momento para presentarla. Pues, ahora que entendemos bien la descomposición, hace la demostración más clara.
+
+\begin{teorema}[Desigualdad de Cauchy--Schwarz]
+Sea $V$ un espacio de producto interno. Entonces, para todo $u,v\in V$,
+\[|\inner{u}{v}|\leq \norm{u}\,\norm{v}\]
+y la igualdad se cumple si y solo si $u$ y $v$ son linealmente dependientes.
+\end{teorema}
+\begin{proof}
+Si $v=0$, la desigualdad es trivial. Supongamos que $v\ne 0$ y consideremos la proyección de $u$ sobre la dirección generada por $v$:
+\[u=\frac{\inner{u}{v}}{\norm{v}^2} v+w\]
+donde $w\perp v$. Por el teorema de Pitágoras (\ref{thm: Pitágoras}),
+\[\norm{u}^2=\norm{\frac{\inner{u}{v}}{\norm{v}^2} v}^2+\norm{w}^2\]
+\[\norm{u}^2=\frac{|\inner{u}{v}|^2}{\norm{v}^4}\norm{v}^2+\norm{w}^2\]
+\[\norm{u}^2=\frac{|\inner{u}{v}|^2}{\norm{v}^2}+\norm{w}^2\]
+\[\norm{u}^2\norm{v}^2=|\inner{u}{v}|^2+\norm{w}^2\norm{v}^2\]
+\[\norm{u}^2\norm{v}^2\geq |\inner{u}{v}|^2\]
+lo cual implica
+\[|\inner{u}{v}| \leq \norm{u}\,\norm{v},\]
+con igualdad si y solo si $w=0$, es decir, si y solo si $u$ es un múltiplo escalar de $v$.
+\end{proof}
+
+Por último, usamos la desigualdad de Cauchy--Schwarz para probar la desigualdad triangular que tanto pedimos al definir una norma.
+
+\begin{teorema}[Desigualdad triangular]
+Sea $V$ un espacio de producto interno. Entonces, para todo $u,v\in V$,
+\[\norm{u+v}\leq \norm{u}+\norm{v}\]
+y la igualdad se cumple si y solo si $u$ y $v$ son linealmente dependientes.
+\end{teorema}
+\begin{proof}
+Por definición de norma inducida,
+\[\norm{u+v}^2=\inner{u+v}{u+v}=\inner{u}{u}+\inner{u}{v}+\inner{v}{u}+\inner{v}{v}\]
+\[\norm{u+v}^2=\norm{u}^2+2\inner{u}{v}+\norm{v}^2\]
+Usando la desigualdad de Cauchy--Schwarz,
+\[\norm{u+v}^2\leq \norm{u}^2+2\norm{u}\,\norm{v}+\norm{v}^2\]
+\[\norm{u+v}^2\leq (\norm{u}+\norm{v})^2\]
+y tomando raíces cuadradas se obtiene la desigualdad triangular
+\[\norm{u+v}\leq \norm{u}+\norm{v}\]
+con igualdad si y solo si $u$ y $v$ son linealmente dependientes.
+\end{proof}
+
+
+\section{Pseudo-inversa}
+Ver Axler.

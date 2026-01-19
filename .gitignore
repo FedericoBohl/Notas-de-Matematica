@@ -1,0 +1,13 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.gz
+*.toc
+
+# Test files
+Test de Gifs/
+*Test de Gifs*

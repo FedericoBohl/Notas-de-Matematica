@@ -1,0 +1,386 @@
+\chapter{Conjuntos}
+
+Ahora si, pongamonos a la obra. Los conjuntos son una de las piedras angulares de la matemática. Son, en esencia, colecciones de objetos que compartimos bajo ciertas reglas. A lo largo de este capítulo, exploraremos qué son los conjuntos, cómo se representan, y las operaciones básicas que podemos realizar con ellos.
+
+\section{¿Qué es un conjunto?}
+
+Un conjunto es, en esencia, una colección bien definida de objetos. Notemos esta característica, como dije, es \textit{bien definida}: dado cualquier objeto en el universo, debe ser claro si pertenece o no al conjunto. No hay ambigüedad.
+
+\begin{definición}[Conjunto]
+Un \textbf{conjunto} es una colección de objetos llamados \textbf{elementos}. Decimos que un elemento $x$ \textbf{pertenece} al conjunto $A$, notado $x \in A$, si $x$ es un miembro de ese conjunto. Si $x$ no pertenece a $A$, escribimos $x \notin A$.
+\end{definición}
+
+Los conjuntos suelen denotarse con letras mayúsculas: $A$, $B$, $\mathbb{N}$, etc. Los elementos con minúsculas: $a$, $b$, $x$, etc.
+
+Hay varias formas de describir un conjunto. La más directa es \textbf{por extensión}, listando sus elementos entre llaves:
+$$A = \{1, 2, 3, 4, 5\}$$
+
+Otra forma es \textbf{por comprensión}, describiendo una propiedad que cumplen sus elementos:
+$$A = \{x \in \mathbb{N} : x \leq 5\}$$
+
+que se lee como: \say{$A$ es el conjunto de todos los $x$ que pertenecen a $\mathbb{N}$ tales que $x$ es menor o igual a $5$}. Donde $\mathbb{N}$ es el conjunto de los números naturales.
+
+\begin{example}
+El conjunto de números pares positivos menores que 10 puede escribirse como:
+\begin{align*}
+\text{Por extensión:} \quad &\{2, 4, 6, 8\}\\
+\text{Por comprensión:} \quad &\{n \in \mathbb{N} : n \text{ es par y } n < 10\}
+\end{align*}
+\end{example}
+
+\begin{remark}
+Es importante notar que en este texto, la palabra "y" se representa con el símbolo $\land$ y la palabra "o" con el símbolo $\lor$. Esta notación se utilizará a lo largo de la discusión sobre conjuntos. Y es para unir condiciones lógicas en las definiciones de conjuntos. Más adelante en lógica lo usaremos mucho.
+\end{remark}
+
+\section{Subconjuntos}
+
+Ahora bien, a veces un conjunto está \textit{completamente dentro} de otro. Eso es lo que llamamos un subconjunto. 
+
+\begin{definición}[Subconjunto]
+Decimos que $A$ es un \textbf{subconjunto} de $B$, notado $A \subseteq B$, si todo elemento de $A$ también es elemento de $B$. En símbolos:
+$$A \subseteq B \iff \text{para todo } x, \text{ si } x \in A \text{ entonces } x \in B$$
+
+Si además existe un elemento en $B$ que no está en $A$, decimos que $A$ es un \textbf{subconjunto propio}, notado $A \subset B$.
+\end{definición}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+
+\draw[thick] (-3,-2) rectangle (3,2);
+\node at (2.6,1.7) {$S$};
+
+\draw[thick] (0,0) circle (1.6);
+\draw[thick] (0,0) circle (0.9);
+
+\node at (0,1.2) {$B$};
+\node at (0,0) {$A$};
+
+\end{tikzpicture}
+\caption{Diagrama de Venn con $A \subseteq B \subseteq S$.}
+\end{figure}
+
+
+Notemos que cuando definimos por compresión, se construye diciendo \say{todo elemento en este conjunto}, luego un \say{:} que significa \say{tal que}, y luego la propiedad que deben cumplir esos elementos.
+
+\begin{example}
+Consideremos $A = \{1, 2\}$ y $B = \{1, 2, 3, 4\}$.
+
+Tenemos que $A \subseteq B$ (en realidad, $A \subset B$ porque hay elementos en $B$ que no están en $A$).
+
+También, $2 \in A$ pero $5 \notin A$.
+\end{example}
+
+\begin{remark}
+Todo conjunto es subconjunto de sí mismo: $A \subseteq A$ para cualquier conjunto $A$. 
+
+También, existe un conjunto especial llamado el \textbf{conjunto vacío}, notado $\emptyset$ o $\{\}$, que no contiene elementos. El conjunto vacío es subconjunto de todo conjunto.
+\end{remark}
+
+\section{Operaciones entre conjuntos}
+
+Las operaciones entre conjuntos son nuestras herramientas para combinarlos, compararlos y explorarlos. Veamos las más importantes.
+
+Para simplificar, consideremos dos conjuntos $A$ y $B$ donde $A,B \subseteq S$, siendo $S$ un conjunto universal de referencia.
+
+\subsection*{Unión}
+
+La \textbf{unión} de dos conjuntos es, intuitivamente, \say{todo junto}.
+
+\begin{definición}[Unión]
+La \textbf{unión} de dos conjuntos $A$ y $B$, notada $A \cup B$, es el conjunto de todos los elementos que pertenecen a $A$ \textbf{o} a $B$ (o a ambos):
+$$A \cup B = \{x : x \in A \lor x \in B\}$$
+\end{definición}
+
+% PREÁMBULO
+% \usepackage{tikz}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+
+\draw[thick] (-3,-2) rectangle (3,2);
+\node at (2.6,1.7) {$S$};
+
+\fill[gray!30] (-0.8,0) circle (1.2);
+\fill[gray!30] (0.8,0) circle (1.2);
+
+\draw[thick] (-0.8,0) circle (1.2);
+\draw[thick] (0.8,0) circle (1.2);
+
+\node at (-1.2,0) {$A$};
+\node at (1.2,0) {$B$};
+
+\node at (0,-1.5) {$A \cup B$};
+
+\end{tikzpicture}
+\caption{Diagrama de Venn de la unión $A \cup B$, con $A,B \subseteq S$.}
+\end{figure}
+
+
+
+\begin{example}
+Sean $A = \{1, 2, 3\}$ y $B = \{3, 4, 5\}$.
+
+Entonces $A \cup B = \{1, 2, 3, 4, 5\}$.
+
+Nota que el elemento $3$ aparece una sola vez, aunque está en ambos conjuntos.
+\end{example}
+
+\subsection*{Intersección}
+
+La \textbf{intersección} es lo contrario: la \say{zona de coincidencia}.
+
+\begin{definición}[Intersección]
+La \textbf{intersección} de dos conjuntos $A$ y $B$, notada $A \cap B$, es el conjunto de todos los elementos que pertenecen a $A$ \textbf{y} a $B$:
+$$A \cap B = \{x : x \in A \land x \in B\}$$
+\end{definición}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+    \draw[thick] (-3,-2) rectangle (3,2);
+    \node at (2.6,1.7) {$S$};
+
+    \begin{scope}
+    \clip (-0.8,0) circle (1.2);
+    \fill[gray!30] (0.8,0) circle (1.2);
+    \end{scope}
+
+    \draw[thick] (-0.8,0) circle (1.2);
+    \draw[thick] (0.8,0) circle (1.2);
+
+    \node at (-1.4,0) {$A$};
+    \node at (1.4,0) {$B$};
+
+    \node at (0,-1.5) {$A \cap B$};
+\end{tikzpicture}
+\caption{Diagrama de Venn de la intersección $A \cap B$, con $A,B \subseteq S$.}
+\end{figure}
+
+
+\begin{example}
+Con los mismos $A = \{1, 2, 3\}$ y $B = \{3, 4, 5\}$:
+
+$A \cap B = \{3\}$ (el único elemento común).
+\end{example}
+
+\begin{definición}[Disjunto]
+Dos conjuntos $A$ y $B$ son \textbf{disjuntos} si su intersección es el conjunto vacío:
+$$A \cap B = \emptyset$$
+\end{definición}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+    \draw[thick] (-3,-2) rectangle (3,2);
+    \node at (2.6,1.7) {$S$};
+
+    \draw[thick] (-1.3,0) circle (1.0);
+    \draw[thick] ( 1.3,0) circle (1.0);
+
+    \node at (-1.3,0) {$A$};
+    \node at ( 1.3,0) {$B$};
+
+    \node at (0,-1.5) {$A \cap B = \varnothing$};
+\end{tikzpicture}
+\caption{Diagrama de Venn de dos conjuntos disjuntos $A$ y $B$ contenidos en $S$.}
+\end{figure}
+
+
+\subsection*{Complemento}
+
+El \textbf{complemento} es el \say{lado opuesto}.
+
+\begin{definición}
+Sea $A$ un conjunto y $S$ un conjunto universal de referencia. El \textbf{complemento} de $A$ con respecto a $S$, notado $A^c$ o $\overline{A}$, es el conjunto de todos los elementos en $S$ que \textbf{no} están en $A$:
+$$A^c = \{x \in S : x \notin A\}$$
+\end{definición}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+
+\draw[thick] (-3,-2) rectangle (3,2);
+\node at (2.6,1.7) {$S$};
+
+\begin{scope}
+  \clip (-3,-2) rectangle (3,2);
+  \clip (-0.5,0) circle (1.2);
+  \fill[gray!30] (-3,-2) rectangle (3,2);
+\end{scope}
+
+\draw[thick] (-0.5,0) circle (1.2);
+
+\node at (-0.5,0) {$A$};
+\node at (0,-1.5) {$A^{c}$};
+
+\end{tikzpicture}
+\caption{Complemento de $A$ respecto de $S$.}
+\end{figure}
+
+
+\begin{example}
+Si $S = \{1, 2, 3, 4, 5\}$ y $A = \{2, 4\}$, entonces:
+$$A^c = \{1, 3, 5\}$$
+\end{example}
+
+\subsection{Diferencia}
+
+La \textbf{diferencia} entre dos conjuntos es lo que queda cuando \say{sacamos} uno del otro.
+
+\begin{definición}
+La \textbf{diferencia} de $A$ y $B$, notada $A \setminus B$, es el conjunto de elementos que están en $A$ pero no en $B$:
+$$A \setminus B = \{x : x \in A \land x \notin B\}$$
+\end{definición}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+
+\draw[thick] (-3,-2) rectangle (3,2);
+\node at (2.6,1.7) {$S$};
+
+\fill[gray!30] (-0.8,0) circle (1.2);
+
+\begin{scope}
+  \clip (-0.8,0) circle (1.2);
+  \fill[white] (0.8,0) circle (1.2);
+\end{scope}
+
+\draw[thick] (-0.8,0) circle (1.2);
+\draw[thick] (0.8,0) circle (1.2);
+
+\node at (-1.3,0) {$A$};
+\node at (1.3,0) {$B$};
+\node at (0,-1.5) {$A \setminus B$};
+
+\end{tikzpicture}
+\caption{Diferencia de conjuntos $A \setminus B$, con $A,B \subseteq S$.}
+\end{figure}
+
+
+\begin{example}
+Con $A = \{1, 2, 3\}$ y $B = \{3, 4, 5\}$:
+$$A \setminus B = \{1, 2\}$$
+\end{example}
+
+
+\subsection*{Diferencia simétrica}
+
+La \textbf{diferencia simétrica} entre dos conjuntos es el conjunto de elementos que pertenecen a uno u otro, pero no a ambos.
+
+\begin{definición}[Diferencia simétrica]
+La \textbf{diferencia simétrica} de dos conjuntos $A$ y $B$, notada $A \triangle B$, es el conjunto de elementos que están en $A$ o en $B$, pero no en ambos:
+$$A \triangle B = \{x : (x \in A \lor x \in B) \land x \notin (A \cap B)\}$$
+
+Equivalentemente a: $$A \triangle B = (A \setminus B) \cup (B \setminus A)$$
+\end{definición}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+
+\draw[thick] (-3,-2) rectangle (3,2);
+\node at (2.6,1.7) {$S$};
+
+\fill[gray!30] (-0.8,0) circle (1.2);
+\fill[gray!30] ( 0.8,0) circle (1.2);
+
+\begin{scope}
+  \clip (-0.8,0) circle (1.2);
+  \fill[white] (0.8,0) circle (1.2);
+\end{scope}
+
+\draw[thick] (-0.8,0) circle (1.2);
+\draw[thick] ( 0.8,0) circle (1.2);
+
+\node at (-1.3,0) {$A$};
+\node at ( 1.3,0) {$B$};
+\node at (0,-1.5) {$A \triangle B$};
+
+\end{tikzpicture}
+\caption{Diferencia simétrica $A \triangle B$, con $A,B \subseteq S$.}
+\end{figure}
+
+
+\begin{example}
+Con $A = \{1, 2, 3\}$ y $B = \{3, 4, 5\}$:
+$$A \triangle B = \{1, 2, 4, 5\}$$
+
+Los elementos $1$ y $2$ están solo en $A$; los elementos $4$ y $5$ están solo en $B$. El elemento $3$, que está en ambos, no aparece en la diferencia simétrica.
+\end{example}
+
+\section{Leyes fundamentales de conjuntos}
+
+Hay varias identidades que vale la pena conocer. Las enunciamos como proposiciones y teoremas.
+
+\begin{proposición}[Leyes de De Morgan]
+Sean $A$ y $B$ conjuntos con respecto a un universal $S$. Entonces:
+\begin{align}
+(A \cup B)^c &= A^c \cap B^c\\
+(A \cap B)^c &= A^c \cup B^c
+\end{align}
+\end{proposición}
+
+\begin{remark}
+Las leyes de De Morgan nos dicen que \say{el complemento de una unión es la intersección de los complementos}, y viceversa. Tiene una lógica linda si lo pensás en términos de \say{y} y \say{o}.
+\end{remark}
+
+\begin{proposición}[Propiedades de las operaciones]
+Sean $A$, $B$ y $C$ conjuntos. Entonces:
+\begin{enumerate}
+    \item \textbf{Conmutatividad}: $A \cup B = B \cup A$ y $A \cap B = B \cap A$.
+    \item \textbf{Asociatividad}: $(A \cup B) \cup C = A \cup (B \cup C)$ y $(A \cap B) \cap C = A \cap (B \cap C)$.
+    \item \textbf{Distributividad}: $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ y $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$.
+    \item \textbf{Idempotencia}: $A \cup A = A$ y $A \cap A = A$.
+    \item \textbf{Identidad}: $A \cup \emptyset = A$ y $A \cap S = A$ (donde $A\subseteq S$).
+\end{enumerate}
+\end{proposición}
+
+\begin{example}
+Verifiquemos distributividad con un ejemplo concreto. Sean $A = \{1, 2\}$, $B = \{2, 3\}$ y $C = \{3, 4\}$.
+
+Lado izquierdo: $A \cap (B \cup C)$.
+\begin{align*}
+B \cup C &= \{2, 3, 4\}\\
+A \cap (B \cup C) &= \{1, 2\} \cap \{2, 3, 4\} = \{2\}
+\end{align*}
+
+Lado derecho: $(A \cap B) \cup (A \cap C)$.
+\begin{align*}
+A \cap B &= \{2\}\\
+A \cap C &= \emptyset\\
+(A \cap B) \cup (A \cap C) &= \{2\} \cup \emptyset = \{2\}
+\end{align*}
+
+¡Coinciden!
+\end{example}
+
+\begin{teorema}
+Sea $A$ un conjunto con respecto a un universal $S$. Entonces:
+\begin{enumerate}
+    \item $A \cup A^c = S$ (la unión de un conjunto y su complemento es el universal).
+    \item $A \cap A^c = \emptyset$ (la intersección de un conjunto y su complemento es vacía).
+    \item $(A^c)^c = A$ (el complemento del complemento es el original).
+\end{enumerate}
+\end{teorema}
+
+\section{Igualdad de conjuntos}
+
+Una pregunta fundamental: ¿cuándo dos conjuntos son \textit{exactamente iguales}?
+
+\begin{definición}
+Dos conjuntos $A$ y $B$ son \textbf{iguales}, notado $A = B$, si tienen exactamente los mismos elementos. En otras palabras:
+$$A = B \iff A \subseteq B \text{ y } B \subseteq A$$
+\end{definición}
+
+\begin{example}
+Los conjuntos $\{1, 2, 3\}$ y $\{3, 1, 2\}$ son iguales, aunque los elementos estén en distinto orden. Los conjuntos no tienen un \say{orden} inherente.
+
+También, $\{1, 1, 2\}$ y $\{1, 2\}$ son iguales (los repetidos se cuentan una sola vez).
+\end{example}
+
+\begin{remark}
+Esta definición de igualdad---que dos conjuntos son iguales si y solo si tienen los mismos elementos---es tan importante que a veces se llama el \textbf{axioma de extensionalidad}. Es el fundamento de la teoría de conjuntos.
+\end{remark}
