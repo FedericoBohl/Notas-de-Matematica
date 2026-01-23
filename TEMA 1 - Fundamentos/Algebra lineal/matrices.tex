@@ -9,7 +9,7 @@ donde $m$ es el número de filas y $n$ es el número de columnas.
 \end{definición}
 Si $m=n$, se dice que $A$ es \emph{cuadrada} de orden $n$.
 
-Casi todos los casos, vamos a trabajar sin pérdida de generalidad con el conjunto de números reales, implicando que una matriz $A$ de dimensión $m\times n$ (tambien escrito como $A_{m\times n}$ se encuentra en el conjunto $A\in \R^{m\times n}$.
+Casi todos los casos, vamos a trabajar sin pérdida de generalidad con el conjunto de números reales, implicando que una matriz $A$ de dimensión $m\times n$ (también escrito como $A_{m\times n}$) se encuentra en el conjunto $A\in \R^{m\times n}$.
 
 Esta definición es más técnica que la que se necesita para entender que es una matriz. Una matriz no deja de ser una \textbf{generalización} del concepto \emph{número} y la podemos pensar a veces como una tabla de datos. Al ser una generalización de un número, vamos a querer hacer lo mismo que haciamos en el colegio con los números.
 
@@ -459,10 +459,8 @@ una matriz $2\times 2$. El determinante se calcula mediante la f\'ormula
 Este valor coincide con el factor por el cual la transformaci\'on lineal asociada a $A$ escala las \'areas en el plano.
 \end{proposición}
 \begin{proof}
-    Esto es más bien una demostración informal, pero sirve para entender que el determinante es un factor de escalamiento de las áreas que calculamos antes de la transformación lineal. Imaginemos que dos vectores(si quieren la base canónica), al aplicarle la transformación lineal $$A=\begin{bmatrix}a&b\\c&d
-    \end{bmatrix}$$ Donde la flecha de abajo resulta ser $ax+cy$ y la flecha de arriba es $bx+dy$. Las podemos gráficar en la siguiente figura. 
-    \begin{figure}[htbp]
-        \centering
+    Esto es más bien una demostración informal, pero sirve para entender que el determinante es un factor de escalamiento de las áreas que calculamos antes de la transformación lineal. Imaginemos que dos vectores(si quieren la base canónica), al aplicarle la transformación lineal $$A=\begin{bmatrix}a&b\\c&d \end{bmatrix}$$ Donde la flecha de abajo resulta ser $ax+cy$ y la flecha de arriba es $bx+dy$. Las podemos gráficar en la siguiente figura. 
+    \begin{center}
         \begin{tikzpicture}[x=1.25cm,y=1.25cm]
         
         % Valores numéricos solo para fijar proporciones del dibujo
@@ -564,7 +562,7 @@ Este valor coincide con el factor por el cual la transformaci\'on lineal asociad
         \draw[-Latex, line width=2pt, blue!70!black] (0,0) -- (V);
         
         \end{tikzpicture}
-    \end{figure}
+    \end{center}
 \end{proof}
 
 \begin{example}[Escala de \'area]

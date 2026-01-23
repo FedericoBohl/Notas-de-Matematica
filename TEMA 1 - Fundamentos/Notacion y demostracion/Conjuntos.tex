@@ -1,52 +1,73 @@
-\chapter{Conjuntos}
+\chapter{Conjuntos \hfill \textnormal{[Nivel A]}\hspace{1em}}
 
-Ahora si, pongamonos a la obra. Los conjuntos son una de las piedras angulares de la matemática. Son, en esencia, colecciones de objetos que compartimos bajo ciertas reglas. A lo largo de este capítulo, exploraremos qué son los conjuntos, cómo se representan, y las operaciones básicas que podemos realizar con ellos.
+Ahora sí, pongámonos a la obra. Los conjuntos son una de las piedras angulares de la matemática, pero no porque sean \say{profundos} en sí mismos, sino porque nos dan un lenguaje para hablar con precisión de casi todo lo que viene después. En econometría, por ejemplo, los conjuntos aparecen cuando definimos un espacio muestral y eventos. En análisis, aparecen cuando hablamos de dominios, imágenes, y familias de conjuntos. En álgebra, aparecen cuando describimos subespacios o conjuntos solución.
+
+La idea intuitiva es simple: un conjunto es una colección de objetos. Lo importante es que esa colección sea \emph{bien definida}: dado un objeto cualquiera del universo de trabajo, debe ser claro (sin ambigüedad) si pertenece o no al conjunto.
 
 \section{¿Qué es un conjunto?}
 
-Un conjunto es, en esencia, una colección bien definida de objetos. Notemos esta característica, como dije, es \textit{bien definida}: dado cualquier objeto en el universo, debe ser claro si pertenece o no al conjunto. No hay ambigüedad.
-
-\begin{definición}[Conjunto]
-Un \textbf{conjunto} es una colección de objetos llamados \textbf{elementos}. Decimos que un elemento $x$ \textbf{pertenece} al conjunto $A$, notado $x \in A$, si $x$ es un miembro de ese conjunto. Si $x$ no pertenece a $A$, escribimos $x \notin A$.
+\begin{definición}[Conjunto y pertenencia]
+Un \textbf{conjunto} es una colección de objetos llamados \textbf{elementos}. Decimos que un elemento $x$ \textbf{pertenece} al conjunto $A$, y lo notamos $x \in A$, si $x$ es un miembro de ese conjunto. Si $x$ no pertenece a $A$, escribimos $x \notin A$.
 \end{definición}
 
-Los conjuntos suelen denotarse con letras mayúsculas: $A$, $B$, $\mathbb{N}$, etc. Los elementos con minúsculas: $a$, $b$, $x$, etc.
+En general, denotaremos conjuntos con letras mayúsculas ($A$, $B$, $S$) y elementos con letras minúsculas ($a$, $b$, $x$). También usaremos conjuntos numéricos estándar como $\N$, $\Z$, $\Q$ y $\R$ cuando corresponda.
 
-Hay varias formas de describir un conjunto. La más directa es \textbf{por extensión}, listando sus elementos entre llaves:
-$$A = \{1, 2, 3, 4, 5\}$$
+Una primera forma de describir un conjunto es \textbf{por extensión}: listamos explícitamente sus elementos entre llaves. Por ejemplo,
+$$A = \{1,2,3,4,5\}$$
 
-Otra forma es \textbf{por comprensión}, describiendo una propiedad que cumplen sus elementos:
-$$A = \{x \in \mathbb{N} : x \leq 5\}$$
+Otra forma, muy común en matemática, es \textbf{por comprensión}: describimos una propiedad que deben cumplir sus elementos. Por ejemplo,
+$$A = \{x \in \N : x \le 5\}$$
 
-que se lee como: \say{$A$ es el conjunto de todos los $x$ que pertenecen a $\mathbb{N}$ tales que $x$ es menor o igual a $5$}. Donde $\mathbb{N}$ es el conjunto de los números naturales.
+Esto se lee como: \say{$A$ es el conjunto de todos los $x$ en $\N$ tales que $x \le 5$}.
 
 \begin{example}
-El conjunto de números pares positivos menores que 10 puede escribirse como:
+El conjunto de números pares positivos menores que $10$ puede escribirse como
 \begin{align*}
-\text{Por extensión:} \quad &\{2, 4, 6, 8\}\\
-\text{Por comprensión:} \quad &\{n \in \mathbb{N} : n \text{ es par y } n < 10\}
+\text{Por extensión} \quad &\{2,4,6,8\}\\
+\text{Por comprensión} \quad &\{n \in \N : n \text{ es par } \land n<10\}
 \end{align*}
 \end{example}
 
 \begin{remark}
-Es importante notar que en este texto, la palabra "y" se representa con el símbolo $\land$ y la palabra "o" con el símbolo $\lor$. Esta notación se utilizará a lo largo de la discusión sobre conjuntos. Y es para unir condiciones lógicas en las definiciones de conjuntos. Más adelante en lógica lo usaremos mucho.
+En definiciones por comprensión es habitual combinar condiciones con conectivos lógicos. En este apunte, la palabra \say{y} la representaremos con $\land$, y la palabra \say{o} con $\lor$. Más adelante, cuando estudiemos lógica, verás que esto no es un capricho: las operaciones de conjuntos y las operaciones lógicas se parecen mucho \say{por dentro}.
+\end{remark}
+
+\section{Conjuntos especiales y el conjunto vacío}
+
+Antes de seguir, conviene fijar dos ideas que aparecen todo el tiempo.
+
+Primero, muchas definiciones se entienden mejor si pensamos que siempre trabajamos dentro de un \textbf{conjunto ambiente} o \textbf{universo de referencia}, que denotaremos por $S$. No existe \say{el conjunto universal de todo lo que existe} en teoría de conjuntos axiomática, pero sí es completamente natural trabajar con un universo de referencia en cada problema (por ejemplo, $S=\R$, o $S=\N$, o $S$ igual al espacio muestral en probabilidad).
+
+Segundo, existe un conjunto que no contiene ningún elemento: el \textbf{conjunto vacío}.
+
+\begin{definición}[Conjunto vacío]
+El \textbf{conjunto vacío} es el conjunto que no contiene elementos y se denota por $\varnothing$.
+\end{definición}
+
+\begin{remark}
+Es fácil subestimar a $\varnothing$, pero aparece constantemente. Por ejemplo, la intersección de dos conjuntos disjuntos es $\varnothing$, y muchas definiciones se formulan diciendo \say{no existe ningún elemento con cierta propiedad}, lo cual equivale a afirmar que un conjunto definido por comprensión es vacío.
 \end{remark}
 
 \section{Subconjuntos}
 
-Ahora bien, a veces un conjunto está \textit{completamente dentro} de otro. Eso es lo que llamamos un subconjunto. 
+Muchas veces un conjunto está \say{contenido} dentro de otro. Esa idea se formaliza con el concepto de subconjunto.
 
 \begin{definición}[Subconjunto]
-Decimos que $A$ es un \textbf{subconjunto} de $B$, notado $A \subseteq B$, si todo elemento de $A$ también es elemento de $B$. En símbolos:
-$$A \subseteq B \iff \text{para todo } x, \text{ si } x \in A \text{ entonces } x \in B$$
+Sean $A$ y $B$ conjuntos, y supongamos que ambos viven dentro de un conjunto ambiente $S$. Decimos que $A$ es un \textbf{subconjunto} de $B$, y lo notamos $A \subseteq B$, si todo elemento de $A$ también es elemento de $B$. En símbolos,
+$$
+A \subseteq B
+\iff
+\forall x \in S \ (x\in A \rightarrow x\in B)
+$$
 
-Si además existe un elemento en $B$ que no está en $A$, decimos que $A$ es un \textbf{subconjunto propio}, notado $A \subset B$.
+Si además existe un elemento de $B$ que no está en $A$, decimos que $A$ es un \textbf{subconjunto propio} de $B$, y lo notamos $A \subset B$.
 \end{definición}
+
+La escritura con cuantificadores tiene un mensaje importante: para mostrar una inclusión $A\subseteq B$, típicamente tomamos un elemento arbitrario $x\in A$ y probamos que necesariamente $x\in B$. Volveremos a esto más adelante, porque es una de las técnicas de demostración más usadas en teoría de conjuntos.
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=1]
-
 \draw[thick] (-3,-2) rectangle (3,2);
 \node at (2.6,1.7) {$S$};
 
@@ -55,50 +76,41 @@ Si además existe un elemento en $B$ que no está en $A$, decimos que $A$ es un 
 
 \node at (0,1.2) {$B$};
 \node at (0,0) {$A$};
-
 \end{tikzpicture}
 \caption{Diagrama de Venn con $A \subseteq B \subseteq S$.}
 \end{figure}
 
-
-Notemos que cuando definimos por compresión, se construye diciendo \say{todo elemento en este conjunto}, luego un \say{:} que significa \say{tal que}, y luego la propiedad que deben cumplir esos elementos.
-
 \begin{example}
-Consideremos $A = \{1, 2\}$ y $B = \{1, 2, 3, 4\}$.
-
-Tenemos que $A \subseteq B$ (en realidad, $A \subset B$ porque hay elementos en $B$ que no están en $A$).
-
-También, $2 \in A$ pero $5 \notin A$.
+Si $A=\{1,2\}$ y $B=\{1,2,3,4\}$, entonces $A\subseteq B$ y, de hecho, $A\subset B$ porque $3\in B$ pero $3\notin A$.
 \end{example}
 
 \begin{remark}
-Todo conjunto es subconjunto de sí mismo: $A \subseteq A$ para cualquier conjunto $A$. 
-
-También, existe un conjunto especial llamado el \textbf{conjunto vacío}, notado $\emptyset$ o $\{\}$, que no contiene elementos. El conjunto vacío es subconjunto de todo conjunto.
+Dos hechos que conviene recordar desde el inicio:
+\begin{itemize}
+\item Todo conjunto es subconjunto de sí mismo: $A\subseteq A$
+\item El conjunto vacío es subconjunto de todo conjunto: $\varnothing \subseteq A$
+\end{itemize}
+El segundo punto se entiende bien con la definición: \say{para todo $x\in S$, si $x\in \varnothing$ entonces $x\in A$}. Como no existe ningún $x$ que pertenezca a $\varnothing$, la implicación se cumple automáticamente.
 \end{remark}
 
 \section{Operaciones entre conjuntos}
 
-Las operaciones entre conjuntos son nuestras herramientas para combinarlos, compararlos y explorarlos. Veamos las más importantes.
-
-Para simplificar, consideremos dos conjuntos $A$ y $B$ donde $A,B \subseteq S$, siendo $S$ un conjunto universal de referencia.
+Las operaciones entre conjuntos son herramientas para combinarlos y compararlos. En muchos sentidos, son la versión \say{en conjuntos} de las operaciones lógicas. Para simplificar el lenguaje, a partir de ahora supondremos que trabajamos dentro de un conjunto ambiente $S$ y que $A,B\subseteq S$.
 
 \subsection*{Unión}
 
-La \textbf{unión} de dos conjuntos es, intuitivamente, \say{todo junto}.
+La unión recoge los elementos que están en al menos uno de los dos conjuntos.
 
 \begin{definición}[Unión]
-La \textbf{unión} de dos conjuntos $A$ y $B$, notada $A \cup B$, es el conjunto de todos los elementos que pertenecen a $A$ \textbf{o} a $B$ (o a ambos):
-$$A \cup B = \{x : x \in A \lor x \in B\}$$
+La \textbf{unión} de $A$ y $B$, notada $A\cup B$, es el conjunto de todos los elementos que pertenecen a $A$ o a $B$ (o a ambos)
+$$
+A\cup B = \{x\in S : x\in A \lor x\in B\}
+$$
 \end{definición}
-
-% PREÁMBULO
-% \usepackage{tikz}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=1]
-
 \draw[thick] (-3,-2) rectangle (3,2);
 \node at (2.6,1.7) {$S$};
 
@@ -112,95 +124,102 @@ $$A \cup B = \{x : x \in A \lor x \in B\}$$
 \node at (1.2,0) {$B$};
 
 \node at (0,-1.5) {$A \cup B$};
-
 \end{tikzpicture}
-\caption{Diagrama de Venn de la unión $A \cup B$, con $A,B \subseteq S$.}
+\caption{Diagrama de Venn de la unión $A \cup B$ dentro de $S$.}
 \end{figure}
 
-
-
 \begin{example}
-Sean $A = \{1, 2, 3\}$ y $B = \{3, 4, 5\}$.
-
-Entonces $A \cup B = \{1, 2, 3, 4, 5\}$.
-
-Nota que el elemento $3$ aparece una sola vez, aunque está en ambos conjuntos.
+Si $A=\{1,2,3\}$ y $B=\{3,4,5\}$, entonces
+$$
+A\cup B=\{1,2,3,4,5\}
+$$
+El elemento $3$ aparece una sola vez porque un conjunto no cuenta repeticiones.
 \end{example}
 
 \subsection*{Intersección}
 
-La \textbf{intersección} es lo contrario: la \say{zona de coincidencia}.
+La intersección recoge los elementos que están en ambos conjuntos a la vez.
 
 \begin{definición}[Intersección]
-La \textbf{intersección} de dos conjuntos $A$ y $B$, notada $A \cap B$, es el conjunto de todos los elementos que pertenecen a $A$ \textbf{y} a $B$:
-$$A \cap B = \{x : x \in A \land x \in B\}$$
+La \textbf{intersección} de $A$ y $B$, notada $A\cap B$, es el conjunto de todos los elementos que pertenecen a $A$ y a $B$
+$$
+A\cap B = \{x\in S : x\in A \land x\in B\}
+$$
 \end{definición}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=1]
-    \draw[thick] (-3,-2) rectangle (3,2);
-    \node at (2.6,1.7) {$S$};
+\draw[thick] (-3,-2) rectangle (3,2);
+\node at (2.6,1.7) {$S$};
 
-    \begin{scope}
-    \clip (-0.8,0) circle (1.2);
-    \fill[gray!30] (0.8,0) circle (1.2);
-    \end{scope}
+\begin{scope}
+\clip (-0.8,0) circle (1.2);
+\fill[gray!30] (0.8,0) circle (1.2);
+\end{scope}
 
-    \draw[thick] (-0.8,0) circle (1.2);
-    \draw[thick] (0.8,0) circle (1.2);
+\draw[thick] (-0.8,0) circle (1.2);
+\draw[thick] (0.8,0) circle (1.2);
 
-    \node at (-1.4,0) {$A$};
-    \node at (1.4,0) {$B$};
+\node at (-1.4,0) {$A$};
+\node at (1.4,0) {$B$};
 
-    \node at (0,-1.5) {$A \cap B$};
+\node at (0,-1.5) {$A \cap B$};
 \end{tikzpicture}
-\caption{Diagrama de Venn de la intersección $A \cap B$, con $A,B \subseteq S$.}
+\caption{Diagrama de Venn de la intersección $A \cap B$ dentro de $S$.}
 \end{figure}
-
 
 \begin{example}
-Con los mismos $A = \{1, 2, 3\}$ y $B = \{3, 4, 5\}$:
-
-$A \cap B = \{3\}$ (el único elemento común).
+Con $A=\{1,2,3\}$ y $B=\{3,4,5\}$, se tiene
+$$
+A\cap B=\{3\}
+$$
 \end{example}
 
-\begin{definición}[Disjunto]
-Dos conjuntos $A$ y $B$ son \textbf{disjuntos} si su intersección es el conjunto vacío:
-$$A \cap B = \emptyset$$
+A veces la intersección no tiene elementos. Esa situación tiene un nombre.
+
+\begin{definición}[Conjuntos disjuntos]
+Decimos que $A$ y $B$ son \textbf{disjuntos} si
+$$
+A\cap B=\varnothing
+$$
 \end{definición}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=1]
-    \draw[thick] (-3,-2) rectangle (3,2);
-    \node at (2.6,1.7) {$S$};
+\draw[thick] (-3,-2) rectangle (3,2);
+\node at (2.6,1.7) {$S$};
 
-    \draw[thick] (-1.3,0) circle (1.0);
-    \draw[thick] ( 1.3,0) circle (1.0);
+\draw[thick] (-1.3,0) circle (1.0);
+\draw[thick] ( 1.3,0) circle (1.0);
 
-    \node at (-1.3,0) {$A$};
-    \node at ( 1.3,0) {$B$};
+\node at (-1.3,0) {$A$};
+\node at ( 1.3,0) {$B$};
 
-    \node at (0,-1.5) {$A \cap B = \varnothing$};
+\node at (0,-1.5) {$A \cap B = \varnothing$};
 \end{tikzpicture}
-\caption{Diagrama de Venn de dos conjuntos disjuntos $A$ y $B$ contenidos en $S$.}
+\caption{Diagrama de Venn de dos conjuntos disjuntos.}
 \end{figure}
-
 
 \subsection*{Complemento}
 
-El \textbf{complemento} es el \say{lado opuesto}.
+El complemento de $A$ recoge todo lo que está en el universo $S$ pero no está en $A$.
 
-\begin{definición}
-Sea $A$ un conjunto y $S$ un conjunto universal de referencia. El \textbf{complemento} de $A$ con respecto a $S$, notado $A^c$ o $\overline{A}$, es el conjunto de todos los elementos en $S$ que \textbf{no} están en $A$:
-$$A^c = \{x \in S : x \notin A\}$$
+\begin{definición}[Complemento]
+Sea $A\subseteq S$. El \textbf{complemento} de $A$ respecto de $S$, notado $A^c$, es
+$$
+A^c=\{x\in S : x\notin A\}
+$$
 \end{definición}
+
+\begin{remark}
+El complemento depende del universo de referencia. Si cambiás $S$, cambia $A^c$. Por eso es útil pensar que $S$ está \say{fijado} en cada discusión.
+\end{remark}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=1]
-
 \draw[thick] (-3,-2) rectangle (3,2);
 \node at (2.6,1.7) {$S$};
 
@@ -214,30 +233,31 @@ $$A^c = \{x \in S : x \notin A\}$$
 
 \node at (-0.5,0) {$A$};
 \node at (0,-1.5) {$A^{c}$};
-
 \end{tikzpicture}
 \caption{Complemento de $A$ respecto de $S$.}
 \end{figure}
 
-
 \begin{example}
-Si $S = \{1, 2, 3, 4, 5\}$ y $A = \{2, 4\}$, entonces:
-$$A^c = \{1, 3, 5\}$$
+Si $S=\{1,2,3,4,5\}$ y $A=\{2,4\}$, entonces
+$$
+A^c=\{1,3,5\}
+$$
 \end{example}
 
-\subsection{Diferencia}
+\subsection*{Diferencia}
 
-La \textbf{diferencia} entre dos conjuntos es lo que queda cuando \say{sacamos} uno del otro.
+La diferencia $A\setminus B$ recoge lo que está en $A$ pero queda afuera de $B$.
 
-\begin{definición}
-La \textbf{diferencia} de $A$ y $B$, notada $A \setminus B$, es el conjunto de elementos que están en $A$ pero no en $B$:
-$$A \setminus B = \{x : x \in A \land x \notin B\}$$
+\begin{definición}[Diferencia]
+La \textbf{diferencia} de $A$ y $B$, notada $A\setminus B$, es
+$$
+A\setminus B=\{x\in S : x\in A \land x\notin B\}
+$$
 \end{definición}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=1]
-
 \draw[thick] (-3,-2) rectangle (3,2);
 \node at (2.6,1.7) {$S$};
 
@@ -254,33 +274,35 @@ $$A \setminus B = \{x : x \in A \land x \notin B\}$$
 \node at (-1.3,0) {$A$};
 \node at (1.3,0) {$B$};
 \node at (0,-1.5) {$A \setminus B$};
-
 \end{tikzpicture}
-\caption{Diferencia de conjuntos $A \setminus B$, con $A,B \subseteq S$.}
+\caption{Diferencia $A \setminus B$ dentro de $S$.}
 \end{figure}
 
-
 \begin{example}
-Con $A = \{1, 2, 3\}$ y $B = \{3, 4, 5\}$:
-$$A \setminus B = \{1, 2\}$$
+Si $A=\{1,2,3\}$ y $B=\{3,4,5\}$, entonces
+$$
+A\setminus B=\{1,2\}
+$$
 \end{example}
-
 
 \subsection*{Diferencia simétrica}
 
-La \textbf{diferencia simétrica} entre dos conjuntos es el conjunto de elementos que pertenecen a uno u otro, pero no a ambos.
+La diferencia simétrica recoge lo que está en exactamente uno de los dos conjuntos.
 
 \begin{definición}[Diferencia simétrica]
-La \textbf{diferencia simétrica} de dos conjuntos $A$ y $B$, notada $A \triangle B$, es el conjunto de elementos que están en $A$ o en $B$, pero no en ambos:
-$$A \triangle B = \{x : (x \in A \lor x \in B) \land x \notin (A \cap B)\}$$
-
-Equivalentemente a: $$A \triangle B = (A \setminus B) \cup (B \setminus A)$$
+La \textbf{diferencia simétrica} de $A$ y $B$, notada $A\triangle B$, es
+$$
+A\triangle B=\{x\in S : (x\in A \lor x\in B)\land x\notin (A\cap B)\}
+$$
+Equivalentemente
+$$
+A\triangle B=(A\setminus B)\cup(B\setminus A)
+$$
 \end{definición}
 
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[scale=1]
-
 \draw[thick] (-3,-2) rectangle (3,2);
 \node at (2.6,1.7) {$S$};
 
@@ -298,89 +320,323 @@ Equivalentemente a: $$A \triangle B = (A \setminus B) \cup (B \setminus A)$$
 \node at (-1.3,0) {$A$};
 \node at ( 1.3,0) {$B$};
 \node at (0,-1.5) {$A \triangle B$};
-
 \end{tikzpicture}
-\caption{Diferencia simétrica $A \triangle B$, con $A,B \subseteq S$.}
+\caption{Diferencia simétrica $A \triangle B$ dentro de $S$.}
 \end{figure}
 
-
 \begin{example}
-Con $A = \{1, 2, 3\}$ y $B = \{3, 4, 5\}$:
-$$A \triangle B = \{1, 2, 4, 5\}$$
-
-Los elementos $1$ y $2$ están solo en $A$; los elementos $4$ y $5$ están solo en $B$. El elemento $3$, que está en ambos, no aparece en la diferencia simétrica.
+Si $A=\{1,2,3\}$ y $B=\{3,4,5\}$, entonces
+$$
+A\triangle B=\{1,2,4,5\}
+$$
 \end{example}
 
-\section{Leyes fundamentales de conjuntos}
+\section{Igualdad de conjuntos y el método del elemento arbitrario}
 
-Hay varias identidades que vale la pena conocer. Las enunciamos como proposiciones y teoremas.
+Una pregunta central es: ¿cuándo dos conjuntos son exactamente iguales. La respuesta es sencilla en palabras, pero importante en consecuencias: dos conjuntos son iguales si tienen los mismos elementos.
+
+\begin{definición}[Igualdad de conjuntos]
+Decimos que $A=B$ si y solo si $A$ y $B$ tienen exactamente los mismos elementos. Equivalentemente,
+$$
+A=B
+\iff
+(A\subseteq B \land B\subseteq A)
+$$
+\end{definición}
+
+\begin{example}
+Los conjuntos $\{1,2,3\}$ y $\{3,1,2\}$ son iguales. El orden no importa en un conjunto.
+
+Los conjuntos $\{1,1,2\}$ y $\{1,2\}$ también son iguales. Las repeticiones no cuentan.
+\end{example}
+
+\begin{remark}
+Esta idea suele llamarse \textbf{extensionalidad}: los conjuntos quedan completamente determinados por sus elementos. En teoría axiomática de conjuntos, aparece como el axioma de extensionalidad.
+\end{remark}
+
+Lo útil de esta definición es que nos da una técnica de demostración inmediata.
+
+Para probar $A\subseteq B$, tomamos un elemento arbitrario $x\in A$ y mostramos que $x\in B$.
+
+Para probar $A=B$, probamos por separado $A\subseteq B$ y $B\subseteq A$.
+
+Este \say{método del elemento arbitrario} es el estándar cuando quieras demostrar identidades de conjuntos sin depender de dibujos.
+
+\section{Leyes básicas de conjuntos y cómo verificarlas}
+
+Las identidades de conjuntos se pueden entender de dos maneras.
+
+Primero, \emph{geométricamente}, con diagramas de Venn, que son excelentes para construir intuición.
+
+Segundo, \emph{lógicamente}, usando pertenencia: para probar que dos conjuntos son iguales, mostramos que para todo $x\in S$, se cumple
+$$
+x\in A \iff x\in B
+$$
+y eso se demuestra manipulando condiciones del tipo \say{$x\in A$ y $x\in B$}.
+
+Con esa idea en mente, enunciamos algunas leyes fundamentales.
 
 \begin{proposición}[Leyes de De Morgan]
-Sean $A$ y $B$ conjuntos con respecto a un universal $S$. Entonces:
+Sean $A$ y $B$ subconjuntos de $S$. Entonces
 \begin{align}
 (A \cup B)^c &= A^c \cap B^c\\
 (A \cap B)^c &= A^c \cup B^c
 \end{align}
 \end{proposición}
 
+\begin{proof}
+Probemos la primera identidad. Sea $x\in S$. Entonces
+\begin{align*}
+x\in (A\cup B)^c
+&\iff x\notin A\cup B\\
+&\iff \neg(x\in A \lor x\in B)\\
+&\iff (x\notin A) \land (x\notin B)\\
+&\iff (x\in A^c) \land (x\in B^c)\\
+&\iff x\in A^c\cap B^c
+\end{align*}
+Como esto vale para todo $x\in S$, concluimos $(A\cup B)^c=A^c\cap B^c$.
+La segunda identidad se prueba de forma análoga.
+\end{proof}
+
 \begin{remark}
-Las leyes de De Morgan nos dicen que \say{el complemento de una unión es la intersección de los complementos}, y viceversa. Tiene una lógica linda si lo pensás en términos de \say{y} y \say{o}.
+El contenido conceptual de De Morgan es el mismo que en lógica: la negación de un \say{o} se transforma en un \say{y}, y viceversa. Por eso las operaciones de conjuntos y los conectivos lógicos \say{se reflejan}.
 \end{remark}
 
-\begin{proposición}[Propiedades de las operaciones]
-Sean $A$, $B$ y $C$ conjuntos. Entonces:
+\begin{proposición}[Propiedades algebraicas de $\cup$ y $\cap$]
+Sean $A$, $B$ y $C$ subconjuntos de $S$. Entonces:
 \begin{enumerate}
-    \item \textbf{Conmutatividad}: $A \cup B = B \cup A$ y $A \cap B = B \cap A$.
-    \item \textbf{Asociatividad}: $(A \cup B) \cup C = A \cup (B \cup C)$ y $(A \cap B) \cap C = A \cap (B \cap C)$.
-    \item \textbf{Distributividad}: $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ y $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$.
-    \item \textbf{Idempotencia}: $A \cup A = A$ y $A \cap A = A$.
-    \item \textbf{Identidad}: $A \cup \emptyset = A$ y $A \cap S = A$ (donde $A\subseteq S$).
+\item \textbf{Conmutatividad} $A\cup B = B\cup A$ y $A\cap B = B\cap A$
+\item \textbf{Asociatividad} $(A\cup B)\cup C = A\cup(B\cup C)$ y $(A\cap B)\cap C = A\cap(B\cap C)$
+\item \textbf{Distributividad} $A\cap(B\cup C) = (A\cap B)\cup(A\cap C)$ y $A\cup(B\cap C) = (A\cup B)\cap(A\cup C)$
+\item \textbf{Idempotencia} $A\cup A = A$ y $A\cap A = A$
+\item \textbf{Neutros} $A\cup\varnothing = A$ y $A\cap S = A$
 \end{enumerate}
 \end{proposición}
 
+\begin{remark}
+Estas propiedades permiten manipular expresiones con conjuntos de manera similar a como manipulamos expresiones algebraicas. La diferencia es que aquí todo se reduce, al final, a proposiciones sobre pertenencia.
+\end{remark}
+
 \begin{example}
-Verifiquemos distributividad con un ejemplo concreto. Sean $A = \{1, 2\}$, $B = \{2, 3\}$ y $C = \{3, 4\}$.
+Verifiquemos distributividad con un ejemplo. Sean $A=\{1,2\}$, $B=\{2,3\}$ y $C=\{3,4\}$.
 
-Lado izquierdo: $A \cap (B \cup C)$.
+Lado izquierdo:
 \begin{align*}
-B \cup C &= \{2, 3, 4\}\\
-A \cap (B \cup C) &= \{1, 2\} \cap \{2, 3, 4\} = \{2\}
+B\cup C &= \{2,3,4\}\\
+A\cap(B\cup C) &= \{1,2\}\cap\{2,3,4\}=\{2\}
 \end{align*}
 
-Lado derecho: $(A \cap B) \cup (A \cap C)$.
+Lado derecho:
 \begin{align*}
-A \cap B &= \{2\}\\
-A \cap C &= \emptyset\\
-(A \cap B) \cup (A \cap C) &= \{2\} \cup \emptyset = \{2\}
+A\cap B &= \{2\}\\
+A\cap C &= \varnothing\\
+(A\cap B)\cup(A\cap C) &= \{2\}\cup\varnothing=\{2\}
 \end{align*}
-
-¡Coinciden!
 \end{example}
 
-\begin{teorema}
-Sea $A$ un conjunto con respecto a un universal $S$. Entonces:
+\begin{teorema}[Tres hechos sobre complementos]
+Sea $A\subseteq S$. Entonces:
 \begin{enumerate}
-    \item $A \cup A^c = S$ (la unión de un conjunto y su complemento es el universal).
-    \item $A \cap A^c = \emptyset$ (la intersección de un conjunto y su complemento es vacía).
-    \item $(A^c)^c = A$ (el complemento del complemento es el original).
+\item $A\cup A^c = S$
+\item $A\cap A^c = \varnothing$
+\item $(A^c)^c = A$
 \end{enumerate}
 \end{teorema}
 
-\section{Igualdad de conjuntos}
+\begin{remark}
+Estos resultados formalizan lo que el dibujo sugiere. En particular, el punto (3) te dice que \say{complementar dos veces} te devuelve el conjunto original, siempre respecto del mismo universo $S$.
+\end{remark}
 
-Una pregunta fundamental: ¿cuándo dos conjuntos son \textit{exactamente iguales}?
+\section{Familias de conjuntos y operaciones indexadas}
 
-\begin{definición}
-Dos conjuntos $A$ y $B$ son \textbf{iguales}, notado $A = B$, si tienen exactamente los mismos elementos. En otras palabras:
-$$A = B \iff A \subseteq B \text{ y } B \subseteq A$$
+Hasta aquí trabajamos con dos o tres conjuntos a la vez. Pero en matemática es muy común trabajar con \emph{familias} de conjuntos, indexadas por algún conjunto $I$.
+
+Pensá en una colección $\{A_i\}_{i\in I}$: para cada índice $i$ en $I$, tenés un conjunto $A_i$.
+
+\begin{definición}[Unión e intersección indexadas]
+Sea $\{A_i\}_{i\in I}$ una familia de subconjuntos de $S$. Definimos:
+$$
+\bigcup_{i\in I} A_i = \{x\in S : \exists i\in I \text{ tal que } x\in A_i\}
+$$
+$$
+\bigcap_{i\in I} A_i = \{x\in S : \forall i\in I,\ x\in A_i\}
+$$
+\end{definición}
+
+\begin{remark}
+Este es un buen lugar para observar la conexión exacta con cuantificadores:
+\begin{itemize}
+\item \say{pertenecer a una unión indexada} equivale a \say{existe un índice para el cual pertenezco}
+\item \say{pertenecer a una intersección indexada} equivale a \say{para todo índice, pertenezco}
+\end{itemize}
+Si internalizás esa traducción, muchas demostraciones con familias se vuelven mecánicas.
+\end{remark}
+
+\begin{example}
+Para cada $n\in\N$, definí el intervalo
+$$
+A_n = \left(-\frac{1}{n},\frac{1}{n}\right)
+$$
+Entonces
+$$
+\bigcap_{n\in\N} A_n = \{0\}
+$$
+porque $0$ pertenece a todos los intervalos, pero cualquier número distinto de cero eventualmente queda afuera cuando $n$ crece.
+\end{example}
+
+\section{Conjunto potencia}
+
+Finalmente, hay un conjunto que aparece en combinatoria, en teoría de la medida, en teoría de probabilidad y en muchas construcciones abstractas: el conjunto de \emph{todos los subconjuntos} de un conjunto dado.
+
+\begin{definición}[Conjunto potencia]
+Sea $A$ un conjunto. El \textbf{conjunto potencia} de $A$, notado $\mathcal P(A)$, es el conjunto de todos los subconjuntos de $A$
+$$
+\mathcal P(A)=\{B : B\subseteq A\}
+$$
 \end{definición}
 
 \begin{example}
-Los conjuntos $\{1, 2, 3\}$ y $\{3, 1, 2\}$ son iguales, aunque los elementos estén en distinto orden. Los conjuntos no tienen un \say{orden} inherente.
-
-También, $\{1, 1, 2\}$ y $\{1, 2\}$ son iguales (los repetidos se cuentan una sola vez).
+Si $A=\{1,2\}$, entonces
+$$
+\mathcal P(A)=\{\varnothing,\{1\},\{2\},\{1,2\}\}
+$$
 \end{example}
 
 \begin{remark}
-Esta definición de igualdad---que dos conjuntos son iguales si y solo si tienen los mismos elementos---es tan importante que a veces se llama el \textbf{axioma de extensionalidad}. Es el fundamento de la teoría de conjuntos.
+Cuando $A$ es finito, el conjunto potencia crece muy rápido. De hecho, si $A$ tiene $n$ elementos, $\mathcal P(A)$ tiene $2^n$ subconjuntos. Más adelante, cuando hablemos de conjuntos finitos, vamos a formalizar y usar esta idea con comodidad.
 \end{remark}
+
+\section{Producto cartesiano y pares ordenados}
+
+\begin{remark}
+Esta sección y la siguiente encajan naturalmente también en el capítulo de conjuntos. Las dejamos acá porque completan la historia conceptual: una relación es un subconjunto de un producto cartesiano.
+\end{remark}
+
+Hasta ahora, nuestros elementos eran \say{objetos sueltos}. Pero muchas veces queremos trabajar con \emph{pares} de elementos, y ahí aparece una diferencia crucial: el orden importa.
+
+El conjunto $\{a,b\}$ no distingue entre \say{primero $a$ y luego $b$} y \say{primero $b$ y luego $a$}. En cambio, el par ordenado $(a,b)$ sí distingue.
+
+\begin{definición}[Producto cartesiano]
+Sean $A$ y $B$ conjuntos. El \textbf{producto cartesiano} $A\times B$ es el conjunto de todos los pares ordenados cuyo primer componente está en $A$ y cuyo segundo componente está en $B$
+\[
+A\times B=\{(a,b): a\in A \land b\in B\}
+\]
+\end{definición}
+
+\begin{example}
+Si $A=\{1,2\}$ y $B=\{a,b\}$, entonces
+\[
+A\times B=\{(1,a),(1,b),(2,a),(2,b)\}
+\]
+En general, $A\times B$ y $B\times A$ no son el mismo conjunto.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+\draw[->] (-0.2,0) -- (3.4,0) node[right] {$x$};
+\draw[->] (0,-0.2) -- (0,2.4) node[above] {$y$};
+
+\foreach \x in {1,2,3} \draw (\x,0.06) -- (\x,-0.06);
+\foreach \y in {1,2} \draw (0.06,\y) -- (-0.06,\y);
+
+\node[below] at (1,0) {$1$};
+\node[below] at (2,0) {$2$};
+\node[below] at (3,0) {$3$};
+
+\node[left] at (0,1) {$1$};
+\node[left] at (0,2) {$2$};
+
+\fill (1,1) circle (2pt);
+\fill (1,2) circle (2pt);
+\fill (2,1) circle (2pt);
+\fill (2,2) circle (2pt);
+\fill (3,1) circle (2pt);
+\fill (3,2) circle (2pt);
+
+\node at (2.2,2.15) {$A\times B$};
+\end{tikzpicture}
+\caption{Una representación de $A\times B$ como puntos en el plano cuando $A=\{1,2,3\}$ y $B=\{1,2\}$.}
+\end{figure}
+
+\section{Relaciones entre conjuntos}
+
+\begin{definición}[Relación]\label{def:relacion}
+Sean $A$ y $B$ dos conjuntos. Un subconjunto $R\subseteq A\times B$ se llama \textbf{relación} de $A$ hacia $B$.
+\end{definición}
+
+Si $R$ es una relación de $X$ a $Y$, sean $x\in X$ e $y\in Y$, solemos escribir $xRy$ para decir $(x,y)\in R$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+\draw (0,0) ellipse (1.3 and 1.0);
+\draw (4,0) ellipse (1.3 and 1.0);
+
+\node at (0,1.25) {$X$};
+\node at (4,1.25) {$Y$};
+
+\node (x1) at (-0.4,0.4) {$x_1$};
+\node (x2) at (0.5,0.0) {$x_2$};
+\node (x3) at (-0.2,-0.5) {$x_3$};
+
+\node (y1) at (3.6,0.5) {$y_1$};
+\node (y2) at (4.5,0.0) {$y_2$};
+\node (y3) at (3.7,-0.5) {$y_3$};
+
+\draw[->,>=Latex] (x1) -- (y2);
+\draw[->,>=Latex] (x2) -- (y1);
+\draw[->,>=Latex] (x2) -- (y3);
+\draw[->,>=Latex] (x3) -- (y2);
+
+\node at (2, -1.25) {Una relación puede asociar un elemento con varios elementos del otro conjunto};
+\end{tikzpicture}
+\caption{Una relación $R\subseteq X\times Y$ como flechas entre dos conjuntos.}
+\end{figure}
+
+\begin{remark}
+Esta definición huele a función, pero todavía no es una función. Una función es una relación que, además, asigna a cada $x\in X$ \emph{exactamente un} $y\in Y$.
+\end{remark}
+
+\begin{example}[Una relación no numérica]
+Sea $X$ el conjunto de estudiantes de un curso y sea $Y$ el conjunto de materias del cuatrimestre.
+Definimos $R\subseteq X\times Y$ por
+\[
+xRy \quad \Longleftrightarrow \quad \text{$x$ está inscripto en la materia $y$}
+\]
+Un mismo estudiante puede estar relacionado con varias materias, y una materia puede estar relacionada con muchos estudiantes.
+\end{example}
+
+\begin{definición}[Dominio]
+Supongamos que $R$ es una relación de $X$ a $Y$. Entonces el \textbf{dominio} de $R$ es el conjunto
+\[
+\operatorname{Dom}(R)=\{x\in X:\exists y\in Y\ ((x,y)\in R)\}
+\]
+\end{definición}
+
+\begin{definición}[Rango]
+Supongamos que $R$ es una relación de $X$ a $Y$. Entonces el \textbf{rango}\footnote{También se lo conoce como \say{imagen}.} de $R$ es el conjunto
+\[
+\operatorname{Ran}(R)=\{y\in Y:\exists x\in X\ ((x,y)\in R)\}
+\]
+\end{definición}
+
+\begin{proposición}
+  Supongamos que $R$ es una relación de $X$ a $Y$, entonces podemos afirmar que
+  \begin{itemize}
+    \item $\operatorname{Dom}(R)\subseteq X$.
+    \item $\operatorname{Ran}(R)\subseteq Y$.
+  \end{itemize}
+\end{proposición}
+
+\begin{remark}
+Cuando trabajamos con relaciones, dominio y rango nos dicen \say{quiénes participan efectivamente}. En ejemplos económicos, esto se traduce en algo muy práctico: quiénes aparecen en el mercado y qué resultados son alcanzables.
+\end{remark}
+
+\begin{definición}[Inversa de una relación]
+  Supongamos que $R$ es una relación de $X$ a $Y$. Entonces la \textbf{inversa} de $R$ es la relación $R^{-1}$ que va de $Y$ a $X$ definida como $$R^{-1} = \{(y,x)\in Y\times X\,|\,(x,y)\in R\}$$
+\end{definición}
+
+\begin{definición}[Composición de relaciones]
+  Supongamos que $R$ es una relación de $X$ a $Y$ y que $S$ es una relación de $Y$ a $W$. Entonces la composición entre $S$ y $R$ es la relación $S\circ R$ que va de $X$ a $W$ definida como $$ S\circ R =\{ (x,w)\in X\times W\,|\,\exists y\in Y\big( (x,y)\in R \land (y,w)\in S \big) \} $$
+\end{definición}

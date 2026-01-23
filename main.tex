@@ -1,33 +1,93 @@
 \documentclass[10pt,oneside]{book}
-\usepackage{newpxtext}
-%\usefonttheme{serif}
-\setlength{\parskip}{0.6em} % o 0.5\baselineskip
-\setlength{\parindent}{0pt} % sin sangría (por si acaso)
 
-%--------------------- Paquetes ----------------------
-\usepackage[utf8]{inputenc}
+%--------------------------------
+% Codificación e idioma
+%--------------------------------
 \usepackage[T1]{fontenc}
-\usepackage[spanish, es-nodecimaldot]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+
+%--------------------------------
+% Tipografías (elegir UN combo coherente)
+%--------------------------------
+\usepackage{newpxtext}
+
+%--------------------------------
+% Maquetación
+%--------------------------------
+\setlength{\parskip}{0.6em}
+\setlength{\parindent}{0pt}
+
 \usepackage{geometry}
 \geometry{a4paper,margin=1in}
 \usepackage{setspace}
-%\onehalfspacing % (opcional)
-\usepackage{amsmath,amssymb,amsthm,mathtools}
+% \onehalfspacing
+
+%--------------------------------
+% Matemática y símbolos
+%--------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+
 \usepackage{bm}
 \usepackage{dsfont}
+
+\usepackage{newpxmath} %Siempre al final
+
+%--------------------------------
+% Listas
+%--------------------------------
 \usepackage{enumitem}
-\usepackage{hyperref}
-\hypersetup{colorlinks=true,linkcolor=blue,citecolor=teal,urlcolor=magenta}
-\usepackage[nameinlink,noabbrev]{cleveref}
-% Theorem boxes with colors and rounded corners
+
+%--------------------------------
+% Gráficos, figuras y TikZ
+%--------------------------------
+\usepackage{graphicx}
+\usepackage{caption}
+
+\usepackage{tikz}
+\usetikzlibrary{calc,decorations.pathreplacing,arrows.meta,positioning,babel,angles,quotes}
+
+%--------------------------------
+% Cajas y teoremas con tcolorbox
+%--------------------------------
 \usepackage[most]{tcolorbox}
 \tcbuselibrary{theorems,skins,breakable}
+
+%--------------------------------
+% Otros paquetes utilitarios
+%--------------------------------
 \usepackage{dirtytalk}
-\usepackage{graphicx}
 \usepackage{animate}
 \usepackage{todonotes}
-\usepackage{tikz}
-\usetikzlibrary{calc,decorations.pathreplacing,arrows.meta, positioning, babel,angles,quotes}
+\usepackage{xparse}
+\usepackage{etoolbox}
+\usepackage{microtype}
+\usepackage{quotchap}
+
+%--------------------------------
+% Hyperref y cleveref (casi al final)
+%--------------------------------
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=teal,
+  urlcolor=magenta
+}
+
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+% Conjunciones de cleveref en español
+\addto\extraspanish{%
+  \renewcommand{\crefpairconjunction}{ y~}%
+  \renewcommand{\crefmiddleconjunction}{, }%
+  \renewcommand{\creflastconjunction}{ y~}%
+}
+
+
 % Nivel extra: "Tema" por encima de \tema
 \newcounter{tema}
 \renewcommand{\thetema}{\Roman{tema}}
@@ -35,86 +95,345 @@
 \newcommand{\tema}[1]{%
   \clearpage
   \refstepcounter{tema}%
-  \addcontentsline{toc}{part}{Tema \thetema\quad #1}%
+  \addcontentsline{toc}{part}{Tomo \thetema\quad #1}%
   \thispagestyle{empty}%
   \vspace*{\fill}
   \begin{center}
-    {\Huge\bfseries Tema \thetema}\\[1ex]
+    {\Huge\bfseries Tomo \thetema}\\[1ex]
     {\Huge\bfseries #1}
   \end{center}
   \vspace*{\fill}
   \clearpage
 }
 
+%------------------------------------------------------------
+% Comando para crear la estructura de demostraciones lógicas
+%------------------------------------------------------------
+\NewDocumentEnvironment{SupObj}{m m}{%
+  \begin{center}
+    \begin{minipage}[t]{0.46\linewidth}
+      \centering\textbf{Supuestos}\par\vspace{0.6em}
+      \raggedright
+      \begin{itemize}[leftmargin=*,nosep]
+        #1
+      \end{itemize}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.46\linewidth}
+      \centering\textbf{Objetivo}\par\vspace{0.6em}
+      \centering
+      #2
+    \end{minipage}
+  \end{center}
+}{}
 
-%--------------------- Entornos de Teoremas ----------------------
-% Objetivo: encabezado "Teorema (1.2): Título" y el cuerpo DEBAJO del encabezado.
-% Estrategia: amsthm para el encabezado + tcolorboxenvironment para el estilo visual.
+%Linea del medio, util para separar
+\newcommand{\midline}[2][0.6]{%
+  \begin{center}
+    \rule{#1\linewidth}{#2}
+  \end{center}
+}
 
-% === Estilos de encabezado (amsthm) ===
-\newtheoremstyle{econthm}% name
-  {6pt}% Space above
-  {6pt}% Space below
-  {\normalfont}% Body font
-  {0pt}% Indent amount
-  {\bfseries}% Head font
-  {}% Head punctuation
-  {\newline}% Space after head  <-- fuerza el cuerpo debajo del título
-  {\thmname{#1} \thmnumber{(#2)}\thmnote{:\hspace{1em} #3}}% Head spec
+%------------------------------------------------------------
+% Paleta armónica (ajustable)
+%------------------------------------------------------------
+\definecolor{DefRed}{HTML}{B23A48}        % cherry/rusty red (visible)
+\definecolor{DefRedBack}{HTML}{FCEBEE}
 
-\newtheoremstyle{econdef}
-  {6pt}{6pt}{\normalfont}{0pt}{\bfseries}{}{\newline}
-  {\thmname{#1} \thmnumber{(#2)}\thmnote{:\hspace{1em} #3}}
+\definecolor{ThmPurple}{HTML}{6D28D9}     % púrpura/violeta profundo
+\definecolor{ThmPurpleBack}{HTML}{F1ECFF}
 
-\newtheoremstyle{econrmk}
-  {6pt}{6pt}{\normalfont}{0pt}{\itshape}{}{\newline}
-  {\thmname{#1} \thmnumber{(#2)}\thmnote{:\hspace{1em} #3}}
+\definecolor{Navy}{HTML}{0B2A5B}          % navy oscuro
+\definecolor{NavyBack}{HTML}{FFFFFF}      % sin relleno real -> blanco
 
-% === Numeración independiente por tipo y reinicio por capítulo ===
-\theoremstyle{econthm}
-\newtheorem{teorema}{Teorema}[chapter]
-\newtheorem{proposición}{Proposición}[chapter]
-\newtheorem{corollary}{Corolario}[chapter]
-\newtheorem{axiom}{Axioma}[chapter]
-\newtheorem{lema}{Lema}[chapter]
+\definecolor{PropTeal}{HTML}{0F766E}      % teal profundo (prioritario para proposición)
+\definecolor{PropTealBack}{HTML}{E9FBF9}
 
-\theoremstyle{econdef}
-\newtheorem{definición}{Definición}[chapter]
+\definecolor{AxiomBronze}{HTML}{9A5B13}   % óxido/bronce (nuevo, no choca)
+\definecolor{AxiomBronzeBack}{HTML}{FFF2E3}
 
-\theoremstyle{econrmk}
-\newtheorem{remark}{Observación}[chapter]
-\newtheorem{example}{Ejemplo}[chapter]
+\definecolor{CorGold}{HTML}{B58900}       % dorado/mostaza (armónico)
+\definecolor{CorGoldBack}{HTML}{FFF7DD}
 
-% === Cajas de color y esquinas redondeadas (tcolorbox) ===
-% Envuelve cada entorno (título + cuerpo) en una tcolorbox con tus colores/estilo.
-\tcolorboxenvironment{teorema}{enhanced, breakable,
-  colback=violet!5, colframe=violet!70!black, boxrule=0.8pt, arc=2mm,
-  left=1em, right=1em, top=1em, bottom=1em}
-\tcolorboxenvironment{definición}{enhanced, breakable,
-  colback=blue!5, colframe=blue!70!black, boxrule=0.8pt, arc=2mm,
-  left=1em, right=1em, top=1em, bottom=1em}
-\tcolorboxenvironment{corollary}{enhanced, breakable,
-  colback=yellow!10, colframe=yellow!50!black, boxrule=0.8pt, arc=2mm,
-  left=1em, right=1em, top=1em, bottom=1em}
-\tcolorboxenvironment{proposición}{enhanced, breakable,
-  colback=yellow!10, colframe=yellow!50!black, boxrule=0.8pt, arc=2mm,
-  left=1em, right=1em, top=1em, bottom=1em}
-\tcolorboxenvironment{axiom}{enhanced, breakable,
-  colback=red!5, colframe=red!70!black, boxrule=0.8pt, arc=2mm,
-  left=1em, right=1em, top=1em, bottom=1em}
-  \tcolorboxenvironment{lema}{enhanced, breakable,
-  colback=green!5, colframe=green!70!black, boxrule=0.8pt, arc=2mm,
-  left=1em, right=1em, top=1em, bottom=1em}
-\tcolorboxenvironment{example}{enhanced, breakable,
-  colback=gray!10, colframe=gray!60!black, boxrule=0.8pt, arc=2mm,
-  left=1em, right=1em, top=1em, bottom=1em}
-\tcolorboxenvironment{remark}{enhanced, breakable,
-  colback=gray!10, colframe=gray!60!black, boxrule=0.8pt, arc=2mm,
-  left=1em, right=1em, top=1em, bottom=1em}
+\definecolor{LemmaGreen}{HTML}{15803D}    % verde profundo
+\definecolor{LemmaGreenBack}{HTML}{EAF7EE}
 
-% (Opcional) Separación vertical extra antes/después de cada caja:
-% añade before skip / after skip si querés más aire alrededor:
-% \tcolorboxenvironment{theorem}{..., before skip=6pt, after skip=6pt}
+\definecolor{RemarkGray}{HTML}{4B5563}    % gris sobrio
+\definecolor{RemarkGrayBack}{HTML}{F3F4F6}
+
+%------------------------------------------------------------
+% Estilo base de cajas
+%------------------------------------------------------------
+\tcbset{
+  econbox/.style={
+    enhanced,
+    breakable,
+    arc=2.6mm,
+    boxrule=0.95pt,
+    left=1em, right=1em, top=1.25em, bottom=1em,
+    before skip=10pt, after skip=10pt,
+    % Importante para que el "parskip global" no destruya el ritmo dentro de cajas
+    before upper={\setlength{\parskip}{0.40em}},
+  },
+  boxtitle/.style={
+    boxed title style={
+      colback=white,
+      boxrule=0.95pt,
+      arc=2.0mm,
+      left=4mm, right=4mm, top=1.2mm, bottom=1.2mm
+    },
+    fonttitle=\bfseries\large,
+  }
+}
+
+%------------------------------------------------------------
+% Contadores (independientes por tipo, reinician por capítulo)
+%------------------------------------------------------------
+\newcounter{definicion}[chapter]
+\renewcommand{\thedefinicion}{\thechapter.\arabic{definicion}}
+
+\newcounter{teorema}[chapter]
+\renewcommand{\theteorema}{\thechapter.\arabic{teorema}}
+
+\newcounter{proposicion}[chapter]
+\renewcommand{\theproposicion}{\thechapter.\arabic{proposicion}}
+
+\newcounter{corollary}[chapter]
+\renewcommand{\thecorollary}{\thechapter.\arabic{corollary}}
+
+\newcounter{axiom}[chapter]
+\renewcommand{\theaxiom}{\thechapter.\arabic{axiom}}
+
+\newcounter{lema}[chapter]
+\renewcommand{\thelema}{\thechapter.\arabic{lema}}
+
+\newcounter{example}[chapter]
+\renewcommand{\theexample}{\thechapter.\arabic{example}}
+
+\newcounter{remark}[chapter]
+\renewcommand{\theremark}{\thechapter.\arabic{remark}}
+
+%------------------------------------------------------------
+% Cleveref (nombres de referencia)
+%------------------------------------------------------------
+\crefname{definicion}{definición}{definiciones}
+\Crefname{definicion}{Definición}{Definiciones}
+
+\crefname{teorema}{teorema}{teoremas}
+\Crefname{teorema}{Teorema}{Teoremas}
+
+\crefname{proposicion}{proposición}{proposiciones}
+\Crefname{proposicion}{Proposición}{Proposiciones}
+
+\crefname{corollary}{corolario}{corolarios}
+\Crefname{corollary}{Corolario}{Corolarios}
+
+\crefname{axiom}{axioma}{axiomas}
+\Crefname{axiom}{Axioma}{Axiomas}
+
+\crefname{lema}{lema}{lemas}
+\Crefname{lema}{Lema}{Lemas}
+
+\crefname{example}{ejemplo}{ejemplos}
+\Crefname{example}{Ejemplo}{Ejemplos}
+
+\crefname{remark}{observación}{observaciones}
+\Crefname{remark}{Observación}{Observaciones}
+
+%------------------------------------------------------------
+% DEFINICIÓN: título arriba-centro, superpuesto al borde superior
+%------------------------------------------------------------
+\NewDocumentEnvironment{definicion}{O{}}
+{
+  \refstepcounter{definicion}
+  \begin{tcolorbox}[
+    econbox,
+    colframe=DefRed, colback=DefRedBack,
+    title={\strut Definición~\thedefinicion\ifstrempty{#1}{}{:\ #1}},
+    attach boxed title to top center={yshift=-2.2mm},
+    boxtitle,
+    boxed title style={colframe=DefRed},
+    coltitle=DefRed,
+  ]
+}
+{\end{tcolorbox}}
+
+% Alias con tilde (para no romper tu documento)
+\NewDocumentEnvironment{definición}{O{}}
+{\begin{definicion}[#1]}
+{\end{definicion}}
+
+%------------------------------------------------------------
+% TEOREMA: título arriba-izquierda, superpuesto al borde superior
+%------------------------------------------------------------
+\NewDocumentEnvironment{teorema}{O{}}
+{
+  \refstepcounter{teorema}
+  \begin{tcolorbox}[
+    econbox,
+    colframe=ThmPurple, colback=ThmPurpleBack,
+    title={\strut Teorema~\theteorema\ifstrempty{#1}{}{:\ #1}},
+    attach boxed title to top left={xshift=1em,yshift=-2.2mm},
+    boxtitle,
+    boxed title style={colframe=ThmPurple},
+    coltitle=ThmPurple,
+  ]
+}
+{\end{tcolorbox}}
+
+%------------------------------------------------------------
+% DEMOSTRACIÓN: título grande encuadrado (negro), barra izquierda negra gruesa,
+%               y QED negro relleno
+%------------------------------------------------------------
+\renewcommand{\qedsymbol}{\rule{1.35ex}{1.35ex}} % cuadrado negro relleno
+
+\renewcommand{\proofname}{Demostración}
+
+\RenewDocumentEnvironment{proof}{O{\proofname}}
+{
+  \par\pushQED{\qed}%
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=white,
+    boxrule=0pt,
+    frame hidden,
+    borderline west={3.0pt}{0pt}{black},
+    left=1.1em, right=1em, top=1.3em, bottom=1em,
+    before skip=10pt, after skip=10pt,
+    before upper={\setlength{\parskip}{0.40em}},
+    title={\strut #1},
+    attach boxed title to top left={xshift=0mm,yshift=-2.2mm},
+    boxed title style={
+      colback=white,
+      colframe=black,
+      boxrule=1.25pt,
+      arc=2.0mm,
+      left=4mm, right=4mm, top=1.2mm, bottom=1.2mm
+    },
+    fonttitle=\bfseries,%\Large,
+    coltitle=black
+  ]
+  \ignorespaces
+}
+{ \par
+  \popQED
+  \end{tcolorbox}
+  \par
+}
+
+%------------------------------------------------------------
+% EJEMPLO: sin relleno, borde navy grueso y redondeado, título arriba-centro
+%------------------------------------------------------------
+\NewDocumentEnvironment{example}{O{}}
+{
+  \refstepcounter{example}
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=NavyBack,
+    colframe=Navy,
+    boxrule=1.35pt,
+    arc=3.4mm,
+    left=1em, right=1em, top=1.25em, bottom=1em,
+    before skip=10pt, after skip=10pt,
+    before upper={\setlength{\parskip}{0.40em}},
+    title={\strut Ejemplo~\theexample\ifstrempty{#1}{}{:\ #1}},
+    attach boxed title to top center={yshift=-2.2mm},
+    boxed title style={
+      colback=white,
+      colframe=Navy,
+      boxrule=1.35pt,
+      arc=2.6mm,
+      left=4mm, right=4mm, top=1.2mm, bottom=1.2mm
+    },
+    fonttitle=\bfseries\large,
+    coltitle=Navy,
+  ]
+}
+{\end{tcolorbox}}
+
+%------------------------------------------------------------
+% RESTO (paleta armónica; proposición prioritaria)
+%------------------------------------------------------------
+\NewDocumentEnvironment{proposicion}{O{}}
+{
+  \refstepcounter{proposicion}
+  \begin{tcolorbox}[
+    econbox,
+    colframe=PropTeal, colback=PropTealBack,
+    title={\strut Proposición~\theproposicion\ifstrempty{#1}{}{:\ #1}},
+    attach boxed title to top left={xshift=1em,yshift=-2.2mm},
+    boxtitle,
+    boxed title style={colframe=PropTeal},
+    coltitle=PropTeal,
+  ]
+}
+{\end{tcolorbox}}
+\NewDocumentEnvironment{proposición}{O{}}
+{\begin{proposicion}[#1]}
+{\end{proposicion}}
+
+\NewDocumentEnvironment{corollary}{O{}}
+{
+  \refstepcounter{corollary}
+  \begin{tcolorbox}[
+    econbox,
+    colframe=CorGold, colback=CorGoldBack,
+    title={\strut Corolario~\thecorollary\ifstrempty{#1}{}{:\ #1}},
+    attach boxed title to top left={xshift=1em,yshift=-2.2mm},
+    boxtitle,
+    boxed title style={colframe=CorGold},
+    coltitle=CorGold,
+  ]
+}
+{\end{tcolorbox}}
+
+\NewDocumentEnvironment{axiom}{O{}}
+{
+  \refstepcounter{axiom}
+  \begin{tcolorbox}[
+    econbox,
+    colframe=AxiomBronze, colback=AxiomBronzeBack,
+    title={\strut Axioma~\theaxiom\ifstrempty{#1}{}{:\ #1}},
+    attach boxed title to top left={xshift=1em,yshift=-2.2mm},
+    boxtitle,
+    boxed title style={colframe=AxiomBronze},
+    coltitle=AxiomBronze,
+  ]
+}
+{\end{tcolorbox}}
+
+\NewDocumentEnvironment{lema}{O{}}
+{
+  \refstepcounter{lema}
+  \begin{tcolorbox}[
+    econbox,
+    colframe=LemmaGreen, colback=LemmaGreenBack,
+    title={\strut Lema~\thelema\ifstrempty{#1}{}{:\ #1}},
+    attach boxed title to top left={xshift=1em,yshift=-2.2mm},
+    boxtitle,
+    boxed title style={colframe=LemmaGreen},
+    coltitle=LemmaGreen,
+  ]
+}
+{\end{tcolorbox}}
+
+\NewDocumentEnvironment{remark}{O{}}
+{
+  \refstepcounter{remark}
+  \begin{tcolorbox}[
+    econbox,
+    colframe=RemarkGray, colback=RemarkGrayBack,
+    title={\strut Observación~\theremark\ifstrempty{#1}{}{:\ #1}},
+    attach boxed title to top left={xshift=1em,yshift=-2.2mm},
+    boxtitle,
+    boxed title style={colframe=RemarkGray},
+    coltitle=RemarkGray,
+  ]
+}
+{\end{tcolorbox}}
+
 
 
 
@@ -144,15 +463,17 @@
 \begin{document}
 
 \frontmatter
-\title{Resumen de la Matemática Champagne}
+\title{Matemática para sobrevivir a la MAECO}
 \author{Federico Bohl}
+\date{}
 \maketitle
 \tableofcontents
 
 \mainmatter
-%=================================================================
-% PARTE I — FUNDAMENTOS
-%=================================================================
+
+%=========================================================
+% REGLAS DE ESCRITURA SEGÚN NIVEL
+%=========================================================
 \section*{Convención de niveles de profundidad}
 
 Este apunte está estructurado según tres niveles de profundidad, que determinan
@@ -186,7 +507,7 @@ En el texto hay algunas animaciones que solamente se pueden ver si el archivo se
 
 \tema{Fundamentos de la Matemática}
 
-\part{Notación y técnicas de demostración \hfill \textnormal{[Nivel B]}}
+\part{Conjuntos, lógica y técnicas de demostración}
 Para arrancar de hablar de cosas que pueden ser muy oscuras, debemos ver la luz de la base de la matemática. Por suerte, la matemática no se basa en formulas mágicas, sino en una especie de edificio que se va construyendo mediante definiciones y teoremas. Estos teoremas no nos interesan per se, sino como un resultado lógico obtenido mediante el estudio de los axiomas y definiciones previas. Por eso, en este capítulo vamos a ver como se arma este edificio, que es lo que nos permite construirlo y como podemos demostrar cosas nuevas a partir de lo que ya sabemos. Nuestras vigas y ladrillos de nuestro edificio son estos teoremas y definiciones, y la lógica es el cemento que nos permite unirlos mediante demostraciones.
 Antes de arrancar con las definiciones y teoremas, vamos a estudiar este elemento unificador y que mantiene firme nuestro edificio: la lógica matemática.
 
@@ -195,20 +516,22 @@ Este cápitulo tiene la siguiente estructura. Primero vamos a estudiar que es un
 El texto está basado en 
 \begin{itemize}
   \item \textbf{Libro}: \say{How to prove it} de Daniel J. Velleman.
+  \item \textbf{Introduction to lattices and order} de B.A. Davey y H.A. Priestley
 \end{itemize}
 
 \input{TEMA 1 - Fundamentos/Notacion y demostracion/Conjuntos.tex}
-\input{TEMA 1 - Fundamentos/Notacion y demostracion/Logica.tex}
+\input{TEMA 1 - Fundamentos/Notacion y demostracion/Funciones.tex}\input{TEMA 1 - Fundamentos/Notacion y demostracion/Logica.tex}
 \input{TEMA 1 - Fundamentos/Notacion y demostracion/Demostracion.tex}
+\input{TEMA 1 - Fundamentos/Notacion y demostracion/Induccion.tex}
 \input{TEMA 1 - Fundamentos/Notacion y demostracion/Relaciones.tex}
 
 %=========================================================
 % PARTE I — ÁLGEBRA LINEAL Y CÁLCULO MATRICIAL
 %=========================================================
 
-\part{Álgebra lineal y cálculo matricial}
+\part{Álgebra lineal}
 
-Para que vamos a querer esto es simple: en muchos problemas que queremos resolver tenemos un sistema de ecuaciones lineal (o que mediante técnicas propias del cálculo vamos a linealizar). Para eso entonces no tiene sentido querer resolverlo si no entendemos que es lo que tenemos enfrente y que propiedades tiene. Para esto primero introduciremos que es una matriz (no se puede armar una casa sin ladrillos), luego presentaremos los sistemas lineales (por eso el capítulo se llama álgebra lineal) y lo que queda del capítulo será entender a este sistema lineal y sus propiedades y curiosidades.
+¿Para qué vamos a querer esto? La respuesta es simple: en muchos problemas que queremos resolver tenemos un sistema de ecuaciones lineal (o que mediante técnicas propias del cálculo vamos a linealizar). Para eso entonces no tiene sentido querer resolverlo si no entendemos que es lo que tenemos enfrente y que propiedades tiene. Para esto primero introduciremos que es una matriz (no se puede armar una casa sin ladrillos), luego presentaremos los sistemas lineales (por eso el capítulo se llama álgebra lineal) y lo que queda del capítulo será entender a este sistema lineal y sus propiedades y curiosidades.
 
 El texto está basado en los siguientes materiales
 \begin{itemize}
@@ -217,35 +540,35 @@ El texto está basado en los siguientes materiales
   \item \textbf{videos}: \url{https://www.3blue1brown.com/topics/linear-algebra}.
 \end{itemize}
 
-\chapter{Espacios vectoriales, bases y dimensión \hfill \textnormal{[Nivel B]}}
+\chapter{Espacios vectoriales, bases y dimensión \hfill \textnormal{[Nivel B]}\hspace{1em}}
 \input{TEMA 1 - Fundamentos/Algebra lineal/espacios vectoriales.tex}
 
-\chapter{Transformaciones lineales y matrices \hfill \textnormal{[Nivel A]}}
+\chapter{Transformaciones lineales y matrices \hfill \textnormal{[Nivel A]}\hspace{1em}}
 \input{TEMA 1 - Fundamentos/Algebra lineal/Transformaciones lineales y matrices.tex}
 
-\chapter{Matrices \hfill \textnormal{[Nivel A]}}
+\chapter{Matrices \hfill \textnormal{[Nivel A]}\hspace{1em}}
 \input{TEMA 1 - Fundamentos/Algebra lineal/matrices.tex}
 
-\chapter{Sistemas Lineales \hfill \textnormal{[Nivel A]}}
+\chapter{Sistemas Lineales \hfill \textnormal{[Nivel A]}\hspace{1em}}
 \input{TEMA 1 - Fundamentos/Algebra lineal/Sistemas Lineales.tex}
 
 \chapter{Autovalores, autovectores, diagonalización y formas cuadráticas 
-\hfill \textnormal{[Nivel A]}}
+\hfill \textnormal{[Nivel A]}\hspace{1em}}
 \input{TEMA 1 - Fundamentos/Algebra lineal/Autovalores I.tex}
 
-\chapter{Normas, productos internos y ortogonalidad \hfill \textnormal{[Nivel B]}}
+\chapter{Normas, productos internos y ortogonalidad \hfill \textnormal{[Nivel B]}\hspace{1em}}
 \input{TEMA 1 - Fundamentos/Algebra lineal/Ortogonalidad I.tex}
 
 %%%%%%%%%%%%%%    Capítulos opcionales avanzados pendientes    %%%%%%%%%%%%%%
 \chapter{Tópicos avanzados de álgebra lineal: Operadores sobre productos internos
-\hfill \textnormal{[Nivel C]}}
+\hfill \textnormal{[Nivel C]}\hspace{1em}}
 Ver Axler.
 \section{Operadores autoadjuntos y normales}
 \section{Teorema espectral}
 \section{Descomposición en valores singulares (SVD)}
 
 \chapter{Tópicos avanzados de álgebra lineal: Álgebra multilineal
-\hfill \textnormal{[Nivel C]}}
+\hfill \textnormal{[Nivel C]}\hspace{1em}}
 Ver Axler
 Tiene mucho dentro lo que es tensores que usa mucho en machine learning.
 
@@ -288,29 +611,6 @@ Ver cap 3.5 de Strange
 
 \section{Lagrangiano, dualidad débil/fuerte y brecha dual 
 \hfill \textnormal{[Nivel B]}}
-
-%=========================================================
-% REGLAS DE ESCRITURA SEGÚN NIVEL
-%=========================================================
-
-\section*{Reglas de escritura}
-
-\begin{itemize}
-  \item Las secciones de \textbf{Nivel A} deben incluir:
-  definiciones formales, resultados centrales, intuición,
-  interpretación económica, ejemplos trabajados y comentarios técnicos.
-  
-  \item Las secciones de \textbf{Nivel B} incluyen definiciones esenciales,
-  enunciados importantes sin pruebas completas, intuición y referencias
-  a secciones de Nivel A.
-  
-  \item Las secciones de \textbf{Nivel C} funcionan como apéndices técnicos:
-  listas de identidades, notación y resultados de consulta, sin desarrollo narrativo.
-\end{itemize}
-
-Cada concepto debe tener un único ``hogar principal'' en el apunte.
-Las apariciones en otros capítulos deben realizarse mediante referencias cruzadas,
-evitando duplicación de definiciones o demostraciones.
 
 %=================================================================
 % PARTE II — PROBABILIDAD Y ESTADÍSTICA
@@ -431,21 +731,9 @@ evitando duplicación de definiciones o demostraciones.
 %=================================================================
 \appendix
 
-\chapter{Identidades y derivadas matriciales}
-\section{Tabla de identidades (tr, vec, Kronecker)}
-\section{Derivadas comunes y reglas útiles}
-
-\chapter{Desigualdades y herramientas}
-\section{Markov, Chebyshev, Jensen, Hölder, C–S}
-\section{Otras herramientas de análisis}
-
 \chapter{Distribuciones y resultados asintóticos}
 \section{Tabla de distribuciones}
 \section{LLN/CLT y resultados útiles}
-
-\chapter{Notación y reproducibilidad}
-\section{Convenciones de notación}
-\section{Snippets de \LaTeX, Matlab y Python}
 
 %--------------------------- Bibliografía ------------------------
 % \backmatter

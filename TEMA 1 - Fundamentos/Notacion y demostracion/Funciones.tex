@@ -1,0 +1,349 @@
+\chapter{Funciones  \hfill \textnormal{[Nivel A]}\hspace{1em}}
+
+Este capítulo está pensado como una base formal de un objeto que ya conocemos de manera intuitiva: las funciones. La idea no es redescubrir la pólvora, sino ponerle nombres precisos a cosas que usamos todo el tiempo, y dejar instaladas tres preguntas que nos van a acompañar siempre.
+
+Primero, cuando escribimos $f:A\to B$, ¿qué significa exactamente \say{mandar} elementos de $A$ a $B$.
+Segundo, ¿cuándo podemos \emph{recuperar} el input a partir del output, es decir, cuándo existe una inversa como función.
+Tercero, ¿qué diferencia hay entre el conjunto $B$ (el codominio) y el conjunto de valores que efectivamente aparecen como $f(a)$ (la imagen o rango).
+
+En el capítulo anterior definimos \emph{dominio}, \emph{rango} (imagen), \emph{inversa} y \emph{composición} para relaciones. Como una función es un caso particular de relación, vamos a reutilizar esa notación sin volver a definirla.
+
+\begin{definición}[Función]\label{def:funcion}
+Sea $f\subseteq A\times B$ una relación de $A$ a $B$. Decimos que $f$ es una \textbf{función} de $A$ a $B$ si para cada $a\in A$ existe un único $b\in B$ tal que $(a,b)\in f$.
+
+Para indicar que $f$ es una función de $A$ a $B$, escribimos $f:A\to B$.
+\end{definición}
+
+La unicidad del elemento $b$ es la razón por la cual una función \emph{actúa} como una regla. Dado $a\in A$, hay un solo valor de $B$ que corresponde, y por eso podemos escribirlo como
+\[
+b=f(a)
+\]
+
+Por otro lado, al ser $f$ una relación definida para todos los valores $a\in A$, podemos afirmar que $$\operatorname{Dom}(f)=A$$
+Sin embargo, no necesariamente $\operatorname{Ran}(f)=B$. A veces vamos a escuchar que bajo la función $f:A\to B$ se llama a $B$ como el \say{codominio}.
+
+\begin{remark}
+En esta definición conviven dos miradas útiles.
+Por un lado, una función es un subconjunto $f\subseteq A\times B$.
+Por otro lado, una función es una regla que asigna a cada $a\in A$ un único $f(a)\in B$.
+Ambas miradas dicen lo mismo, pero cada una resulta más cómoda en momentos distintos.
+\end{remark}
+
+\begin{remark}
+Como vimos antes, el \emph{dominio} de $f$ es $A$ y el \emph{rango} (o \emph{imagen}) $\operatorname{Ran}(f)$ es el conjunto de valores de $B$ que efectivamente se alcanzan con la función.
+En particular, siempre se cumple
+\[
+\operatorname{Ran}(f)\subseteq B
+\]
+La sobreyectividad es exactamente el caso en que esa inclusión es una igualdad.
+\end{remark}
+
+\section{Inyectividad y sobreyectividad}
+
+Las dos propiedades más importantes para entender una función son:
+(i) si dos inputs distintos pueden terminar dando el mismo output, y
+(ii) si todos los elementos del codominio aparecen como output de algún input.
+
+\begin{definición}[Inyectividad]\label{def:inyectiva}
+Sea la función $f:A\to B$. Decimos que $f$ es \textbf{inyectiva} si no existen $a_1,a_2\in A$ distintos tales que $f(a_1)=f(a_2)$, es decir si
+\[
+\neg\Big(\exists a_1\in A\,\exists a_2\in A\Big)\ \Big(f(a_1)=f(a_2)\land a_1\ne a_2\Big)
+\]
+\end{definición}
+
+\begin{remark}
+A veces, en vez de decir que $f$ es inyectiva, se dice que es una función \say{uno a uno}.
+La traducción conceptual es directa: inputs distintos producen outputs distintos.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+\draw (0,0) ellipse (1.2 and 1.0);
+\draw (4,0) ellipse (1.2 and 1.0);
+\node at (0,1.25) {$A$};
+\node at (4,1.25) {$B$};
+
+\node (a1) at (-0.3,0.6) {$a_1$};
+\node (a2) at (0.4,0.0) {$a_2$};
+\node (a3) at (-0.2,-0.6) {$a_3$};
+
+\node (b1) at (3.7,0.6) {$b_1$};
+\node (b2) at (4.3,0.0) {$b_2$};
+\node (b3) at (3.7,-0.6) {$b_3$};
+
+\draw[->,>=Latex] (a1) -- (b1);
+\draw[->,>=Latex] (a2) -- (b2);
+\draw[->,>=Latex] (a3) -- (b3);
+
+\node at (2,-1.35) {\textbf{Inyectiva}};
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+\draw (0,0) ellipse (1.2 and 1.0);
+\draw (4,0) ellipse (1.2 and 1.0);
+\node at (0,1.25) {$A$};
+\node at (4,1.25) {$B$};
+
+\node (a1) at (-0.3,0.6) {$a_1$};
+\node (a2) at (0.4,0.0) {$a_2$};
+\node (a3) at (-0.2,-0.6) {$a_3$};
+
+\node (b1) at (3.7,0.6) {$b_1$};
+\node (b2) at (4.3,0.0) {$b_2$};
+\node (b3) at (3.7,-0.6) {$b_3$};
+
+\draw[->,>=Latex] (a1) -- (b2);
+\draw[->,>=Latex] (a2) -- (b2);
+\draw[->,>=Latex] (a3) -- (b3);
+
+\node at (2,-1.35) {\textbf{No inyectiva}};
+\end{tikzpicture}
+\end{minipage}
+
+\caption{En una función inyectiva, dos elementos distintos de $A$ no pueden apuntar al mismo elemento de $B$.}
+\end{figure}
+
+\begin{definición}[Sobreyectividad]\label{def:sobreyectiva}
+Sea la función $f:A\to B$. Decimos que $f$ es \textbf{sobreyectiva} si todo elemento de $B$ aparece como valor de la función, es decir si
+\[
+\forall b\in B\,\exists a\in A\ \big(f(a)=b\big)
+\]
+\end{definición}
+
+\begin{remark}
+La frase en inglés \say{$f$ maps onto $B$} significa exactamente que $f$ es sobreyectiva, o de manera equivalente, que \emph{la imagen de $f$ es todo $B$}.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+\draw (0,0) ellipse (1.2 and 1.0);
+\draw (4,0) ellipse (1.2 and 1.0);
+\node at (0,1.25) {$A$};
+\node at (4,1.25) {$B$};
+
+\node (a1) at (-0.3,0.6) {$a_1$};
+\node (a2) at (0.4,0.0) {$a_2$};
+\node (a3) at (-0.2,-0.6) {$a_3$};
+\node (a4) at (0.6,-0.4) {$a_4$};
+
+\node (b1) at (3.7,0.6) {$b_1$};
+\node (b2) at (4.3,0.1) {$b_2$};
+\node (b3) at (3.9,-0.4) {$b_3$};
+
+\draw[->,>=Latex] (a1) -- (b1);
+\draw[->,>=Latex] (a2) -- (b2);
+\draw[->,>=Latex] (a3) -- (b3);
+\draw[->,>=Latex] (a4) -- (b2);
+
+\node at (2,-1.35) {\textbf{Sobreyectiva}};
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\centering
+\begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+\draw (0,0) ellipse (1.2 and 1.0);
+\draw (4,0) ellipse (1.2 and 1.0);
+\node at (0,1.25) {$A$};
+\node at (4,1.25) {$B$};
+
+\node (a1) at (-0.3,0.6) {$a_1$};
+\node (a2) at (0.4,0.0) {$a_2$};
+\node (a3) at (-0.2,-0.6) {$a_3$};
+
+\node (b1) at (3.7,0.6) {$b_1$};
+\node (b2) at (4.3,0.0) {$b_2$};
+\node (b3) at (3.7,-0.6) {$b_3$};
+
+\draw[->,>=Latex] (a1) -- (b1);
+\draw[->,>=Latex] (a2) -- (b1);
+\draw[->,>=Latex] (a3) -- (b2);
+
+\node at (2,-1.35) {\textbf{No sobreyectiva}};
+\end{tikzpicture}
+\end{minipage}
+
+\caption{En una función sobreyectiva, ningún elemento del codominio $B$ queda “sin recibir flechas“.}
+\end{figure}
+
+\begin{example}[Cuatro ejemplos básicos]
+En conjuntos finitos podemos ver las propiedades en forma de flechas.
+
+\midline{0.4pt}
+
+\begin{itemize}
+    \item \textbf{Inyectiva pero no sobreyectiva.} Sea $A=\{1,2,3\}$ y $B=\{a,b,c,d\}$. Definimos
+    \[
+    f(1)=a,\quad f(2)=b,\quad f(3)=c
+    \]
+    Es inyectiva porque valores distintos de $A$ van a valores distintos de $B$, pero no es sobreyectiva porque $d$ no es imagen de ningún elemento.
+
+    \item \textbf{Sobreyectiva pero no inyectiva.} Sea $A=\{1,2,3,4\}$ y $B=\{a,b,c\}$. Definimos
+    \[
+    f(1)=a,\quad f(2)=a,\quad f(3)=b,\quad f(4)=c
+    \]
+    Es sobreyectiva porque $a,b,c$ aparecen como valores, pero no es inyectiva porque $1\ne 2$ y sin embargo $f(1)=f(2)$.
+
+    \item \textbf{Inyectiva y sobreyectiva.} Sea $A=\{1,2,3\}$ y $B=\{a,b,c\}$. Definimos
+    \[
+    f(1)=a,\quad f(2)=b,\quad f(3)=c
+    \]
+    Es inyectiva y sobreyectiva al mismo tiempo.
+
+    \item \textbf{Ni inyectiva ni sobreyectiva.} Sea $A=\{1,2,3\}$ y $B=\{a,b,c\}$. Definimos
+    \[
+    f(1)=a,\quad f(2)=a,\quad f(3)=b
+    \]
+    No es inyectiva porque $f(1)=f(2)$ con $1\ne 2$, y no es sobreyectiva porque $c$ no aparece como valor.
+\end{itemize}
+\end{example}
+
+El siguiente teorema resume dos equivalencias que vamos a usar constantemente. La primera es una reformulación más amigable de la inyectividad. La segunda conecta la sobreyectividad con la imagen de la función.
+
+\begin{teorema}\label{thm:caracterizaciones_iny_sob}
+Sea la función $f:A\to B$. Entonces:
+\begin{enumerate}
+    \item $f$ es inyectiva si y solo si
+    \[
+    \forall a_1\in A\,\forall a_2\in A\ \big(f(a_1)=f(a_2)\implies a_1=a_2\big)
+    \]
+    \item $f$ es sobreyectiva si y solo si $\operatorname{Ran}(f)=B$
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+\textbf{(1)} Supongamos primero que $f$ es inyectiva. Sean $a_1,a_2\in A$ tales que $f(a_1)=f(a_2)$.
+Si ocurriera que $a_1\ne a_2$, tendríamos dos elementos distintos con la misma imagen, lo cual contradice la inyectividad.
+Luego necesariamente $a_1=a_2$.
+
+Recíprocamente, supongamos que se cumple
+\[
+\forall a_1\in A\,\forall a_2\in A\ \big(f(a_1)=f(a_2)\implies a_1=a_2\big)
+\]
+Si $f$ no fuese inyectiva, existirían $a_1\ne a_2$ tales que $f(a_1)=f(a_2)$.
+Aplicando la implicación anterior obtendríamos $a_1=a_2$, contradicción.
+Por lo tanto $f$ es inyectiva.
+
+\smallskip
+\textbf{(2)} Supongamos que $f$ es sobreyectiva. Tomemos $b\in B$.
+Por sobreyectividad, existe $a\in A$ tal que $f(a)=b$.
+Esto significa que $b\in\operatorname{Ran}(f)$.
+Como $b$ fue arbitrario, se cumple $B\subseteq \operatorname{Ran}(f)$.
+La inclusión opuesta $\operatorname{Ran}(f)\subseteq B$ siempre vale por definición de rango.
+Luego $\operatorname{Ran}(f)=B$.
+
+Recíprocamente, si $\operatorname{Ran}(f)=B$, entonces para todo $b\in B$ se cumple $b\in \operatorname{Ran}(f)$.
+Por definición de rango, esto implica que existe $a\in A$ tal que $f(a)=b$.
+Por lo tanto $f$ es sobreyectiva.
+\end{proof}
+
+\begin{definición}[Biyectividad]\label{def:biyectiva}
+Sea una función $f:A\to B$. Decimos que $f$ es \textbf{biyectiva} si es inyectiva y sobreyectiva.
+\end{definición}
+
+\section{Función inversa}
+
+En el capítulo anterior definimos la inversa de una relación $R$ como un subconjunto $R^{-1}\subseteq B\times A$.
+Para funciones, esa inversa como relación siempre existe, pero no necesariamente es una función.
+La pregunta importante es cuándo la relación inversa de una función vuelve a ser una función.
+
+\begin{teorema}\label{thm:inversa_biyectiva}
+Sea $f:A\to B$. Existe la función inversa $f^{-1}:B\to A$ si y solo si $f$ es biyectiva.
+\end{teorema}
+
+\begin{proof}
+Supongamos primero que existe una función $f^{-1}:B\to A$ que es inversa de $f$.
+Esto significa que para todo $a\in A$ y todo $b\in B$ se cumplen las identidades
+\[
+f^{-1}(f(a))=a
+\qquad
+f(f^{-1}(b))=b
+\]
+
+\smallskip
+\textbf{Inyectividad.} Sean $a_1,a_2\in A$ y supongamos $f(a_1)=f(a_2)$.
+Aplicando $f^{-1}$ a ambos lados obtenemos
+\[
+f^{-1}(f(a_1))=f^{-1}(f(a_2))
+\]
+Luego, por las identidades anteriores,
+\[
+a_1=a_2
+\]
+Por lo tanto $f$ es inyectiva.
+
+\smallskip
+\textbf{Sobreyectividad.} Sea $b\in B$.
+Tomemos $a=f^{-1}(b)\in A$.
+Entonces
+\[
+f(a)=f(f^{-1}(b))=b
+\]
+Por lo tanto, para todo $b\in B$ existe $a\in A$ con $f(a)=b$, y $f$ es sobreyectiva.
+Concluimos que $f$ es biyectiva.
+
+\smallskip
+Recíprocamente, supongamos que $f$ es biyectiva. Definimos una regla $g:B\to A$ así:
+para cada $b\in B$, como $f$ es sobreyectiva existe al menos un $a\in A$ tal que $f(a)=b$.
+Como además $f$ es inyectiva, ese $a$ es único.
+Definimos entonces
+\[
+g(b)=a\ \text{donde $a$ es el único elemento de $A$ tal que $f(a)=b$}
+\]
+Esta regla está bien definida y produce una función $g:B\to A$.
+Por construcción, se cumplen
+\[
+f(g(b))=b\qquad \forall b\in B
+\]
+y también
+\[
+g(f(a))=a\qquad \forall a\in A
+\]
+Por lo tanto $g$ es la inversa de $f$, y existe la función inversa.
+\end{proof}
+
+\begin{remark}
+Este teorema es importante porque separa dos ideas.
+Toda función tiene una inversa como relación (intercambiando los pares).
+Pero esa inversa será una \emph{función} si y solo si la función original es biyectiva.
+\end{remark}
+
+\begin{example}[Una función invertible y una que no lo es]
+\textbf{Una función invertible.} Sea $f:\R\to\R$ dada por
+\[
+f(x)=x^3
+\]
+Es biyectiva.
+Es inyectiva porque $x^3=y^3$ implica $x=y$.
+Es sobreyectiva porque para todo $b\in\R$, tomando $a=\sqrt[3]{b}$ se cumple $f(a)=b$.
+La inversa es
+\[
+f^{-1}(b)=\sqrt[3]{b}
+\]
+
+\midline{0.4pt}
+
+\textbf{Una función no invertible.} Sea $g:\R\to\R$ dada por
+\[
+g(x)=x^2
+\]
+No es inyectiva porque $g(1)=g(-1)$ y $1\ne -1$.
+Por lo tanto no puede existir una inversa como función $g^{-1}:\R\to\R$.
+\end{example}
+
+\begin{remark}
+La función $x\mapsto x^2$ ilustra un punto fino que conviene recordar.
+Si cambiamos el \emph{dominio} a $[0,\infty)$ y el \emph{codominio} a $[0,\infty)$, entonces sí se vuelve biyectiva y su inversa es $\sqrt{\cdot}$.
+La biyectividad no depende solo de la fórmula, sino de los conjuntos entre los que estamos trabajando.
+\end{remark}

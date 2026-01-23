@@ -150,7 +150,7 @@ Luego $S=T$.
 \end{proof}
 
 \begin{remark}[Nota de color para más adelante matrices]
-Más adelante, cuando introduzcamos matrices, este lema se vuelve extremadamente concreto elegir una base en $V$ y una base en $U$ permite describir $T$ con una matriz y la información esencial de $T$ queda codificada en lo que hace sobre los vectores de la base. Cuando llegues a matrices vale la pena volver a leer el Lema \ref{lem:extension_lineal}.
+Más adelante, cuando introduzcamos matrices, este lema se vuelve extremadamente concreto elegir una base en $V$ y una base en $U$ permite describir $T$ con una matriz y la información esencial de $T$ queda codificada en lo que hace sobre los vectores de la base. Cuando llegues a matrices vale la pena volver a leer el \cref{lem:extension_lineal}.
 \end{remark}
 
 \subsection*{Operaciones algebraicas sobre $\mathcal{L}(V,U)$}
@@ -179,7 +179,7 @@ Ahora vamos a querer estudiar si podemos hacer \say{álgebra} sobre nuestro conj
 \end{corollary}
 
 \begin{corollary}
-    $\mathcal{L}(V,U)$ junto con la suma y la multiplicación escalar definidas en la Definición \ref{def: operaciones sobre L(V,U)} implican que $\mathcal{L}(V,U)$ es un espacio vectorial
+    $\mathcal{L}(V,U)$ junto con la suma y la multiplicación escalar definidas en la \cref{def: operaciones sobre L(V,U)} implican que $\mathcal{L}(V,U)$ es un espacio vectorial
 \end{corollary}
 
 \subsection*{Producto de transformaciones lineales}
@@ -274,7 +274,7 @@ Una primera observación importante es que el vector cero siempre pertenece al e
 Esto vale para cualquier transformación lineal.
 
 \begin{remark}
-Como $T(0)=0$ por la \Cref{prop:T0}, se cumple $0\in\operatorname{null}T$.
+Como $T(0)=0$ por la \cref{prop:T0}, se cumple $0\in\operatorname{null}T$.
 \end{remark}
 
 Lo más interesante es que el espacio nulo de toda transformación lineal es un subespacio de su dominio.
@@ -369,7 +369,7 @@ Así $T$ es inyectiva.
 \end{proof}
 
 \begin{remark}
-El \Cref{thm:inyectiva_null} se usa todo el tiempo.
+El \cref{thm:inyectiva_null} se usa todo el tiempo.
 Muchas veces es más fácil estudiar $\operatorname{null}T$ que trabajar directamente con la definición de inyectividad.
 \end{remark}
 
@@ -394,7 +394,7 @@ Si $T\in\mathcal{L}(V,U)$, entonces $\operatorname{range}T$ es un subespacio de 
 
 \begin{proof}
 Usamos el criterio práctico de subespacio.
-Primero, $0\in\operatorname{range}T$ porque $0=T(0)$ por la \Cref{prop:T0}.
+Primero, $0\in\operatorname{range}T$ porque $0=T(0)$ por la \cref{prop:T0}.
 
 Segundo, si $y_1,y_2\in\operatorname{range}T$, entonces existen $v_1,v_2\in V$ tales que $y_1=T(v_1)$ y $y_2=T(v_2)$.
 Entonces
@@ -567,7 +567,7 @@ En este caso el rango es todo $\R^2$, así que la transformación es sobreyectiv
 % ------------------------------------------------------------
 \subsection*{Consecuencias inmediatas por dimensión}
 
-Ahora que tenemos el \Cref{thm:fundamental_TL}, podemos deducir dos hechos que se usan muchísimo.
+Ahora que tenemos el \cref{thm:fundamental_TL}, podemos deducir dos hechos que se usan muchísimo.
 
 \begin{proposición}\label{prop:no_inyectiva_dim}
 Supongamos que $V$ y $U$ son espacios vectoriales de dimensión finita y que
@@ -579,11 +579,11 @@ Entonces no existe transformación lineal $T:V\to U$ que sea inyectiva.
 
 \begin{proof}
 Supongamos por contradicción que existe $T:V\to U$ inyectiva.
-Entonces por el \Cref{thm:inyectiva_null} se cumple $\operatorname{null}T=\{0\}$ y por lo tanto
+Entonces por el \cref{thm:inyectiva_null} se cumple $\operatorname{null}T=\{0\}$ y por lo tanto
 \[
 \dim(\operatorname{null}T)=0
 \]
-Por el \Cref{thm:fundamental_TL}
+Por el \cref{thm:fundamental_TL}
 \[
 \dim(\operatorname{range}T)=\dim V
 \]
@@ -608,7 +608,7 @@ Entonces $\operatorname{range}T=U$ y por lo tanto
 \[
 \dim(\operatorname{range}T)=\dim U
 \]
-Por el \Cref{thm:fundamental_TL}
+Por el \cref{thm:fundamental_TL}
 \[
 \dim(\operatorname{range}T)=\dim V-\dim(\operatorname{null}T)\le \dim V
 \]
@@ -630,7 +630,7 @@ Eso se ve porque el null space necesariamente tiene dimensión al menos $1$.
 % ------------------------------------------------------------
 \subsection*{Conexión con sistemas de ecuaciones lineales}
 
-Veremos más adelante que el \Cref{thm:fundamental_TL} y las Proposiciones \ref{prop:no_inyectiva_dim} y \ref{prop:no_sobreyectiva_dim} son fundamentales para entender sistemas de ecuaciones lineales.
+Veremos más adelante que el \cref{thm:fundamental_TL} y las \cref{prop:no_inyectiva_dim,prop:no_sobreyectiva_dim} son fundamentales para entender sistemas de ecuaciones lineales.
 No vamos a spoilear demasiado, pero la idea general es esta.
 
 Cuando escribimos un sistema lineal homogéneo como
@@ -648,7 +648,7 @@ Un sistema de ecuaciones lineales homogéneo con más variables que ecuaciones t
 Pensá el sistema como una transformación lineal $T:\R^n\to\R^m$.
 El sistema $Ax=0$ es lo mismo que $T(x)=0$, y sus soluciones forman $\operatorname{null}T$.
 
-Como $\dim(\R^n)=n$ y $\dim(\R^m)=m$, por el \Cref{thm:fundamental_TL}
+Como $\dim(\R^n)=n$ y $\dim(\R^m)=m$, por el \cref{thm:fundamental_TL}
 \[
 n=\dim(\operatorname{null}T)+\dim(\operatorname{range}T)
 \]
@@ -678,7 +678,7 @@ Pensá nuevamente el sistema como una transformación lineal $T:\R^n\to\R^m$.
 El sistema $Ax=b$ es lo mismo que $T(x)=b$.
 Esto tiene solución si y solo si $b\in\operatorname{range}T$.
 
-Por el \Cref{thm:fundamental_TL}
+Por el \cref{thm:fundamental_TL}
 \[
 \dim(\operatorname{range}T)\le \dim(\R^n)=n
 \]
@@ -796,7 +796,7 @@ Mismo vector geométrico, distintas coordenadas porque cambiaron los \say{ladril
 \subsection*{La matriz de una transformación lineal}
 Ahora sí, la matriz aparece cuando queremos describir una transformación lineal usando coordenadas.
 
-Sabemos que, por el \Cref{lem:extension_lineal}, como todo vector se puede escribir usando una base, alcanza con saber qué hace $T$ sobre los vectores de esa base.
+Sabemos que, por el \cref{lem:extension_lineal}, como todo vector se puede escribir usando una base, alcanza con saber qué hace $T$ sobre los vectores de esa base.
 La matriz solo guarda esa información de manera ordenada.
 
 \begin{definición}[Matriz asociada a una transformación lineal]

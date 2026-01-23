@@ -1,0 +1,555 @@
+\chapter{Inducción y recursión matemática\hfill \textnormal{[Nivel A]}\hspace{1em}}
+
+\section{Inducción}
+
+En este capítulo vamos a presentar la última gran estrategia de demostración de esta primera parte. Si bien la inducción no es una \say{técnica local} como la contraposición o la contradicción, es una herramienta estructural: sirve para probar afirmaciones sobre objetos que vienen naturalmente ordenados, como los números naturales, o cualquier estructura que podamos construir paso a paso.
+
+La idea general es que queremos demostrar una proposición del tipo
+\[
+\forall n\in\N\ P(n)
+\]
+y aprovechamos que los naturales tienen un primer elemento y que podemos avanzar de a uno.
+
+\subsection*{Inducción matemática débil}
+
+La inducción (débil) sugiere dos tareas:
+
+\begin{itemize}
+\item \textbf{Caso base:} demostrar que $P(0)$ es verdadera (o $P(1)$, o el primer caso relevante según el problema)
+\item \textbf{Paso inductivo:} demostrar que para todo $n\in\N$ se cumple
+\[
+P(n)\rightarrow P(n+1)
+\]
+\end{itemize}
+
+En el paso inductivo tomamos $P(n)$ como cierta. A esta instancia se la llama \textbf{hipótesis inductiva}. En otras palabras, no estamos \say{probando} $P(n)$, sino usando $P(n)$ como supuesto para llegar a $P(n+1)$.
+
+\begin{teorema}[Principio de inducción]
+Sea $P(n)$ una proposición definida para todo $n\in\N$. Si se cumplen:
+\begin{itemize}
+\item $P(0)$
+\item $\forall n\in\N\big(P(n)\rightarrow P(n+1)\big)$
+\end{itemize}
+entonces se cumple $\forall n\in\N\,P(n)$.
+\end{teorema}
+
+\begin{remark}
+Un tip que suele salvarnos de quedarnos \say{en blanco} es reescribir el objetivo como trabajo de campo. En inducción casi siempre conviene tener dos trabajos de campo: uno para el caso base y otro para el paso inductivo. Si lo escribimos así, el problema deja de ser una pared y se vuelve una escalera.
+\end{remark}
+
+\begin{example}[Suma de los primeros naturales]
+Demostremos que para todo $n\in\N$ se cumple
+\[
+\sum_{k=0}^{n} k=\frac{n(n+1)}{2}
+\]
+
+\midline{0.4pt}
+
+\paragraph*{Caso base}
+\begin{SupObj}{
+\item $n=0$
+}{
+$\sum_{k=0}^{0}k=\frac{0(0+1)}{2}$
+}
+\end{SupObj}
+
+\paragraph*{Verificación del caso base}
+\[
+\sum_{k=0}^{0}k=0
+\qquad
+\frac{0(0+1)}{2}=0
+\]
+Luego $P(0)$ es verdadera.
+
+\paragraph*{Paso inductivo}
+\begin{SupObj}{
+\item $n\in\N$
+\item Hipótesis inductiva:
+\[
+\sum_{k=0}^{n}k=\frac{n(n+1)}{2}
+\]
+}{
+\[
+\sum_{k=0}^{n+1}k=\frac{(n+1)(n+2)}{2}
+\]
+}
+\end{SupObj}
+
+\paragraph*{Demostración del paso inductivo}
+Usamos que
+\[
+\sum_{k=0}^{n+1}k=\sum_{k=0}^{n}k+(n+1)
+\]
+Luego, por hipótesis inductiva,
+\[
+\sum_{k=0}^{n+1}k=\frac{n(n+1)}{2}+(n+1)
+\]
+Factorizamos $(n+1)$
+\[
+\sum_{k=0}^{n+1}k=(n+1)\left(\frac{n}{2}+1\right)
+\]
+Ponemos todo sobre $2$
+\[
+\sum_{k=0}^{n+1}k=(n+1)\left(\frac{n+2}{2}\right)
+\]
+Por lo tanto
+\[
+\sum_{k=0}^{n+1}k=\frac{(n+1)(n+2)}{2}
+\]
+Esto prueba $P(n)\rightarrow P(n+1)$.
+
+
+\begin{proof}
+Definamos $P(n)$ como la proposición
+\[
+\sum_{k=0}^{n}k=\frac{n(n+1)}{2}
+\]
+Para $n=0$ se tiene $\sum_{k=0}^{0}k=0$ y $\frac{0(0+1)}{2}=0$, por lo tanto $P(0)$ es verdadera.
+
+Sea ahora $n\in\N$ y supongamos $P(n)$. Entonces
+\[
+\sum_{k=0}^{n+1}k=\sum_{k=0}^{n}k+(n+1)=\frac{n(n+1)}{2}+(n+1)=\frac{(n+1)(n+2)}{2}
+\]
+Por lo tanto $P(n+1)$ es verdadera. Concluimos $\forall n\in\N\,P(n)$.
+\end{proof}
+\end{example}
+
+\begin{example}[Cardinal del conjunto potencia]
+Sea $A_n=\{1,2,\dots,n\}$ para $n\in\N$ con la convención $A_0=\varnothing$.
+Demostremos que
+\[
+\big|\mathcal{P}(A_n)\big|=2^n
+\]
+
+\midline{0.4pt}
+
+\paragraph*{Idea}
+Este ejemplo mezcla conjuntos con una demostración inductiva. La intuición es: para construir un subconjunto de $A_{n+1}$, decidimos si incluimos el elemento $n+1$ o no. Eso duplica la cantidad de subconjuntos.
+
+\paragraph*{Caso base}
+\begin{SupObj}{
+\item $n=0$
+}{
+$\big|\mathcal{P}(A_0)\big|=2^0$
+}
+\end{SupObj}
+
+Como $A_0=\varnothing$, se tiene $\mathcal{P}(A_0)=\{\varnothing\}$, entonces
+\[
+\big|\mathcal{P}(A_0)\big|=1=2^0
+\]
+
+\paragraph*{Paso inductivo}
+\begin{SupObj}{
+\item $n\in\N$
+\item Hipótesis inductiva:
+\[
+\big|\mathcal{P}(A_n)\big|=2^n
+\]
+}{
+\[
+\big|\mathcal{P}(A_{n+1})\big|=2^{n+1}
+\]
+}
+\end{SupObj}
+
+\paragraph*{Construcción clave}
+Definimos dos subfamilias de $\mathcal{P}(A_{n+1})$:
+\[
+\mathcal{F}_0=\{B\subseteq A_{n+1}: (n+1)\notin B\}
+\qquad
+\mathcal{F}_1=\{B\subseteq A_{n+1}: (n+1)\in B\}
+\]
+Estas familias son disjuntas y su unión es todo $\mathcal{P}(A_{n+1})$.
+
+Además, la función
+\[
+\phi:\mathcal{P}(A_n)\to \mathcal{F}_0
+\qquad
+\phi(C)=C
+\]
+es una biyección, porque $C\subseteq A_n$ implica $C\subseteq A_{n+1}$ y nunca contiene a $n+1$.
+
+Y la función
+\[
+\psi:\mathcal{P}(A_n)\to \mathcal{F}_1
+\qquad
+\psi(C)=C\cup\{n+1\}
+\]
+también es una biyección.
+
+Por lo tanto
+\[
+|\mathcal{F}_0|=|\mathcal{P}(A_n)|
+\qquad
+|\mathcal{F}_1|=|\mathcal{P}(A_n)|
+\]
+y entonces
+\[
+|\mathcal{P}(A_{n+1})|=|\mathcal{F}_0|+|\mathcal{F}_1|=2|\mathcal{P}(A_n)|
+\]
+Usando la hipótesis inductiva
+\[
+|\mathcal{P}(A_{n+1})|=2\cdot 2^n=2^{n+1}
+\]
+
+
+\begin{proof}
+Sea $P(n)$ la proposición $|\mathcal{P}(A_n)|=2^n$.
+Para $n=0$, como $A_0=\varnothing$, se cumple $\mathcal{P}(A_0)=\{\varnothing\}$, luego $|\mathcal{P}(A_0)|=1=2^0$.
+
+Sea $n\in\N$ y supongamos $P(n)$. Partimos $\mathcal{P}(A_{n+1})$ en
+\[
+\mathcal{F}_0=\{B\subseteq A_{n+1}:(n+1)\notin B\}
+\qquad
+\mathcal{F}_1=\{B\subseteq A_{n+1}:(n+1)\in B\}
+\]
+Estas familias son disjuntas y su unión es $\mathcal{P}(A_{n+1})$.
+
+La aplicación $\phi:\mathcal{P}(A_n)\to\mathcal{F}_0$ dada por $\phi(C)=C$ es una biyección, y la aplicación $\psi:\mathcal{P}(A_n)\to\mathcal{F}_1$ dada por $\psi(C)=C\cup\{n+1\}$ también es una biyección. Por lo tanto
+\[
+|\mathcal{P}(A_{n+1})|=|\mathcal{F}_0|+|\mathcal{F}_1|=|\mathcal{P}(A_n)|+|\mathcal{P}(A_n)|=2|\mathcal{P}(A_n)|
+\]
+Usando la hipótesis inductiva $|\mathcal{P}(A_n)|=2^n$, obtenemos
+\[
+|\mathcal{P}(A_{n+1})|=2\cdot 2^n=2^{n+1}
+\]
+Luego $P(n+1)$ es verdadera. Concluimos $\forall n\in\N\,|\mathcal{P}(A_n)|=2^n$.
+\end{proof}
+\end{example}
+
+\begin{example}[Divisibilidad exponencial]
+Demostremos que para todo $n\in\N$ se cumple
+\[
+6\mid(7^n-1)
+\]
+
+\midline{0.4pt}
+
+\paragraph*{Caso base}
+\begin{SupObj}{
+\item $n=0$
+}{
+$6\mid(7^0-1)$
+}
+\end{SupObj}
+
+Como $7^0-1=0$, se cumple $6\mid 0$.
+
+\paragraph*{Paso inductivo}
+\begin{SupObj}{
+\item $n\in\N$
+\item Hipótesis inductiva:
+\[
+6\mid(7^n-1)
+\]
+}{
+\[
+6\mid(7^{n+1}-1)
+\]
+}
+\end{SupObj}
+
+\paragraph*{Demostración del paso inductivo}
+Si $6\mid(7^n-1)$, entonces existe $k\in\Z$ tal que
+\[
+7^n-1=6k
+\]
+Ahora escribimos
+\[
+7^{n+1}-1=7\cdot 7^n-1=7(7^n-1)+6
+\]
+Sustituimos $7^n-1=6k$
+\[
+7^{n+1}-1=7\cdot 6k+6=6(7k+1)
+\]
+Luego $6\mid(7^{n+1}-1)$.
+
+
+\begin{proof}
+Sea $P(n)$ la proposición $6\mid(7^n-1)$. Para $n=0$, $7^0-1=0$, entonces $6\mid(7^0-1)$.
+
+Sea $n\in\N$ y supongamos $P(n)$. Entonces existe $k\in\Z$ tal que $7^n-1=6k$.
+Luego
+\[
+7^{n+1}-1=7(7^n-1)+6=7\cdot 6k+6=6(7k+1)
+\]
+Por lo tanto $6\mid(7^{n+1}-1)$, y $P(n+1)$ es verdadera.
+Concluimos $\forall n\in\N\,6\mid(7^n-1)$.
+\end{proof}
+\end{example}
+
+\subsection*{Inducción matemática fuerte}
+
+A veces la hipótesis inductiva $P(n)$ resulta demasiado débil para llegar a $P(n+1)$. En esos casos podemos permitirnos asumir \emph{todas} las instancias anteriores. Esa es la idea de la inducción fuerte.
+
+\begin{teorema}[Principio de inducción fuerte]
+Sea $P(n)$ una proposición definida para todo $n\in\N$. Sea $n_0\in\N$. Si se cumplen:
+\begin{itemize}
+\item $P(n_0)$
+\item $\forall n\ge n_0\Big(\big(\forall k\in\N,\ n_0\le k<n\ \Rightarrow\ P(k)\big)\rightarrow P(n)\Big)$
+\end{itemize}
+entonces se cumple $\forall n\ge n_0\,P(n)$.
+\end{teorema}
+
+\begin{remark}
+Acá conviene corregir una frase típica que nos puede confundir: en inducción fuerte \emph{sí} necesitamos casos base. Lo que cambia es que, en el paso inductivo, asumimos un bloque de casos anteriores, no solo el inmediatamente anterior. Muchas veces, de hecho, necesitamos varios casos base seguidos para poder arrancar el mecanismo.
+\end{remark}
+
+\begin{example}[Factorización en primos]
+Demostremos que todo entero $n\ge 2$ puede escribirse como producto de números primos.
+
+\midline{0.4pt}
+
+\paragraph*{Trabajo de campo}
+\begin{SupObj}{
+\item $n\in\N$
+\item $n\ge 2$
+}{
+$n$ es un producto de primos
+}
+\end{SupObj}
+
+\paragraph*{Idea}
+Si $n$ ya es primo, terminamos. Si no es primo, entonces $n=ab$ con $2\le a,b<n$.
+Ahí es donde la inducción fuerte entra naturalmente: necesitamos aplicar la hipótesis inductiva tanto a $a$ como a $b$.
+
+
+\begin{proof}
+Definamos $P(n)$ como la proposición: \say{$n$ puede escribirse como producto de números primos}.
+Probemos $\forall n\ge 2\,P(n)$ por inducción fuerte.
+
+\smallskip
+\textbf{Caso base.} Para $n=2$, el número $2$ es primo, luego $P(2)$ es verdadera.
+
+\smallskip
+\textbf{Paso inductivo.} Sea $n\ge 3$ y supongamos que $P(k)$ es verdadera para todo entero $k$ con $2\le k<n$.
+Debemos probar $P(n)$.
+
+Si $n$ es primo, entonces $n$ es producto de un solo primo, y $P(n)$ es verdadera.
+
+Si $n$ no es primo, entonces existen enteros $a,b$ tales que
+\[
+n=ab
+\qquad
+2\le a<n
+\qquad
+2\le b<n
+\]
+Por hipótesis inductiva, $a$ es producto de primos y $b$ es producto de primos.
+Entonces $n=ab$ también es producto de primos.
+Concluimos $P(n)$.
+
+\smallskip
+Por inducción fuerte, $\forall n\ge 2\,P(n)$.
+\end{proof}
+\end{example}
+
+\begin{example}[Representación binaria]
+Demostremos que todo $n\in\N$ puede escribirse como suma de potencias de $2$ distintas.
+Es decir, existe un conjunto finito de índices $I\subseteq\N$ tal que
+\[
+n=\sum_{i\in I}2^i
+\]
+
+\midline{0.4pt}
+
+\paragraph*{Idea}
+Este resultado es la \say{existencia} de la representación binaria. La construcción natural para un $n$ dado es tomar la mayor potencia de $2$ que no se pase, restarla, y repetir. Para justificar que ese procedimiento termina y está bien definido, la inducción fuerte es una forma muy limpia.
+
+
+\begin{proof}
+Definamos $P(n)$ como: \say{$n$ se puede escribir como suma de potencias de $2$ distintas}.
+
+\smallskip
+\textbf{Caso base.} Para $n=0$, tomamos $I=\varnothing$ y entonces
+\[
+\sum_{i\in \varnothing}2^i=0
+\]
+Luego $P(0)$ es verdadera.
+
+\smallskip
+\textbf{Paso inductivo.} Sea $n\ge 1$ y supongamos que $P(k)$ es verdadera para todo $k$ con $0\le k<n$.
+Sea $m$ el mayor entero tal que
+\[
+2^m\le n
+\]
+Definamos
+\[
+r=n-2^m
+\]
+Entonces $0\le r<n$.
+Por hipótesis inductiva, $r$ puede escribirse como suma de potencias de $2$ distintas
+\[
+r=\sum_{i\in I}2^i
+\]
+Como $2^m\le n<2^{m+1}$, se sigue que $r<n-2^m<2^m$.
+Por lo tanto, en la representación de $r$ no puede aparecer la potencia $2^m$.
+Luego $I$ no contiene $m$, y por lo tanto
+\[
+n=2^m+r=2^m+\sum_{i\in I}2^i=\sum_{i\in I\cup\{m\}}2^i
+\]
+donde las potencias son distintas.
+Concluimos $P(n)$.
+
+\smallskip
+Por inducción fuerte, $P(n)$ vale para todo $n\in\N$.
+\end{proof}
+\end{example}
+
+\begin{example}[Combinación de monedas]
+Demostremos que para todo entero $n\ge 2$ existen $a,b\in\N$ tales que
+\[
+n=2a+3b
+\]
+
+\midline{0.4pt}
+
+\paragraph*{Idea}
+Este ejemplo es un clásico para justificar por qué la inducción fuerte es útil.
+Si quisiéramos probar $P(n)\rightarrow P(n+1)$, nos trabamos porque pasar de $n$ a $n+1$ no se lleva bien con \say{sumas de 2 y 3}.
+En cambio, si asumimos que ya pudimos construir representaciones anteriores, entonces para $n$ grande basta con restar $2$ y volver a usar la hipótesis.
+
+
+\begin{proof}
+Definamos $P(n)$ como la proposición: \say{existen $a,b\in\N$ tales que $n=2a+3b$}.
+Probemos $\forall n\ge 2\,P(n)$ por inducción fuerte.
+
+\smallskip
+\textbf{Casos base.} Para $n=2$, se cumple $2=2\cdot 1+3\cdot 0$.
+Para $n=3$, se cumple $3=2\cdot 0+3\cdot 1$.
+Luego $P(2)$ y $P(3)$ son verdaderas.
+
+\smallskip
+\textbf{Paso inductivo.} Sea $n\ge 4$ y supongamos que $P(k)$ es verdadera para todo $k$ con $2\le k<n$.
+Queremos probar $P(n)$.
+
+Como $n\ge 4$, tenemos $n-2\ge 2$ y además $n-2<n$.
+Por hipótesis inductiva, existe una representación
+\[
+n-2=2a+3b
+\]
+para algunos $a,b\in\N$.
+Entonces
+\[
+n=(n-2)+2=2(a+1)+3b
+\]
+lo cual muestra $P(n)$.
+
+\smallskip
+Por inducción fuerte, $\forall n\ge 2\,P(n)$.
+\end{proof}
+\end{example}
+
+\begin{remark}
+Una observación tranquilizadora: la inducción fuerte no es \say{más poderosa} en términos lógicos que la inducción débil. Son equivalentes. Lo que cambia es el formato de la hipótesis inductiva, y eso cambia muchísimo la experiencia de escribir la prueba.
+\end{remark}
+
+\section{Recursión}
+
+Acá es normal sentir que recursión e inducción son lo mismo, porque siempre aparecen juntas. Sin embargo, cumplen roles distintos.
+
+\begin{itemize}
+\item La \textbf{inducción} es un principio para \textbf{demostrar} propiedades de objetos indexados por $\N$.
+\item La \textbf{recursión} es un principio para \textbf{definir} objetos (por ejemplo, una sucesión) especificando un valor inicial y una regla para pasar de un paso al siguiente.
+\end{itemize}
+
+Dicho de otra manera: la recursión construye, la inducción certifica.
+
+\begin{teorema}[Principio de recursión para sucesiones]
+Sea $a_0\in X$ y sea $g:\N\times X\to X$ una función.
+Entonces existe una única sucesión $(a_n)_{n\in\N}$ en $X$ tal que
+\[
+a_{n+1}=g(n,a_n)
+\]
+para todo $n\in\N$.
+\end{teorema}
+
+\begin{remark}
+La unicidad es importante: cuando definimos algo por recursión, no queremos que la definición deje dudas. Queremos que la regla produzca exactamente una sucesión posible, no varias.
+\end{remark}
+
+\begin{example}[Factorial: una definición recursiva]
+Definimos la función factorial $n!$ por recursión:
+\[
+0!=1
+\qquad
+(n+1)!=(n+1)\,n!
+\]
+Esto no es una demostración, es una definición.
+
+\midline{0.4pt}
+
+\paragraph*{Cómo se usa}
+Con esta definición, podemos calcular:
+\[
+1!=1\cdot 0!=1
+\qquad
+2!=2\cdot 1!=2
+\qquad
+3!=3\cdot 2!=6
+\]
+y así sucesivamente.
+
+\paragraph*{Dónde aparece la inducción}
+Si después queremos probar una propiedad del factorial, por ejemplo alguna desigualdad o identidad, ahí sí usamos inducción.
+La recursión nos da el objeto. La inducción nos da las propiedades.
+\end{example}
+
+\begin{example}
+Definamos una sucesión $(a_n)_{n\in\N}$ por
+\[
+a_0=1
+\qquad
+a_{n+1}=2a_n+1
+\]
+Conjeturemos y demostremos una fórmula cerrada.
+
+\midline{0.4pt}
+
+\paragraph*{Trabajo de campo}
+Calculamos los primeros términos:
+\[
+a_0=1
+\qquad
+a_1=2\cdot 1+1=3
+\qquad
+a_2=2\cdot 3+1=7
+\qquad
+a_3=2\cdot 7+1=15
+\]
+Parece que
+\[
+a_n=2^{n+1}-1
+\]
+
+\paragraph*{Demostración por inducción}
+\begin{SupObj}{
+\item $n\in\N$
+}{
+$a_n=2^{n+1}-1$
+}
+\end{SupObj}
+
+\begin{proof}
+Definamos $P(n)$ como la proposición $a_n=2^{n+1}-1$.
+
+Para $n=0$, $a_0=1$ y $2^{0+1}-1=1$, luego $P(0)$ es verdadera.
+
+Sea $n\in\N$ y supongamos $P(n)$. Entonces
+\[
+a_{n+1}=2a_n+1=2(2^{n+1}-1)+1=2^{n+2}-1
+\]
+Esto prueba $P(n+1)$.
+Por inducción, $a_n=2^{n+1}-1$ para todo $n\in\N$.
+\end{proof}
+\end{example}
+
+\begin{remark}
+Esta es una de las formas más sanas de ver el \say{combo} recursión + inducción:
+\begin{itemize}
+\item la recursión define una dinámica
+\item la inducción demuestra que una fórmula que adivinamos realmente describe esa dinámica
+\end{itemize}
+La parte de \say{adivinar} la fórmula puede parecer magia, pero en la práctica se vuelve un hábito: calculamos pocos términos, buscamos un patrón, y después la inducción hace el trabajo serio.
+\end{remark}

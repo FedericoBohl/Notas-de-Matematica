@@ -1,0 +1,576 @@
+\chapter{Teoría del orden \hfill \textnormal{[Nivel B]}\hspace{1em}}
+
+Cuando queremos \emph{trabajar} con la matemática, en un cierto sentido le estamos queriendo dar un significado al conjunto de elementos al que nos enfrentamos. En un conjunto de personas nos puede interesar quién es el más alto o el más joven. En un conjunto de números nos puede interesar cuál va primero, segundo, etc., o cuál es el más grande. Las nociones de progresión, precedencia y preferencia aparecen de manera natural cuando introducimos \emph{relaciones} entre elementos.
+
+Este capítulo introduce, desde un punto de vista puramente matemático, los conceptos de relación binaria y las propiedades que suelen pedirnos en teoría del orden: reflexividad, transitividad, (anti)simetría y completitud (entendida como comparabilidad). El objetivo es que la notación $\succeq$ y $\succ$ se lea de forma natural en microeconomía, y que además quede clara la diferencia entre esta noción de \say{completitud} y la completitud de $\mathbb{R}$ que aparece en análisis real.
+
+Para entrar en tema, consideremos las siguientes proposiciones.
+\begin{itemize}
+    \item $0<1$ y $1<10^{23}$
+    \item Los dos primeros primos tienen un padrino en común
+    \item Los planetas más cerca del Sol son Mercurio, Venus, Tierra, Marte, \dots
+    \item Dados dos números reales distintos $a$ y $b$, o bien $a<b$ o $a>b$
+\end{itemize}
+
+En todas aparece una forma de \emph{comparar} elementos, pero no todas esas comparaciones son del mismo tipo. Algunas describen un \emph{orden} (como $<$ en $\R$), otras describen una \emph{relación} que no ordena (como \say{tener padrino en común}). La teoría del orden nos ayuda a separar, con definiciones precisas, cuándo una relación efectivamente nos permite hablar de \say{antes/después}, \say{mejor/peor}, \say{máximo}, \say{supremo} y conceptos similares.
+
+\section{Relaciones binarias y propiedades básicas}
+
+Cuando ordenamos, lo que estamos haciendo es relacionar dos elementos de un mismo conjunto. Esto es lo que vimos antes en la \cref{def:relacion}. A este tipo de relación en particular, lo llamamos relación binaria.
+
+\begin{definición}[Relación binaria]
+Sea un conjunto $X$. Una relación $R\subseteq X\times X$ se conoce como \textbf{relación binaria} sobre $X$.
+\end{definición}
+
+Si $R$ es una relación sobre $X$ y $x,y\in X$, solemos escribir $xRy$ para decir $(x,y)\in R$. Esta notación se lee \say{$x$ está relacionado con $y$}.
+
+\begin{definición}[Reflexibilidad]
+Sea $R$ una relación sobre $X$. Decimos que $R$ es \textbf{reflexiva} si
+\[
+xRx\qquad \forall x\in X
+\]
+\end{definición}
+
+\begin{definición}[Simetría]
+Sea $R$ una relación sobre $X$. Decimos que $R$ es \textbf{simétrica} si
+\[
+xRy\implies yRx\qquad \forall x,y\in X
+\]
+\end{definición}
+
+\begin{definición}[Transitividad]
+Sea $R$ una relación sobre $X$. Decimos que $R$ es \textbf{transitiva} si
+\[
+(xRy\land yRz)\implies xRz\qquad \forall x,y,z\in X
+\]
+\end{definición}
+
+\begin{remark}
+Cuando estamos aprendiendo, es tentador memorizar las tres palabras y seguir de largo. En cambio, nos conviene entrenar el reflejo contrario: ante cada propiedad, nos preguntamos cuál sería el \say{contraejemplo mínimo} que la rompe.
+\end{remark}
+
+\begin{example}[Reflexiva y simétrica, pero no transitiva]
+Sea $X=\{1,2,3\}$ y definamos la relación $R$ sobre $X$ por
+\[
+xRy \quad \Longleftrightarrow \quad |x-y|\le 1
+\]
+
+\midline{0.4pt}
+
+\textbf{Chequeo de propiedades:}
+
+\textbf{Reflexividad.} Para todo $x\in X$ se cumple $|x-x|=0\le 1$, luego $xRx$.
+
+\textbf{Simetría.} Si $xRy$, entonces $|x-y|\le 1$. Pero $|y-x|=|x-y|\le 1$, por lo tanto $yRx$.
+
+\textbf{Transitividad.} Tenemos $1R2$ y $2R3$ porque $|1-2|=1$ y $|2-3|=1$.
+Sin embargo, $1\not R 3$ porque $|1-3|=2\not\le 1$.
+Luego $R$ no es transitiva.
+\end{example}
+
+\subsection*{Herramientas: identidad, inversa y composición}
+
+Para muchas pruebas conviene poder operar con relaciones, de manera análoga a como operamos con funciones.
+
+\begin{definición}[Relación identidad]
+La \textbf{relación identidad} sobre $X$ es el conjunto
+\[
+I_X=\{(x,x): x\in X\}
+\]
+\end{definición}
+
+
+\begin{teorema}[Reexpresiones útiles]
+Sea $R$ una relación sobre el conjunto $X$. Entonces:
+\begin{enumerate}
+    \item $R$ es \textbf{reflexiva} si y solo si $I_X\subseteq R$
+    \item $R$ es \textbf{simétrica} si y solo si $R=R^{-1}$
+    \item $R$ es \textbf{transitiva} si y solo si $R\circ R\subseteq R$
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+\textbf{(1)} Supongamos que $R$ es reflexiva. Entonces para todo $x\in X$ se cumple $(x,x)\in R$, es decir, todo par de $I_X$ pertenece a $R$. Por lo tanto $I_X\subseteq R$.
+
+Recíprocamente, si $I_X\subseteq R$, entonces para todo $x\in X$ tenemos $(x,x)\in I_X$ y por inclusión $(x,x)\in R$. Luego $xRx$ para todo $x$ y $R$ es reflexiva.
+
+\smallskip
+\textbf{(2)} Supongamos que $R$ es simétrica. Mostremos $R\subseteq R^{-1}$. Si $(x,y)\in R$, entonces $xRy$ y por simetría $yRx$, por lo tanto $(y,x)\in R$ y entonces $(x,y)\in R^{-1}$. Esto prueba $R\subseteq R^{-1}$.
+La inclusión opuesta se prueba igual, y concluimos $R=R^{-1}$.
+
+Recíprocamente, si $R=R^{-1}$ y $(x,y)\in R$, entonces $(x,y)\in R^{-1}$, lo cual significa $(y,x)\in R$. Luego $xRy\Rightarrow yRx$, y $R$ es simétrica.
+
+\smallskip
+\textbf{(3)} Supongamos que $R$ es transitiva. Tomemos $(x,z)\in R\circ R$. Por definición, existe $y\in X$ tal que $(x,y)\in R$ y $(y,z)\in R$, es decir $xRy$ y $yRz$. Por transitividad, $xRz$, o sea $(x,z)\in R$. Esto prueba $R\circ R\subseteq R$.
+
+Recíprocamente, supongamos $R\circ R\subseteq R$ y que $xRy$ y $yRz$. Entonces $(x,y)\in R$ y $(y,z)\in R$, por lo tanto $(x,z)\in R\circ R$. Por inclusión, $(x,z)\in R$, es decir $xRz$. Concluimos que $R$ es transitiva.
+\end{proof}
+
+\begin{example}[Chequeo con identidad, inversa y composición]
+Volvamos a $X=\{1,2,3\}$ y $R$ dada por $xRy\iff |x-y|\le 1$.
+
+\midline{0.4pt}
+
+\textbf{Reflexividad.} Como $(x,x)\in R$ para todo $x$, se cumple $I_X\subseteq R$.
+
+\textbf{Simetría.} Si $(x,y)\in R$, entonces $(y,x)\in R$ porque $|y-x|=|x-y|$, luego $R=R^{-1}$.
+
+\textbf{Transitividad (falla).} Como $(1,2)\in R$ y $(2,3)\in R$, se tiene $(1,3)\in R\circ R$.
+Pero $(1,3)\notin R$. Entonces $R\circ R\not\subseteq R$, y por lo tanto $R$ no es transitiva.
+\end{example}
+
+\subsection*{Asimetría y antisimetría}
+
+Acá aparece una confusión muy común porque los nombres se parecen demasiado. Conviene fijarlo explícitamente, porque en órdenes la distinción es estructural.
+
+\begin{definición}[Antisimetría]
+Sea $R$ una relación sobre $X$. Decimos que $R$ es \textbf{antisimétrica} si
+\[
+xRy\land yRx \ \Longrightarrow\ x=y\qquad \forall x,y\in X
+\]
+\end{definición}
+
+\begin{definición}[Asimetría]
+Sea $R$ una relación sobre $X$. Decimos que $R$ es \textbf{asimétrica} si
+\[
+xRy \ \Longrightarrow\ \neg(yRx)\qquad \forall x,y\in X
+\]
+\end{definición}
+
+\begin{remark}
+La manera rápida de recordar la diferencia es la siguiente.
+La antisimetría permite empates solo cuando son el mismo objeto.
+La asimetría no permite \say{ida y vuelta} bajo ninguna circunstancia.
+Si una relación es asimétrica, automáticamente es irreflexiva, porque $xRx$ implicaría $\neg(xRx)$.
+\end{remark}
+
+\begin{example}[Diferencia entre $\le$ y $<$]
+En $(\R,\le)$, la relación $\le$ es reflexiva y transitiva, y además es antisimétrica.
+Si $x\le y$ y $y\le x$, entonces necesariamente $x=y$.
+
+En cambio, en $(\R,<)$ la relación $<$ es asimétrica.
+Si $x<y$, entonces no puede ocurrir $y<x$.
+\end{example}
+
+\section{Órdenes}
+
+En teoría del orden, el orden \say{débil} suele ser una relación reflexiva y transitiva, y el orden \say{fuerte} suele derivarse como su parte estricta. En microeconomía, además, solemos pedir completitud.
+
+\begin{definición}[Preorden]
+Una relación $\succeq$ en $X$ es un \textbf{preorden} si es reflexiva y transitiva.
+\end{definición}
+
+\begin{definición}[Orden parcial]
+Una relación $\succeq$ en $X$ es un \textbf{orden parcial} si es reflexiva, transitiva y antisimétrica. En ese caso, el par $(X,\succeq)$ se llama \emph{conjunto parcialmente ordenado} o \emph{poset}.
+\end{definición}
+
+\begin{definición}[Completitud (comparabilidad)]
+Decimos que una relación $\succeq$ en $X$ es \textbf{completa} si
+\[
+x\succeq y \ \lor\ y\succeq x\qquad \forall x,y\in X
+\]
+\end{definición}
+
+\begin{remark}
+En microeconomía, a esta propiedad le decimos \say{completitud}. Acá conviene recordarnos que esta completitud es \emph{comparabilidad}.
+No tiene nada que ver con la completitud de $\mathbb{R}$ en análisis real, donde la palabra aparece por la existencia de supremos de conjuntos acotados.
+\end{remark}
+
+\begin{definición}[Preorden total]
+Una relación $\succeq$ en $X$ es un \textbf{preorden total} si es reflexiva, transitiva y completa.
+\end{definición}
+
+\begin{definición}[Orden total]
+Una relación $\succeq$ en $X$ es un \textbf{orden total} si es un orden parcial y además es completa.
+\end{definición}
+
+\begin{definición}[Parte estricta]
+Dada una relación $\succeq$ en $X$, definimos su \textbf{parte estricta} $\succ$ por
+\[
+x\succ y \quad \Longleftrightarrow \quad x\succeq y\ \text{y}\ \neg(y\succeq x)
+\]
+\end{definición}
+
+\begin{example}[Orden parcial no total: orden componente a componente]
+Sea $X=\R^2$ y definamos $\succeq$ por
+\[
+(x_1,x_2)\succeq (y_1,y_2)
+\quad \Longleftrightarrow\quad
+x_1\ge y_1\ \text{y}\ x_2\ge y_2
+\]
+
+\midline{0.4pt}
+
+Esta relación es reflexiva y transitiva. También es antisimétrica: si $(x_1,x_2)\succeq(y_1,y_2)$ y $(y_1,y_2)\succeq(x_1,x_2)$, entonces $x_1=y_1$ y $x_2=y_2$, luego los vectores son iguales.
+
+Sin embargo no es completa: los vectores $(1,0)$ y $(0,1)$ no son comparables.
+No se cumple $(1,0)\succeq(0,1)$ porque $0\ge 1$ es falso, y tampoco $(0,1)\succeq(1,0)$ porque $0\ge 1$ es falso.
+\end{example}
+
+\begin{example}[Preferencias por utilidad: preorden total]
+Sea $X=\R^2_+$ y sea $u(x_1,x_2)=x_1+x_2$.
+Definimos una relación $\succeq$ por
+\[
+x\succeq y \quad \Longleftrightarrow \quad u(x)\ge u(y)
+\]
+
+\midline{0.4pt}
+
+Esta relación es completa: para todo $x,y$, o bien $u(x)\ge u(y)$ o bien $u(y)\ge u(x)$.
+
+También es transitiva: si $u(x)\ge u(y)$ y $u(y)\ge u(z)$, entonces $u(x)\ge u(z)$.
+
+No es antisimétrica: si $x=(1,0)$ e $y=(0,1)$, entonces $u(x)=u(y)=1$.
+Por lo tanto $x\succeq y$ e $y\succeq x$, pero $x\neq y$.
+Luego $(X,\succeq)$ es un preorden total, pero no un orden parcial.
+\end{example}
+
+\section{Equivalencias y cocientes}
+
+Cuando una relación permite empates estructurales, conviene aislar esos empates como una relación de equivalencia. Esto aparece de forma natural tanto en microeconomía (indiferencia) como en álgebra (congruencias) y en teoría de conjuntos (particiones).
+
+\begin{definición}[Relación de equivalencia]
+Sea $R$ una relación sobre el conjunto $X$. Decimos que $R$ es una \textbf{relación de equivalencia} sobre $X$ si $R$ es reflexiva, simétrica y transitiva.
+\end{definición}
+
+\begin{definición}[Clase de equivalencia]
+Supongamos que $R$ es una relación de equivalencia sobre $X$ y tomamos $x\in X$. Entonces la \textbf{clase de equivalencia} de $x$ con respecto a $R$ es el conjunto
+\[
+[x]_R=\{y\in X: xRy\}
+\]
+Si $R$ está clara en el contexto podemos escribir simplemente $[x]$.
+\end{definición}
+
+\begin{definición}[Cociente o módulo]
+El conjunto de todas las clases de equivalencia de elementos de $X$ se llama \textbf{$X$ módulo $R$} y se denota como
+\[
+X/R=\{[x]_R:x\in X\}
+\]
+\end{definición}
+
+\begin{example}[Congruencia módulo $3$ en $\Z$]
+Definimos en $\Z$ la relación $R$ por
+\[
+xRy \quad \Longleftrightarrow \quad 3\mid(x-y)
+\]
+También escribimos $x\equiv y\ (\mathrm{mod}\ 3)$.
+
+\midline{0.4pt}
+
+\textbf{Reflexividad.} $3\mid(x-x)=0$, luego $xRx$.
+
+\textbf{Simetría.} Si $3\mid(x-y)$, entonces $3\mid-(x-y)=(y-x)$, luego $yRx$.
+
+\textbf{Transitividad.} Si $3\mid(x-y)$ y $3\mid(y-z)$, entonces $3\mid\big((x-y)+(y-z)\big)=(x-z)$, luego $xRz$.
+
+Por lo tanto $R$ es una relación de equivalencia.
+Las clases son
+\[
+[0]=\{\dots,-6,-3,0,3,6,\dots\}
+\qquad
+[1]=\{\dots,-5,-2,1,4,7,\dots\}
+\qquad
+[2]=\{\dots,-4,-1,2,5,8,\dots\}
+\]
+y el cociente es
+\[
+\Z/R=\{[0],[1],[2]\}
+\]
+\end{example}
+
+\subsection*{Indiferencia y el cociente en microeconomía}
+
+En muchos problemas económicos, la relación débil $\succeq$ es completa y transitiva, pero no antisimétrica porque se permiten empates. Matemáticamente, esto corresponde a un \textbf{preorden total}. En ese caso, separar la noción de empate mediante una equivalencia asociada simplifica la estructura.
+
+\begin{definición}[Indiferencia asociada a un preorden]\label{def:indiferencia_preorden}
+Sea $\succeq$ un preorden en $X$. Definimos la relación $\sim$ por
+\[
+x\sim y \quad \Longleftrightarrow \quad x\succeq y\ \text{y}\ y\succeq x
+\]
+\end{definición}
+
+\begin{proposicion}
+Si $\succeq$ es reflexiva y transitiva, entonces $\sim$ es una relación de equivalencia.
+\end{proposicion}
+
+\begin{proof}
+Reflexividad: como $\succeq$ es reflexiva, $x\succeq x$ y por lo tanto $x\sim x$.
+
+Simetría: si $x\sim y$, entonces $x\succeq y$ y $y\succeq x$, lo cual implica directamente $y\sim x$.
+
+Transitividad: si $x\sim y$ y $y\sim z$, entonces $x\succeq y$ y $y\succeq z$, por transitividad $x\succeq z$.
+Análogamente, $z\succeq y$ y $y\succeq x$ implican $z\succeq x$.
+Por lo tanto $x\sim z$.
+\end{proof}
+
+Denotemos por $X/{\sim}$ el conjunto de clases de equivalencia. Para $x\in X$, escribimos $[x]$ su clase.
+
+\begin{definición}[Orden inducido en el cociente usando notación de micro]\label{def:orden_inducido_micro}
+Definimos en $X/{\sim}$ la relación $\succeq^\ast$ por
+\[
+[x]\succeq^\ast [y] \quad \Longleftrightarrow \quad x\succeq y
+\]
+\end{definición}
+
+\begin{proposicion}
+La relación $\succeq^\ast$ está bien definida y es un orden parcial en $X/{\sim}$.
+Si además $\succeq$ es completa, entonces $\succeq^\ast$ es un orden total en $X/{\sim}$.
+\end{proposicion}
+
+\begin{proof}
+\textbf{Bien definida.} Debemos ver que la definición no depende del representante elegido.
+Supongamos que $[x]=[x']$ y $[y]=[y']$.
+Entonces $x\sim x'$ y $y\sim y'$, es decir
+\[
+x\succeq x'\ \text{y}\ x'\succeq x
+\qquad
+y\succeq y'\ \text{y}\ y'\succeq y
+\]
+Si $x\succeq y$, por transitividad obtenemos $x'\succeq y$ y luego $x'\succeq y'$.
+De manera análoga, si partimos de $x'\succeq y'$, podemos volver a $x\succeq y$.
+Concluimos que $x\succeq y$ si y solo si $x'\succeq y'$, por lo tanto $\succeq^\ast$ está bien definida.
+
+\smallskip
+\textbf{Orden parcial.} Probemos reflexividad, transitividad y antisimetría.
+
+Reflexividad: para toda clase $[x]$, como $\succeq$ es reflexiva, $x\succeq x$, luego $[x]\succeq^\ast [x]$.
+
+Transitividad: si $[x]\succeq^\ast [y]$ y $[y]\succeq^\ast [z]$, entonces $x\succeq y$ y $y\succeq z$.
+Por transitividad de $\succeq$, $x\succeq z$, luego $[x]\succeq^\ast [z]$.
+
+Antisimetría: si $[x]\succeq^\ast [y]$ y $[y]\succeq^\ast [x]$, entonces $x\succeq y$ y $y\succeq x$, por lo tanto $x\sim y$.
+Eso implica $[x]=[y]$.
+
+\smallskip
+\textbf{Totalidad.} Si $\succeq$ es completa, entonces para cualesquiera $[x],[y]$ se cumple $x\succeq y$ o $y\succeq x$, luego $[x]\succeq^\ast [y]$ o $[y]\succeq^\ast [x]$.
+\end{proof}
+
+\begin{remark}
+La idea conceptual es simple: en el cociente, los empates se identifican como el mismo objeto. Lo que antes era un preorden pasa a ser un orden parcial genuino.
+En microeconomía, esto formaliza la intuición de que \say{si dos canastas empatan siempre, entonces para el ranking son el mismo punto}.
+\end{remark}
+
+\section{Máximo, maximalidad y supremo}
+
+En análisis real se habla de máximos y supremos en $\R$. En teoría del orden, estas nociones se definen en un poset sin necesidad de estructura numérica.
+
+Sea $(X,\succeq)$ un poset y $A\subseteq X$.
+
+\begin{definición}[Elemento máximo]
+Un elemento $x^\star\in A$ es un \textbf{máximo} de $A$ si
+\[
+x^\star\succeq x \quad \forall x\in A
+\]
+\end{definición}
+
+\begin{definición}[Elemento maximal]
+Un elemento $x^\star\in A$ es \textbf{maximal} en $A$ si no existe $y\in A$ tal que
+\[
+y\succ x^\star
+\]
+donde $y\succ x^\star$ significa $y\succeq x^\star$ y $\neg(x^\star\succeq y)$.
+\end{definición}
+
+\begin{remark}
+Un máximo, si existe, es único.
+En cambio, pueden existir muchos maximales o ninguno.
+La diferencia entre \say{máximo} y \say{maximal} es una de las fuentes más frecuentes de confusión.
+\end{remark}
+
+\begin{definición}[Cota superior y supremo]
+Un elemento $u\in X$ es una \textbf{cota superior} de $A$ si $u\succeq x$ para todo $x\in A$.
+Un \textbf{supremo} de $A$ es una cota superior $s$ tal que para toda cota superior $u$ se cumple $u\succeq s$.
+\end{definición}
+
+\begin{remark}
+En $\R$ con el orden usual, la existencia de supremos para conjuntos acotados superiormente es una forma de la completitud de $\R$.
+Por eso conviene no mezclar esa completitud con la completitud de preferencias.
+\end{remark}
+
+\begin{example}[Maximales sin máximo]
+Consideremos el poset $(\mathcal{P}(\{1,2\}),\subseteq)$ y el subconjunto
+\[
+A=\big\{\{1\},\{2\}\big\}
+\]
+
+\midline{0.4pt}
+
+En $A$, los elementos $\{1\}$ y $\{2\}$ son maximales: no existe un elemento de $A$ que los contenga estrictamente.
+
+Sin embargo, $A$ no tiene máximo: no existe un elemento de $A$ que sea $\supseteq$ de ambos.
+El candidato natural sería $\{1,2\}$, pero $\{1,2\}\notin A$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1, every node/.style={font=\small}]
+\node (e) at (0,0) {$\varnothing$};
+\node (a) at (-1,1.4) {$\{1\}$};
+\node (b) at (1,1.4) {$\{2\}$};
+\node (ab) at (0,2.8) {$\{1,2\}$};
+
+\draw (e) -- (a);
+\draw (e) -- (b);
+\draw (a) -- (ab);
+\draw (b) -- (ab);
+
+\node[right=1.7cm of b] (txt) {$\mathcal{P}(\{1,2\})$ bajo $\subseteq$};
+\end{tikzpicture}
+\caption{Diagrama de Hasse de $(\mathcal{P}(\{1,2\}),\subseteq)$. Dentro de $A=\{\{1\},\{2\}\}$ hay dos maximales y no hay máximo.}
+\end{figure}
+
+\begin{example}[En $(\R,\le)$: sin máximo pero con supremo]
+En $(\R,\le)$ consideremos el conjunto $(0,1)$.
+
+\midline{0.4pt}
+
+No tiene máximo: dado cualquier $x\in(0,1)$, el número $\frac{x+1}{2}$ satisface
+\[
+x<\frac{x+1}{2}<1
+\]
+y por lo tanto $x$ no puede ser máximo.
+
+Sí tiene supremo, y es $1$.
+Primero, $1$ es cota superior de $(0,1)$ porque $x\le 1$ para todo $x\in(0,1)$.
+Segundo, si $u$ es cualquier cota superior de $(0,1)$, entonces necesariamente $1\le u$.
+De lo contrario, si $u<1$, el número $\frac{u+1}{2}$ pertenece a $(0,1)$ pero es mayor que $u$, contradicción con que $u$ sea cota superior.
+Luego $1$ es el supremo.
+\end{example}
+
+\begin{example}[Máximo implica maximal, pero no al revés]
+Sea $(X,\succeq)$ un poset y $A\subseteq X$. Si $A$ tiene máximo, entonces ese máximo es maximal.
+
+\midline{0.4pt}
+
+\begin{proof}
+Supongamos que $x^\star\in A$ es máximo. Entonces $x^\star\succeq x$ para todo $x\in A$.
+Si existiera $y\in A$ tal que $y\succ x^\star$, tendríamos $y\succeq x^\star$ y $\neg(x^\star\succeq y)$.
+Pero como $x^\star$ es máximo, también debe cumplirse $x^\star\succeq y$, contradicción.
+Luego no existe tal $y$ y $x^\star$ es maximal.
+\end{proof}
+
+\textbf{No al revés.} En el ejemplo $A=\{\{1\},\{2\}\}$ dentro de $(\mathcal{P}(\{1,2\}),\subseteq)$,
+ambos elementos son maximales pero no existe máximo.
+\end{example}
+
+\section{Particiones}
+
+Esta sección es un puente natural entre equivalencias y conjuntos: una relación de equivalencia divide el conjunto en grupos de elementos indistinguibles. Esos grupos forman una partición.
+
+\begin{definición}[Disjuntos por pares]
+Sea $A$ un conjunto y sea $\mathcal{F}\subseteq\mathcal{P}(A)$. Decimos que $\mathcal{F}$ es \textbf{disjunto por pares} si
+\[
+X\ne Y\implies X\cap Y=\varnothing\qquad \forall X,Y\in\mathcal{F}
+\]
+\end{definición}
+
+\begin{definición}[Partición]
+Decimos que $\mathcal{F}$ es una \textbf{partición} de $A$ si cumple:
+\begin{itemize}
+    \item $\bigcup \mathcal{F}=A$
+    \item $\mathcal{F}$ es disjunto por pares
+    \item $X\ne\varnothing\qquad \forall X\in\mathcal{F}$
+\end{itemize}
+\end{definición}
+
+\begin{example}[Una partición simple]
+Sea $A=\{1,2,3,4,5,6\}$ y consideremos
+\[
+\mathcal{F}=\big\{\{1,3,5\},\{2,4,6\}\big\}
+\]
+Entonces $\bigcup\mathcal{F}=A$, los dos conjuntos son disjuntos y ninguno es vacío.
+Luego $\mathcal{F}$ es una partición de $A$.
+\end{example}
+
+\begin{teorema}\label{thm: rel equiv y particion}
+Sea $R$ una relación de equivalencia sobre $X$. Entonces $X/R$ es una partición de $X$.
+\end{teorema}
+
+\begin{lema}\label{lem:clases_equivalencia}
+Sea $R$ una relación de equivalencia sobre $X$. Entonces:
+\begin{enumerate}
+    \item Para cada $x\in X$, se cumple $x\in [x]$
+    \item Para cada $x,y\in X$, se cumple
+    \[
+    y\in[x]\iff [y]=[x]
+    \]
+\end{enumerate}
+\end{lema}
+
+\begin{proof}
+\textbf{(1)} Como $R$ es reflexiva, $xRx$. Por definición de clase, $x\in[x]$.
+
+\smallskip
+\textbf{(2)} Primero supongamos $y\in[x]$. Entonces $xRy$.
+Veamos que $[y]\subseteq [x]$. Si $z\in[y]$, entonces $yRz$. Como $xRy$ y $yRz$, por transitividad $xRz$, luego $z\in[x]$.
+
+De manera análoga, $[x]\subseteq [y]$ porque si $z\in[x]$ entonces $xRz$, y como $xRy$ implica $yRx$ por simetría, de $yRx$ y $xRz$ obtenemos $yRz$ por transitividad. Luego $z\in[y]$.
+Concluimos $[y]=[x]$.
+
+Recíprocamente, si $[y]=[x]$, entonces por (1) se cumple $y\in[y]$ y como $[y]=[x]$, se sigue $y\in[x]$.
+\end{proof}
+
+\begin{proof}[Demostración del \cref{thm: rel equiv y particion}]
+Probemos que $X/R$ cumple las tres condiciones de partición.
+
+\smallskip
+\textbf{(i) Cobertura.} Sea $x\in X$. Por el \cref{lem:clases_equivalencia}(1) se cumple $x\in[x]$.
+Como $[x]\in X/R$, concluimos que $x\in\bigcup (X/R)$.
+Luego
+\[
+\bigcup (X/R)=X
+\]
+
+\smallskip
+\textbf{(ii) No vacío.} Sea $[x]\in X/R$. Por el \cref{lem:clases_equivalencia}(1) se cumple $x\in[x]$.
+Por lo tanto $[x]\neq\varnothing$.
+
+\smallskip
+\textbf{(iii) Disjuntos por pares.} Sean $[x],[y]\in X/R$ con $[x]\neq [y]$.
+Supongamos, con el objetivo de llegar a una contradicción, que
+\[
+[x]\cap [y]\neq \varnothing
+\]
+Entonces existe $z\in X$ tal que $z\in[x]\cap[y]$.
+En particular, $z\in[x]$ y $z\in[y]$.
+Por el \cref{lem:clases_equivalencia}(2), de $z\in[x]$ se sigue $[z]=[x]$, y de $z\in[y]$ se sigue $[z]=[y]$.
+Luego $[x]=[y]$, contradicción.
+Por lo tanto $[x]\cap[y]=\varnothing$.
+
+\smallskip
+Como se cumplen (i), (ii) y (iii), concluimos que $X/R$ es una partición de $X$.
+\end{proof}
+
+
+\begin{teorema}
+Sea $X$ un conjunto y $\mathcal{F}$ una partición de $X$. Entonces existe una relación de equivalencia $R$ sobre $X$ tal que $X/R=\mathcal{F}$.
+\end{teorema}
+
+\begin{proof}
+Definimos $R$ sobre $X$ por
+\[
+xRy \quad \Longleftrightarrow \quad \exists F\in\mathcal{F}\ \text{tal que}\ x\in F\ \text{y}\ y\in F
+\]
+
+\smallskip
+\textbf{Reflexividad.} Sea $x\in X$. Como $\mathcal{F}$ cubre $X$, existe $F\in\mathcal{F}$ tal que $x\in F$.
+Entonces $xRx$.
+
+\smallskip
+\textbf{Simetría.} Si $xRy$, existen $F\in\mathcal{F}$ con $x,y\in F$. Entonces también $y,x\in F$, luego $yRx$.
+
+\smallskip
+\textbf{Transitividad.} Si $xRy$ y $yRz$, existen $F,G\in\mathcal{F}$ tales que $x,y\in F$ y $y,z\in G$.
+Como $y\in F\cap G$ y $\mathcal{F}$ es disjunta por pares, necesariamente $F=G$.
+Entonces $x,z\in F$ y por lo tanto $xRz$.
+
+\smallskip
+Luego $R$ es una relación de equivalencia.
+Además, las clases de equivalencia de $R$ son exactamente los bloques de $\mathcal{F}$, porque dos elementos están relacionados si y solo si pertenecen al mismo bloque.
+Concluimos $X/R=\mathcal{F}$.
+\end{proof}
+
+\begin{remark}
+Este par de teoremas dice, en esencia, que \say{equivalencias} y \say{particiones} son dos idiomas para la misma estructura.
+La relación $R$ dice quién es indistinguible de quién, y la partición dice cuáles son los grupos de indistinguibles.
+\end{remark}
